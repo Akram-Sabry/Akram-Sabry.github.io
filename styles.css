@@ -534,3 +534,39 @@ body { font-size: 16px; }
   .service-compare-label { display:block; color:var(--navy); font-size:12px; font-weight:800; }
   .service-comparison-actions .button { width:100%; }
 }
+
+/* Side drawer menu (all screen sizes) */
+.site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.98); }
+.site-header .navbar { min-height: 70px; gap: 12px; position: static; }
+.site-header .brand { margin-inline-end: auto; }
+.site-header .menu-toggle { display: inline-flex; align-items: center; gap: 8px; order: 3; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--navy); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.site-header .menu-toggle:hover { background: var(--forest-soft); border-color: var(--forest); }
+.site-header .menu-toggle .bars { display: inline-block; width: 18px; height: 2px; background: currentColor; position: relative; border-radius: 2px; }
+.site-header .menu-toggle .bars::before, .site-header .menu-toggle .bars::after { content: ""; position: absolute; inset-inline-start: 0; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+.site-header .menu-toggle .bars::before { top: -6px; }
+.site-header .menu-toggle .bars::after { top: 6px; }
+.site-header .menu-toggle .menu-icon-char { display: none; }
+.site-header .nav-cta { display: inline-flex; order: 2; margin-inline-start: 0; }
+.site-header nav { order: 3; }
+.site-header .nav-links { position: fixed; top: 0; bottom: 0; inset-inline-start: 0; inset-inline-end: auto; width: min(340px, 86vw); height: 100vh; height: 100dvh; max-height: none; z-index: 1002; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 0 0 24px; margin: 0; overflow-y: auto; background: var(--white); color: var(--ink); font-size: 16px; border: 0; border-inline-end: 3px solid var(--gold); box-shadow: 0 0 40px rgba(23,37,43,.28); visibility: hidden; transform: translateX(-105%); transition: transform .28s ease, visibility 0s linear .28s; }
+html[dir="rtl"] .site-header .nav-links { inset-inline-start: 0; transform: translateX(105%); }
+html[dir="rtl"] .site-header .nav-links.open, .site-header .nav-links.open { visibility: visible; transform: none; transition: transform .28s ease, visibility 0s; }
+.site-header .nav-links li { list-style: none; padding: 0 12px; }
+.site-header .nav-links li a { display: flex; align-items: center; min-height: 50px; padding: 8px 14px; border-radius: 10px; color: var(--navy); font-weight: 600; }
+.site-header .nav-links li a:hover, .site-header .nav-links li a:focus-visible { background: var(--forest-soft); color: var(--forest); }
+.site-header .nav-links li.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; margin-bottom: 8px; background: var(--forest); color: var(--white); font-weight: 800; font-size: 17px; }
+.site-header .nav-links .drawer-close { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.5); border-radius: 10px; background: transparent; color: var(--white); font-size: 20px; line-height: 1; cursor: pointer; }
+.site-header .nav-links li:has(.language-switch) { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.site-header .nav-links .language-switch { justify-content: center; border: 1px solid var(--line); }
+.drawer-backdrop { position: fixed; inset: 0; z-index: 1001; background: rgba(23,37,43,.5); opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility 0s linear .28s; }
+.drawer-backdrop.show { opacity: 1; visibility: visible; transition: opacity .28s ease, visibility 0s; }
+body.drawer-open { overflow: hidden; }
+@media (max-width: 650px) {
+  .site-header .menu-toggle .menu-label { display: none; }
+  .site-header .menu-toggle { padding: 8px 11px; }
+  .site-header .nav-cta { min-height: 40px; padding-inline: 10px; font-size: 12px; }
+  .site-header .brand span { font-size: 14px; }
+}
+@media (max-width: 380px) { .site-header .nav-cta { padding-inline: 8px; font-size: 11px; } .site-header .brand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header .nav-links, .drawer-backdrop { transition: none; } }
+@media (max-width: 480px) { html[lang="en"] .site-header .brand span { display: none; } html[lang="en"] .site-header .nav-cta { font-size: 12px; padding-inline: 12px; } }

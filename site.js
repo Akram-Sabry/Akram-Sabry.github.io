@@ -12,15 +12,36 @@
 
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#site-nav');
+  const isAr = document.documentElement.lang === 'ar';
+  const backdrop = document.createElement('div');
+  backdrop.className = 'drawer-backdrop';
+  document.body.appendChild(backdrop);
+  if (nav) {
+    const head = document.createElement('li');
+    head.className = 'drawer-head';
+    head.innerHTML = '<span>' + (isAr ? 'القائمة' : 'Menu') + '</span><button type="button" class="drawer-close" aria-label="' + (isAr ? 'إغلاق القائمة' : 'Close menu') + '">&#10005;</button>';
+    nav.insertBefore(head, nav.firstChild);
+    head.querySelector('.drawer-close').addEventListener('click', () => closeMenu());
+  }
+  if (menuButton) {
+    menuButton.innerHTML = '<span class="bars" aria-hidden="true"></span><span class="menu-label">' + (isAr ? 'القائمة' : 'Menu') + '</span>';
+    menuButton.setAttribute('aria-label', isAr ? 'فتح قائمة التنقل' : 'Open navigation menu');
+  }
   const closeMenu = () => {
     if (!menuButton || !nav) return;
     nav.classList.remove('open');
+    backdrop.classList.remove('show');
+    document.body.classList.remove('drawer-open');
     menuButton.setAttribute('aria-expanded', 'false');
   };
   menuButton?.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
+    backdrop.classList.toggle('show', isOpen);
+    document.body.classList.toggle('drawer-open', isOpen);
     menuButton.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) nav.querySelector('.drawer-close')?.focus();
   });
+  backdrop.addEventListener('click', closeMenu);
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeMenu();
