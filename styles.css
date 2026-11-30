@@ -570,3 +570,4 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 380px) { .site-header .nav-cta { padding-inline: 8px; font-size: 11px; } .site-header .brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .site-header .nav-links, .drawer-backdrop { transition: none; } }
 @media (max-width: 480px) { html[lang="en"] .site-header .brand span { display: none; } html[lang="en"] .site-header .nav-cta { font-size: 12px; padding-inline: 12px; } }
+.site-header { z-index: 1003; }
