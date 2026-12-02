@@ -78,8 +78,8 @@
   </main>
   <footer>This page verifies certificate records issued by Eng. Akram Sabry and does not constitute third-party accreditation. <a class="footer-home-link" href="../" lang="ar" dir="rtl">العودة إلى الموقع الرئيسي</a></footer>
   <script>
-    const SHEET_ID = '1LVvf_yCdoSna04_4dm7tnHVges--dN62qW4i2bkYH9o';
-    const GVIZ_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&headers=1&sheet=Certificates';
+    // Apps Script web app URL (ends with /exec) - provided by Eng. Akram after redeploying the script bound to the registry sheet.
+    const EXEC_URL = 'https://script.google.com/macros/s/AKfycbytZNOp0CPHrq3j77IPy2mdlrcA-KplvSGrk3RbkCNGvPcU00L_k6uz-mD1mnV8M5Xm/exec';
     const form = document.getElementById('lookup-form');
     const tokenInput = document.getElementById('token');
     const resultBox = document.getElementById('result');
@@ -207,25 +207,21 @@
       showNotice('Verifying record...');
       resultBox.setAttribute('aria-busy','true');
       try {
-        const resp = await fetch(GVIZ_URL);
+        const resp = await fetch(EXEC_URL + '?token=' + encodeURIComponent(token));
         if (!resp.ok) throw new Error('registry unavailable');
-        const text = await resp.text();
-        const start = text.indexOf('(', text.indexOf('setResponse'));
-        const payload = JSON.parse(text.substring(start + 1, text.lastIndexOf(')')));
-        const rows = (payload.table && payload.table.rows) || [];
-        const cell = (row, i) => { const c = row.c && row.c[i]; if (!c) return ''; return String(c.f != null ? c.f : (c.v != null ? c.v : '')).trim(); };
-        const match = rows.find(row => cell(row, 0).toUpperCase() === token);
-        if (!match) { showNotice('No matching certificate found for this token. Please check the token.', true); return; }
+        const data = await resp.json();
+        if (!data.found) { showNotice('No matching certificate found for this token. Please check the token.', true); return; }
+        const r = data.record || {};
         renderCertificate({
-          number: cell(match, 1),
-          name: cell(match, 2),
-          course: cell(match, 3),
-          type: cell(match, 4),
-          courseDate: cell(match, 5),
-          issueDate: cell(match, 6),
-          status: (cell(match, 7) || 'VALID').toUpperCase(),
-          hours: cell(match, 8),
-          lecturer: cell(match, 9)
+          number: r['Certificate Number'],
+          name: r['Recipient Name'],
+          course: r['Course Title'],
+          type: r['Certificate Type'],
+          courseDate: r['Course Date'],
+          issueDate: r['Issue Date'],
+          status: (r['Status'] || 'VALID').toUpperCase(),
+          hours: r['Training Hours'],
+          lecturer: r['Lecturer Name']
         }, token);
       } catch (error) {
         showNotice('Verification service error. Please try again later.', true);
