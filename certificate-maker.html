@@ -29,7 +29,7 @@
     .hint{font-size:12px!important;line-height:1.6}.row-out{display:none;margin-top:14px}
     .row-out pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#f3f5f2;border-radius:9px;padding:10px;font-size:11px}
     .copy-button{background:#f5efe1;color:#644d1e}.certificate-wrap{max-width:100%;overflow:auto;padding:0 4px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}.certificate{touch-action:pan-x pan-y}
-    .certificate{position:relative;isolation:isolate;width:min(100%,760px);aspect-ratio:57/80;margin:0 auto;background:linear-gradient(145deg,#fffef9 0%,#fffdf8 72%,#f8f1e4 100%);border:1px solid #c7a85d;box-shadow:0 24px 70px #102e2820;padding:36px 52px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+    .certificate{position:relative;isolation:isolate;width:760px;aspect-ratio:57/80;margin:0 auto;background:linear-gradient(145deg,#fffef9 0%,#fffdf8 72%,#f8f1e4 100%);border:1px solid #c7a85d;box-shadow:0 24px 70px #102e2820;padding:36px 52px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
     .certificate::before{content:'';position:absolute;inset:16px;border:1.5px solid var(--forest);pointer-events:none;z-index:-1}
     .certificate::after{content:'';position:absolute;inset:23px;border:1px solid #b6934866;pointer-events:none;z-index:-1}
     .decor{position:absolute;z-index:0;pointer-events:none;overflow:hidden}
@@ -70,7 +70,7 @@
     .bottom{position:relative;z-index:2;width:96%;min-height:148px;margin-top:auto;padding:18px 0 8px;border-top:1px solid #d9c596;display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;gap:12px;direction:ltr}
     .issuer-group{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
     .issuer-group>.signature-block{flex:1;min-width:0}
-    .issuer-group>.fast-picture{display:block;flex:0 0 86px;width:86px;max-width:38%;align-self:center}
+    .issuer-group>.fast-picture{display:block;flex:0 0 104px;width:104px;max-width:38%;align-self:center}
     .issuer-group>.fast-picture>.issuer-stamp{width:100%;margin:0}
     .bottom>.qr-panel{grid-column:2;grid-row:1}
     .lecturer-signature-block{grid-column:3;grid-row:1;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;direction:rtl;text-align:center;color:var(--forest-dark)}
@@ -118,12 +118,12 @@
     @media print{.certificate.design-modern::before{inset:4.5mm;border:.35mm solid #b69348}.certificate.design-modern::after{display:block;inset:6mm;border:.25mm solid #183f3622}.certificate.design-modern .decor-top,.certificate.design-modern .decor-bottom{width:28%;height:15mm}.certificate.design-modern .qr-panel{padding:1mm;border:.25mm solid #dec98f;border-radius:2mm}}
     @media print{#certificate .bottom{grid-template-columns:minmax(0,1fr) 24mm minmax(0,1fr)}#certificate .bottom>.qr-panel{position:static;left:auto;top:auto;transform:none;width:24mm;min-width:0;max-width:24mm;justify-self:center;margin:0;grid-column:2;grid-row:1}}
     .controls-note{max-width:1460px;margin:0 auto 24px;padding:0 20px;color:var(--muted);font-size:12px}
-    @media(max-width:850px){.toolbar{grid-template-columns:1fr;padding:0 12px;margin:14px auto}.certificate{width:100%;padding:22px 28px}.certificate-wrap{padding-bottom:16px}}
+    @media(max-width:850px){.toolbar{grid-template-columns:1fr;padding:0 12px;margin:14px auto}.certificate{padding:22px 28px}.certificate-wrap{padding-bottom:16px}}
     @media(max-width:560px){.form-panel{padding:18px}.actions{display:grid;grid-template-columns:1fr}.actions button{width:100%}.token-row{align-items:stretch}.token-row button{white-space:nowrap}.certificate-wrap{margin-inline:-2px}.certificate-head{gap:8px;padding-inline:0}.brand-text{font-size:13px}.accreditation-logo{width:68px;height:74px}.hint{font-size:11px!important}}
     @media print{@page{size:A4 portrait;margin:0}html,body{width:210mm;height:297mm;background:#fff!important;margin:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:block;margin:0;padding:0}.form-panel,.controls-note{display:none!important}.certificate-wrap{overflow:visible;padding:0}.certificate{width:210mm;height:297mm;min-width:0;aspect-ratio:auto;margin:0;border:0;box-shadow:none;padding:9mm}.certificate::before{inset:4.5mm}.certificate::after{inset:6.5mm}.corner{width:12mm;height:12mm}.corner.tl{top:3.5mm;left:3.5mm}.corner.tr{top:3.5mm;right:3.5mm}.corner.bl{bottom:3.5mm;left:3.5mm}.corner.br{bottom:3.5mm;right:3.5mm}.accreditation-logo{width:25mm;height:27mm;margin:0}.brand{margin-top:1mm}.brand-logo{width:17mm;height:17mm}.brand-text{font-size:14pt}.brand-text small{font-size:8pt}.certificate h2{font-size:30pt;margin:4mm 0 1mm}.divider{margin:2mm auto 3mm}.intro{font-size:11pt}.person{font-size:31pt;margin:2mm 0 3mm}.statement{font-size:10pt;max-width:90%}.course-panel{margin:3mm 0;padding:3mm 8mm}.course{font-size:19pt}.course-en{font-size:9pt}.details{font-size:9pt;margin:3mm 0}.detail{min-width:0;padding:2mm 2mm}.iso-seals{width:96%;gap:1mm;margin:2mm 0;max-height:20mm}.iso-seals img{width:15mm;max-height:18mm}.bottom{grid-template-columns:1fr 24mm 1fr;width:94%;gap:4mm}.bottom>.fast-picture{width:38mm}.signature-block{min-height:28mm}.signature-image{width:50mm;max-width:100%;height:auto}.signature-mark{display:none}.signature-block strong{font-size:8pt}.issuer-stamp{width:38mm;height:auto;max-width:38mm}.stamp-top,.stamp-word,.stamp-bottom,.stamp-type{display:none}.qr,.qr canvas,.qr img{width:20mm!important;height:20mm!important}.qr{padding:1mm}.serial{font-size:5.5pt}.verification-note{font-size:5.5pt}}
-    @media print{.certificate-head{padding:0 2mm 3mm}.brand{margin-top:0}.accreditation-logo{width:25mm;height:27mm}.decor-bottom{width:42%;height:13%}.bottom{min-height:40mm;padding:4mm 0 2mm}.bottom>.fast-picture{width:34mm}.signature-block{min-height:34mm}.signature-image{width:48mm}}
+    @media print{.certificate{zoom:1!important}.certificate-head{padding:0 2mm 3mm}.brand{margin-top:0}.accreditation-logo{width:25mm;height:27mm}.decor-bottom{width:42%;height:13%}.bottom{min-height:40mm;padding:4mm 0 2mm}.bottom>.fast-picture{width:34mm}.signature-block{min-height:34mm}.signature-image{width:48mm}}
     @media(max-width:560px){.certificate{aspect-ratio:auto;height:auto;min-height:760px;overflow:visible}.bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.issuer-group{grid-column:1;grid-row:1;gap:4px}.issuer-group>.signature-block{min-height:84px}.issuer-group>.fast-picture{flex-basis:34%;width:34%;max-width:34%}.issuer-group .signature-image{width:min(100%,90px)}.issuer-group .signature-block strong{font-size:8px}.bottom>.qr-panel{grid-column:1/-1;grid-row:2}.lecturer-signature-block{grid-column:2;grid-row:1;min-height:84px}.lecturer-auth-signature{width:min(100%,110px)}.lecturer-name-text{font-size:18px}}
-    @media print{.issuer-group{gap:1mm}.issuer-group>.fast-picture{flex:0 0 22mm;width:22mm;max-width:22mm}.issuer-group>.fast-picture>.issuer-stamp{width:22mm;max-width:22mm}.issuer-group .signature-image{width:34mm;max-width:100%}.bottom>.qr-panel{grid-column:2;grid-row:1}.lecturer-signature-block{grid-column:3;grid-row:1;min-height:28mm}.lecturer-auth-signature{width:34mm;max-width:100%}.lecturer-name-text{font-size:12pt}.lecturer-signature-block>span{font-size:6pt}}
+    @media print{.issuer-group{gap:1mm}.issuer-group>.fast-picture{flex:0 0 26mm;width:26mm;max-width:26mm}.issuer-group>.fast-picture>.issuer-stamp{width:26mm;max-width:26mm}.issuer-group .signature-image{width:34mm;max-width:100%}.bottom>.qr-panel{grid-column:2;grid-row:1}.lecturer-signature-block{grid-column:3;grid-row:1;min-height:28mm}.lecturer-auth-signature{width:34mm;max-width:100%}.lecturer-name-text{font-size:12pt}.lecturer-signature-block>span{font-size:6pt}}
     .fast-picture { display: contents; }
     /* v3 design refinements */
     .certificate{padding:34px 52px 30px}
@@ -136,13 +136,13 @@
     .detail{color:#46534c;font-size:11px}.detail strong{color:var(--forest-dark)}
     .details{margin:12px 0 6px}
     .watermark{width:56%;top:50%;opacity:.07}
-    .iso-seals{gap:16px;margin:12px 0 8px;min-height:64px}.iso-seals img,.certificate.design-modern .iso-seals img{width:auto;height:60px;max-height:60px;max-width:84px}
+    .iso-seals{gap:22px;margin:12px 0 8px;min-height:104px}.iso-seals img,.certificate.design-modern .iso-seals img{width:auto;height:88px;max-height:88px;max-width:118px}
     .certificate-message{width:84%;margin:12px 0 0;color:#3f4d46;font-size:clamp(11px,1.3vw,14px);border-color:#c9ad6a}.certificate-message small{color:#6f5d36;font-size:11px}
     .bottom{min-height:150px;padding:20px 0 34px;gap:22px;column-gap:26px;grid-template-columns:1fr 112px 1fr}
     .issuer-group{gap:12px;align-items:flex-start}
-    .issuer-group>.signature-block{min-height:100px;justify-content:flex-start}
+    .issuer-group>.signature-block{min-height:104px;justify-content:flex-start}
     .signature-block strong{font-size:11.5px;color:var(--forest-dark)}
-    .lecturer-signature-block{min-height:100px;justify-content:flex-start}
+    .lecturer-signature-block{min-height:104px;justify-content:flex-start}
     .lecturer-signature-block>span{color:#46534c;font-size:10px}
     .qr{width:86px;height:86px}.qr canvas,.qr img{width:78px!important;height:78px!important}
     .certificate.design-modern .qr-panel{padding:7px 6px 8px;gap:4px}
@@ -154,24 +154,24 @@
     .brand-logo{width:72px;height:72px}.certificate-head{padding-bottom:10px}
     .certificate h2{margin:14px 0 2px}.intro{margin:10px 0 3px}.person{margin:6px 0 7px}
     .certificate.design-modern .decor-bottom,.certificate.design-modern .decor-top{width:20%;height:40px}
-    .iso-seals{margin:8px 0 6px;min-height:56px;gap:14px}.iso-seals img,.certificate.design-modern .iso-seals img{height:54px;max-height:54px;max-width:76px}
-    .certificate-message{margin:8px 0 0;padding:9px 24px}
+    .iso-seals{margin:8px 0 6px;min-height:100px;gap:18px}.iso-seals img,.certificate.design-modern .iso-seals img{height:88px;max-height:88px;max-width:118px}
+    .certificate-message{margin:16px 0 0;padding:9px 24px}
     .bottom{min-height:134px;padding:14px 0 30px;grid-template-columns:1fr 104px 1fr}
     .qr{width:76px;height:76px}.qr canvas,.qr img{width:68px!important;height:68px!important}
     .verify-url{font-size:6.5px;max-width:100px}.serial{font-size:10px;max-width:100px}
     .issuer-group{padding-left:4px}
-    .issuer-group>.fast-picture{flex-basis:74px;width:74px}.certificate-message{width:90%;padding:9px 16px}
+    .issuer-group>.fast-picture{flex-basis:88px;width:88px}.certificate-message{width:90%;padding:9px 16px}
 
     /* adaptive fit: --k scales text, --s scales badges and spacing */
-    .person{font-size:calc(clamp(27px,4.5vw,46px)*var(--k,1))!important;padding-bottom:calc(9px*var(--s,1))}
+    .person{font-size:calc(clamp(27px,4.5vw,46px)*var(--k,1))!important;padding-bottom:calc(12px*var(--s,1))}
     .course{font-size:calc(clamp(16px,2vw,24px)*var(--k,1))!important}
     .course-panel{padding-top:calc(11px*var(--s,1));padding-bottom:calc(12px*var(--s,1))}
-    .iso-seals{margin-top:calc(8px*var(--s,1))!important;margin-bottom:calc(6px*var(--s,1))!important}
-    .iso-seals img,.certificate.design-modern .iso-seals img{height:calc(54px*var(--s,1))!important;max-height:calc(54px*var(--s,1))!important}
+    .iso-seals{margin-top:calc(14px*var(--s,1))!important;margin-bottom:calc(12px*var(--s,1))!important}
+    .iso-seals img,.certificate.design-modern .iso-seals img{height:calc(88px*var(--s,1))!important;max-height:calc(88px*var(--s,1))!important}
     .bottom{padding-bottom:calc(30px*var(--s,1))}
-    @media print{.person{font-size:calc(31pt*var(--k,1))!important}.course{font-size:calc(19pt*var(--k,1))!important}.iso-seals img,.certificate.design-modern .iso-seals img{height:calc(15mm*var(--s,1))!important;max-height:calc(15mm*var(--s,1))!important}}
+    @media print{.person{font-size:calc(31pt*var(--k,1))!important}.course{font-size:calc(19pt*var(--k,1))!important}.iso-seals img,.certificate.design-modern .iso-seals img{height:calc(22mm*var(--s,1))!important;max-height:calc(22mm*var(--s,1))!important}}
     .certificate>*{flex-shrink:0}
-    @media print{.micro{font-size:4pt}.bottom{padding-bottom:12mm}.serial{font-size:8pt}.verify-url{font-size:5.5pt}.verification-note{font-size:6.5pt}.iso-seals img,.certificate.design-modern .iso-seals img{height:15mm;max-height:15mm;max-width:22mm}.brand-logo{width:22mm;height:22mm}.brand-text{font-size:16pt}.brand-text small{font-size:8.5pt}}
+    @media print{.micro{font-size:4pt}.bottom{padding-bottom:12mm}.serial{font-size:8pt}.verify-url{font-size:5.5pt}.verification-note{font-size:6.5pt}.iso-seals img,.certificate.design-modern .iso-seals img{height:22mm;max-height:22mm;max-width:30mm}.brand-logo{width:22mm;height:22mm}.brand-text{font-size:16pt}.brand-text small{font-size:8.5pt}}
 
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,7 +232,7 @@
         <div class="bottom">
           <div class="issuer-group">
             <div class="signature-block" aria-label="توقيع المُصدر"><picture class="fast-picture"><source type="image/webp" srcset="assets/performance/certificate/signature.webp"><img class="signature-image" src="assets/akram-signature.png" alt="توقيع أكرم صبري" width="700" height="222"></picture><strong>م. أكرم صبري · المُصدر</strong></div>
-            <picture class="fast-picture"><source type="image/webp" srcset="assets/performance/certificate/approved-stamp.webp"><img class="issuer-stamp" src="assets/approved-stamp.png" alt="ختم معتمد أكاديمية خطوة" width="700" height="322"></picture>
+            <span class="fast-picture"><img class="issuer-stamp" src="assets/khatwa-seal.png" alt="الختم الرسمي لأكاديمية خطوة" width="600" height="600" loading="eager"></span>
           </div>
           <div class="qr-panel"><div class="qr" id="qr"><span style="font:10px Arial;color:#617078">QR</span></div><div class="serial" id="p-number">CERTIFICATE NO.</div><div class="verification-note">امسح الرمز للتحقق من سجل الشهادة</div><span class="verify-url">akram-sabry.github.io/certificate-verification</span><small class="template-version">Certificate template v2.2</small></div>
           <div class="lecturer-signature-block" id="lecturer-signature-block" aria-label="اسم المحاضر بخط يدوي زخرفي"><span>المحاضر / Lecturer</span><img class="lecturer-auth-signature" id="p-lecturer-signature-image" src="assets/akram-signature.png" alt="توقيع أكرم صبري" width="700" height="222" aria-hidden="true"><strong class="lecturer-name-text" id="p-lecturer-signature">اسم المحاضر</strong></div>
@@ -281,7 +281,7 @@
       $('number').value=createCertificateNumber();
       return true;
     }
-    function prettyDate(value){if(!value)return '—';const [y,m,d]=value.split('-').map(Number);return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));}
+    function prettyDate(value){if(!value)return '—';const [y,m,d]=value.split('-').map(Number);return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));}
     function normalizeSignatureName(value){return value.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[.\s_-]/g,'').toLowerCase();}
     const akramSignatureNames=new Set(['أكرم صبري','م. أكرم صبري','Akram Sabry','Akram Sabri'].map(normalizeSignatureName));
     function updateLecturerSignature(){const name=$('lecturer').value.trim();const isAkram=akramSignatureNames.has(normalizeSignatureName(name));$('p-lecturer-signature').textContent=name||'اسم المحاضر';(function(el,n,ar){var l=n.length;el.style.fontSize=ar?(l>22?'20px':l>14?'24px':''):(l>26?'24px':l>18?'28px':l>12?'34px':'');el.style.whiteSpace=l>18?'normal':''})($('p-lecturer-signature'),name,/[\u0600-\u06FF]/.test(name));$('p-lecturer-signature').classList.toggle('is-ar',/[\u0600-\u06FF]/.test(name));$('lecturer-signature-block').classList.toggle('uses-real-signature',isAkram);$('lecturer-signature-block').setAttribute('aria-label',isAkram?'توقيع أكرم صبري':'اسم المحاضر بخط يدوي زخرفي');$('p-lecturer-signature-image').setAttribute('aria-hidden',String(!isAkram));}
@@ -324,12 +324,13 @@
       if(!el)return {k:1,s:1};
       let k=1,sc=1;el.style.setProperty('--k',1);el.style.setProperty('--s',1);
       const bottom=el.querySelector('.bottom');
-      const over=()=>{const r=el.getBoundingClientRect();const b=bottom.getBoundingClientRect();const gap=r.height*0.03;const lowest=Math.max(...['.qr-panel','.issuer-group','.lecturer-signature-block'].map(q=>el.querySelector(q).getBoundingClientRect().bottom));return lowest>r.bottom-gap||b.bottom>r.bottom-gap||el.querySelector('.certificate-message').getBoundingClientRect().bottom>b.top||el.querySelector('.iso-seals').getBoundingClientRect().bottom>bottom.getBoundingClientRect().top+1};
+      const over=()=>{const bTop=bottom.getBoundingClientRect().top;return el.scrollHeight>el.clientHeight+2||el.querySelector('.certificate-message').getBoundingClientRect().bottom>bTop||el.querySelector('.iso-seals').getBoundingClientRect().bottom>bTop+1;};
       for(let i=0;i<30&&over();i++){k=Math.max(.45,k-.04);if(k<.9)sc=Math.max(.5,sc-.05);el.style.setProperty('--k',k.toFixed(2));el.style.setProperty('--s',sc.toFixed(2));}
       return {k,s:sc};
     }
     let lastFit={k:1,s:1};
-    function fitAll(){const c=$('certificate');if(c)lastFit=fitCertificate(c);}
+    function fitZoom(c){if(!c)return;const wrap=c.parentElement;if(!wrap)return;const z=Math.min(1,(wrap.clientWidth-8)/760);c.style.zoom=z<0.999?z.toFixed(4):'';}
+    function fitAll(){const c=$('certificate');if(c){lastFit=fitCertificate(c);fitZoom(c);}}
     function fitForPrint(){const c=$('certificate');if(!c)return;const t=c.cloneNode(true);t.removeAttribute('id');t.style.cssText='position:absolute;left:-9999px;top:0;width:793px;height:1122px;min-width:793px;aspect-ratio:auto;margin:0';document.body.appendChild(t);const f=fitCertificate(t);t.remove();const m=Math.min(f.k,lastFit.k),n=Math.min(f.s,lastFit.s);c.style.setProperty('--k',m);c.style.setProperty('--s',n);}
     window.addEventListener('beforeprint',fitForPrint);window.addEventListener('afterprint',fitAll);window.addEventListener('resize',fitAll);window.addEventListener('load',()=>{fitAll();setTimeout(fitAll,400);});document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('#certificate img').forEach(i=>i.addEventListener('load',fitAll)));
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
@@ -352,6 +353,7 @@
       $('export-pdf').disabled=false;
       $('download-png').disabled=false;
       setReadyState(true);
+      fitAll();setTimeout(fitAll,250);setTimeout(fitAll,900);
       return true;
     }
     ['recipient','course','lecturer','type','hours','course-date','issue-date','token'].forEach(id=>$(id).addEventListener(id==='type'?'change':'input',()=>{$('number').value='';fieldError(id,'');if(id==='lecturer')updateLecturerSignature();setReadyState(false);saveDraft();}));
@@ -377,12 +379,12 @@
       saveDraft();
     });
     let pngLoader;
-    function loadPdfLibrary(){
-      if(window.html2pdf)return Promise.resolve();
+    function loadPngLibrary(){
+      if(window.htmlToImage)return Promise.resolve();
       if(pngLoader)return pngLoader;
       pngLoader=new Promise((resolve,reject)=>{
         const script=document.createElement('script');
-        script.src='html2pdf.bundle.min.js';
+        script.src='html-to-image.min.js';
         script.onload=resolve;
         script.onerror=()=>reject(new Error('PNG rendering library failed to load'));
         document.head.appendChild(script);
@@ -393,7 +395,7 @@
       if(!refresh())return;
       let clone;
       try{
-        await loadPdfLibrary();
+        await loadPngLibrary();
         await document.fonts.ready;
         await Promise.all([document.fonts.load('400 16px "IBM Plex Sans Arabic"'),document.fonts.load('700 16px "IBM Plex Sans Arabic"'),document.fonts.load('700 16px Cairo')]);
         const source=$('certificate');
@@ -407,8 +409,8 @@
         const sourceCanvases=source.querySelectorAll('canvas');
         const cloneCanvases=clone.querySelectorAll('canvas');
         sourceCanvases.forEach((canvas,index)=>{const target=cloneCanvases[index];if(target){target.width=canvas.width;target.height=canvas.height;target.getContext('2d').drawImage(canvas,0,0);}});
-        const canvas=await html2pdf().set({html2canvas:{scale:3,useCORS:true,backgroundColor:outputBackground,letterRendering:false,logging:false,x:0,y:0,width:793,height:1122,scrollX:0,scrollY:0,windowWidth:793,windowHeight:1122}}).from(clone).toCanvas().get('canvas');
-        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        const dataUrl=await htmlToImage.toPng(clone,{width:793,height:1122,pixelRatio:3,backgroundColor:outputBackground,cacheBust:true});
+        const blob=await (await fetch(dataUrl)).blob();
         if(!blob)throw new Error('PNG creation failed');
         const number=$('number').value.trim().replace(/[^a-z0-9_-]+/gi,'-')||'certificate';
         const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=number+'.png';link.rel='noopener';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
