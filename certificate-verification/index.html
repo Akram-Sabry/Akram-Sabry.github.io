@@ -78,7 +78,8 @@
   </main>
   <footer>This page verifies certificate records issued by Eng. Akram Sabry and does not constitute third-party accreditation. <a class="footer-home-link" href="../" lang="ar" dir="rtl">العودة إلى الموقع الرئيسي</a></footer>
   <script>
-    const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzboYWjlEuNfyWw2NcaTSKZrIjU1NbACHQoqVlmjTyRZshpqrHNeCmaYMi0Wz5u-VV3/exec';
+    const SHEET_ID = '1LVvf_yCdoSna04_4dm7tnHVges--dN62qW4i2bkYH9o';
+    const GVIZ_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&headers=1&sheet=Certificates';
     const form = document.getElementById('lookup-form');
     const tokenInput = document.getElementById('token');
     const resultBox = document.getElementById('result');
@@ -200,28 +201,35 @@
 
       panel.append(panelTitle,privacy,actions,feedback); resultBox.appendChild(panel);
     }
-    function lookup(token) {
-      if (!/^[A-Fa-f0-9]{32}$/.test(token)) { showNotice('Invalid or incomplete verification token.', true); return; }
-      if (!API_ENDPOINT.startsWith('https://script.google.com/macros/s/') || !API_ENDPOINT.endsWith('/exec')) {
-        showNotice('Verification service under setup. Please try again later.', true); return;
-      }
+    async function lookup(token) {
+      token = token.toUpperCase();
+      if (!/^[A-F0-9]{32}$/.test(token)) { showNotice('Invalid or incomplete verification token.', true); return; }
       showNotice('Verifying record...');
       resultBox.setAttribute('aria-busy','true');
-      const randomId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
-      const callback = 'certcb_' + randomId.replace(/-/g, '').slice(0, 24);
-      let timedOut = false;
-      const timer = setTimeout(() => { timedOut = true; delete window[callback]; script.remove(); showNotice('Verification service timeout. Please try again later.', true); }, 12000);
-      window[callback] = (data) => {
-        clearTimeout(timer); delete window[callback]; script.remove();
-        if (timedOut) return;
-        if (!data || !data.found || !data.certificate) { showNotice('No matching certificate found for this token. Please check the token.', true); return; }
-        renderCertificate(data.certificate, token.toUpperCase());
-      };
-      const script = document.createElement('script');
-      script.referrerPolicy = 'no-referrer';
-      script.onerror = () => { clearTimeout(timer); delete window[callback]; script.remove(); showNotice('Verification service error. Please try again later.', true); };
-      script.src = API_ENDPOINT + '?id=' + encodeURIComponent(token.toUpperCase()) + '&prefix=' + encodeURIComponent(callback);
-      document.getElementById('result').appendChild(script);
+      try {
+        const resp = await fetch(GVIZ_URL);
+        if (!resp.ok) throw new Error('registry unavailable');
+        const text = await resp.text();
+        const start = text.indexOf('(', text.indexOf('setResponse'));
+        const payload = JSON.parse(text.substring(start + 1, text.lastIndexOf(')')));
+        const rows = (payload.table && payload.table.rows) || [];
+        const cell = (row, i) => { const c = row.c && row.c[i]; if (!c) return ''; return String(c.f != null ? c.f : (c.v != null ? c.v : '')).trim(); };
+        const match = rows.find(row => cell(row, 0).toUpperCase() === token);
+        if (!match) { showNotice('No matching certificate found for this token. Please check the token.', true); return; }
+        renderCertificate({
+          number: cell(match, 1),
+          name: cell(match, 2),
+          course: cell(match, 3),
+          type: cell(match, 4),
+          courseDate: cell(match, 5),
+          issueDate: cell(match, 6),
+          status: (cell(match, 7) || 'VALID').toUpperCase(),
+          hours: cell(match, 8),
+          lecturer: cell(match, 9)
+        }, token);
+      } catch (error) {
+        showNotice('Verification service error. Please try again later.', true);
+      }
     }
     form.addEventListener('submit', (event) => { event.preventDefault(); lookup(tokenInput.value.trim()); });
     document.addEventListener('certificate-token-scanned', (event) => {
