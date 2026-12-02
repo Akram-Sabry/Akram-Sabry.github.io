@@ -79,7 +79,7 @@
     .signature-line{width:min(76%,190px);border-bottom:1px solid #9fa99f;margin:1px 0 3px}
     .signature-block strong{font-size:11px}.signature-block small{font-size:8px;color:var(--muted)}
     .lecturer-signature-block>span{color:var(--muted);font:700 9px/1.3 'IBM Plex Sans Arabic',sans-serif}
-    .lecturer-name-text{max-width:100%;overflow-wrap:anywhere;color:var(--forest-dark);font:400 22px/1.15 'Aref Ruqaa Ink',serif;text-align:center}
+    .lecturer-name-text{max-width:100%;overflow-wrap:anywhere;color:#04197f;font:400 30px/1.2 'Mrs Saint Delafield','Aref Ruqaa Ink',cursive;text-align:center;transform:rotate(-3deg);-webkit-print-color-adjust:exact;print-color-adjust:exact}.lecturer-name-text:lang(ar),.lecturer-name-text.is-ar{font:700 24px/1.2 'Aref Ruqaa',serif}
     .lecturer-auth-signature{display:none;width:min(100%,190px);height:auto;object-fit:contain;margin:2px auto}
     .lecturer-signature-block.uses-real-signature .lecturer-auth-signature{display:block}
     .lecturer-signature-block.uses-real-signature .lecturer-name-text{display:none}
@@ -128,9 +128,9 @@
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Aref+Ruqaa:wght@400;700&amp;family=Mrs+Saint+Delafield&amp;family=Cairo:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Aref+Ruqaa:wght@400;700&amp;family=Mrs+Saint+Delafield&amp;family=Cairo:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Aref+Ruqaa:wght@400;700&amp;family=Mrs+Saint+Delafield&amp;family=Cairo:wght@400;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
   <script src="qrcode.min.js" defer></script>
 </head>
 <body>
@@ -236,7 +236,7 @@
     function prettyDate(value){if(!value)return '—';const [y,m,d]=value.split('-').map(Number);return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));}
     function normalizeSignatureName(value){return value.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[.\s_-]/g,'').toLowerCase();}
     const akramSignatureNames=new Set(['أكرم صبري','م. أكرم صبري','Akram Sabry','Akram Sabri'].map(normalizeSignatureName));
-    function updateLecturerSignature(){const name=$('lecturer').value.trim();const isAkram=akramSignatureNames.has(normalizeSignatureName(name));$('p-lecturer-signature').textContent=name||'اسم المحاضر';$('lecturer-signature-block').classList.toggle('uses-real-signature',isAkram);$('lecturer-signature-block').setAttribute('aria-label',isAkram?'توقيع أكرم صبري':'اسم المحاضر بخط يدوي زخرفي');$('p-lecturer-signature-image').setAttribute('aria-hidden',String(!isAkram));}
+    function updateLecturerSignature(){const name=$('lecturer').value.trim();const isAkram=akramSignatureNames.has(normalizeSignatureName(name));$('p-lecturer-signature').textContent=name||'اسم المحاضر';$('p-lecturer-signature').classList.toggle('is-ar',/[\u0600-\u06FF]/.test(name));$('lecturer-signature-block').classList.toggle('uses-real-signature',isAkram);$('lecturer-signature-block').setAttribute('aria-label',isAkram?'توقيع أكرم صبري':'اسم المحاضر بخط يدوي زخرفي');$('p-lecturer-signature-image').setAttribute('aria-hidden',String(!isAkram));}
     function valid(){
       const hours=Number($('hours').value);
       return fields.every(id=>$(id).value.trim()) && Number.isFinite(hours) && hours>0 && hours<=999 && /^[A-Fa-f0-9]{32}$/.test($('token').value.trim());
