@@ -281,7 +281,7 @@
       $('number').value=createCertificateNumber();
       return true;
     }
-    function prettyDate(value){if(!value)return '—';const [y,m,d]=value.split('-').map(Number);return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));}
+    function prettyDate(value,english){if(!value)return '—';const [y,m,d]=value.split('-').map(Number);return new Intl.DateTimeFormat(english?'en-GB':'ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));}
     function normalizeSignatureName(value){return value.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[.\s_-]/g,'').toLowerCase();}
     const akramSignatureNames=new Set(['أكرم صبري','م. أكرم صبري','Akram Sabry','Akram Sabri'].map(normalizeSignatureName));
     function updateLecturerSignature(){const name=$('lecturer').value.trim();const isAkram=akramSignatureNames.has(normalizeSignatureName(name));$('p-lecturer-signature').textContent=name||'اسم المحاضر';(function(el,n,ar){var l=n.length;el.style.fontSize=ar?(l>22?'20px':l>14?'24px':''):(l>26?'24px':l>18?'28px':l>12?'34px':'');el.style.whiteSpace=l>18?'normal':''})($('p-lecturer-signature'),name,/[\u0600-\u06FF]/.test(name));$('p-lecturer-signature').classList.toggle('is-ar',/[\u0600-\u06FF]/.test(name));$('lecturer-signature-block').classList.toggle('uses-real-signature',isAkram);$('lecturer-signature-block').setAttribute('aria-label',isAkram?'توقيع أكرم صبري':'اسم المحاضر بخط يدوي زخرفي');$('p-lecturer-signature-image').setAttribute('aria-hidden',String(!isAkram));}
@@ -342,9 +342,11 @@
       updateLecturerSignature();
       $('p-course').textContent=$('course').value.trim();
       $('p-course-en').textContent='';$('p-statement').textContent=type;
-      $('p-hours').textContent=$('hours').value.trim()+' ساعة';
-      $('p-course-date').textContent=prettyDate($('course-date').value);
-      $('p-issue-date').textContent=prettyDate($('issue-date').value);
+      const isEnglish=!/[؀-ۿ]/.test($('course').value);
+      $('p-hours').textContent=$('hours').value.trim()+(isEnglish?' hours':' ساعة');
+      $('p-course-date').textContent=prettyDate($('course-date').value,isEnglish);
+      $('p-issue-date').textContent=prettyDate($('issue-date').value,isEnglish);
+      ['p-hours','p-course-date','p-issue-date'].forEach(id=>{$(id).dir=isEnglish?'ltr':'auto';});
       $('p-number').textContent=$('number').value.trim();
       const qr=$('qr'); qr.replaceChildren();
       if(typeof QRCode==='undefined'){alert('لم يتم تحميل مكتبة QR. أعد تحميل الصفحة أو تحقق من اتصال الملفات.');return false;}
