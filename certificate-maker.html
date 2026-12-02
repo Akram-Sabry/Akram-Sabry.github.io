@@ -70,7 +70,7 @@
     .bottom{position:relative;z-index:2;width:96%;min-height:148px;margin-top:auto;padding:18px 0 8px;border-top:1px solid #d9c596;display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;gap:12px;direction:ltr}
     .issuer-group{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
     .issuer-group>.signature-block{flex:1;min-width:0}
-    .issuer-group>.fast-picture{display:block;flex:0 0 104px;width:104px;max-width:38%;align-self:center}
+    .issuer-group>.fast-picture{display:block;flex:0 0 104px;width:104px;max-width:38%;align-self:center}.stamp-stack{display:flex;flex-direction:column;align-items:center;gap:9px}.stamp-stack .approved-stamp{width:94%;height:auto;display:block;object-fit:contain}
     .issuer-group>.fast-picture>.issuer-stamp{width:100%;margin:0}
     .bottom>.qr-panel{grid-column:2;grid-row:1}
     .lecturer-signature-block{grid-column:3;grid-row:1;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;direction:rtl;text-align:center;color:var(--forest-dark)}
@@ -136,13 +136,13 @@
     .detail{color:#46534c;font-size:11px}.detail strong{color:var(--forest-dark)}
     .details{margin:12px 0 6px}
     .watermark{width:56%;top:50%;opacity:.07}
-    .iso-seals{gap:22px;margin:12px 0 8px;min-height:104px}.iso-seals img,.certificate.design-modern .iso-seals img{width:auto;height:88px;max-height:88px;max-width:118px}
+    .iso-seals{gap:22px;margin:12px 0 8px;min-height:82px}.iso-seals img,.certificate.design-modern .iso-seals img{width:auto;height:68px;max-height:68px;max-width:92px}
     .certificate-message{width:84%;margin:12px 0 0;color:#3f4d46;font-size:clamp(11px,1.3vw,14px);border-color:#c9ad6a}.certificate-message small{color:#6f5d36;font-size:11px}
     .bottom{min-height:150px;padding:20px 0 34px;gap:22px;column-gap:26px;grid-template-columns:1fr 112px 1fr}
     .issuer-group{gap:12px;align-items:flex-start}
-    .issuer-group>.signature-block{min-height:104px;justify-content:flex-start}
+    .issuer-group>.signature-block{min-height:82px;justify-content:flex-start}
     .signature-block strong{font-size:11.5px;color:var(--forest-dark)}
-    .lecturer-signature-block{min-height:104px;justify-content:flex-start}
+    .lecturer-signature-block{min-height:82px;justify-content:flex-start}
     .lecturer-signature-block>span{color:#46534c;font-size:10px}
     .qr{width:86px;height:86px}.qr canvas,.qr img{width:78px!important;height:78px!important}
     .certificate.design-modern .qr-panel{padding:7px 6px 8px;gap:4px}
@@ -154,7 +154,7 @@
     .brand-logo{width:72px;height:72px}.certificate-head{padding-bottom:10px}
     .certificate h2{margin:14px 0 2px}.intro{margin:10px 0 3px}.person{margin:6px 0 7px}
     .certificate.design-modern .decor-bottom,.certificate.design-modern .decor-top{width:20%;height:40px}
-    .iso-seals{margin:8px 0 6px;min-height:100px;gap:18px}.iso-seals img,.certificate.design-modern .iso-seals img{height:88px;max-height:88px;max-width:118px}
+    .iso-seals{margin:8px 0 6px;min-height:78px;gap:18px}.iso-seals img,.certificate.design-modern .iso-seals img{height:68px;max-height:68px;max-width:92px}
     .certificate-message{margin:16px 0 0;padding:9px 24px}
     .bottom{min-height:134px;padding:14px 0 30px;grid-template-columns:1fr 104px 1fr}
     .qr{width:76px;height:76px}.qr canvas,.qr img{width:68px!important;height:68px!important}
@@ -167,11 +167,11 @@
     .course{font-size:calc(clamp(16px,2vw,24px)*var(--k,1))!important}
     .course-panel{padding-top:calc(11px*var(--s,1));padding-bottom:calc(12px*var(--s,1))}
     .iso-seals{margin-top:calc(14px*var(--s,1))!important;margin-bottom:calc(12px*var(--s,1))!important}
-    .iso-seals img,.certificate.design-modern .iso-seals img{height:calc(88px*var(--s,1))!important;max-height:calc(88px*var(--s,1))!important}
+    .iso-seals img,.certificate.design-modern .iso-seals img{height:calc(68px*var(--s,1))!important;max-height:calc(68px*var(--s,1))!important}
     .bottom{padding-bottom:calc(30px*var(--s,1))}
-    @media print{.person{font-size:calc(31pt*var(--k,1))!important}.course{font-size:calc(19pt*var(--k,1))!important}.iso-seals img,.certificate.design-modern .iso-seals img{height:calc(22mm*var(--s,1))!important;max-height:calc(22mm*var(--s,1))!important}}
+    @media print{.person{font-size:calc(31pt*var(--k,1))!important}.course{font-size:calc(19pt*var(--k,1))!important}.iso-seals img,.certificate.design-modern .iso-seals img{height:calc(18mm*var(--s,1))!important;max-height:calc(18mm*var(--s,1))!important}}
     .certificate>*{flex-shrink:0}
-    @media print{.micro{font-size:4pt}.bottom{padding-bottom:12mm}.serial{font-size:8pt}.verify-url{font-size:5.5pt}.verification-note{font-size:6.5pt}.iso-seals img,.certificate.design-modern .iso-seals img{height:22mm;max-height:22mm;max-width:30mm}.brand-logo{width:22mm;height:22mm}.brand-text{font-size:16pt}.brand-text small{font-size:8.5pt}}
+    @media print{.micro{font-size:4pt}.bottom{padding-bottom:12mm}.serial{font-size:8pt}.verify-url{font-size:5.5pt}.verification-note{font-size:6.5pt}.iso-seals img,.certificate.design-modern .iso-seals img{height:18mm;max-height:18mm;max-width:24mm}.brand-logo{width:22mm;height:22mm}.brand-text{font-size:16pt}.brand-text small{font-size:8.5pt}}
 
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,7 +232,7 @@
         <div class="bottom">
           <div class="issuer-group">
             <div class="signature-block" aria-label="توقيع المُصدر"><picture class="fast-picture"><source type="image/webp" srcset="assets/performance/certificate/signature.webp"><img class="signature-image" src="assets/akram-signature.png" alt="توقيع أكرم صبري" width="700" height="222"></picture><strong>م. أكرم صبري · المُصدر</strong></div>
-            <span class="fast-picture"><img class="issuer-stamp" src="assets/khatwa-seal.png" alt="الختم الرسمي لأكاديمية خطوة" width="600" height="600" loading="eager"></span>
+            <span class="fast-picture stamp-stack"><img class="issuer-stamp" src="assets/khatwa-seal.png" alt="الختم الرسمي لأكاديمية خطوة" width="600" height="600" loading="eager"><img class="approved-stamp" src="assets/approved-stamp.png" alt="ختم معتمد أكاديمية خطوة" width="700" height="322" loading="eager"></span>
           </div>
           <div class="qr-panel"><div class="qr" id="qr"><span style="font:10px Arial;color:#617078">QR</span></div><div class="serial" id="p-number">CERTIFICATE NO.</div><div class="verification-note">امسح الرمز للتحقق من سجل الشهادة</div><span class="verify-url">akram-sabry.github.io/certificate-verification</span><small class="template-version">Certificate template v2.2</small></div>
           <div class="lecturer-signature-block" id="lecturer-signature-block" aria-label="اسم المحاضر بخط يدوي زخرفي"><span>المحاضر / Lecturer</span><img class="lecturer-auth-signature" id="p-lecturer-signature-image" src="assets/akram-signature.png" alt="توقيع أكرم صبري" width="700" height="222" aria-hidden="true"><strong class="lecturer-name-text" id="p-lecturer-signature">اسم المحاضر</strong></div>
