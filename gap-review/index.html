@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مراجعة الفجوات — م. أكرم صبري</title><meta name="robots" content="noindex"><style>*,*::before,*::after{box-sizing:border-box}
+:root{--navy:#0E2A47;--navy2:#173D63;--gold:#B8901F;--gold2:#D9B24C;--gold-l:#F3E7C4;--cream:#FAF6EC;--paper:#fff;--ink:#1B2430;--muted:#5B6879;--line:#E6DCC6;--ok:#0E7C66;--warn:#B54708;--bad:#B42318;--info:#1F6F8B;--shadow:0 10px 28px rgba(14,42,71,.08);--radius:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.45;margin:0}
+a{color:var(--navy2)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:linear-gradient(100deg,var(--navy),var(--navy2) 70%);color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 6px 20px rgba(14,42,71,.18)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}
+.brand b{font-size:17px;display:block;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif}
+.brand small{font-size:12px;color:#F4EAD0;opacity:.9}
+.tag{margin-inline-start:auto;font-size:12px;background:rgba(0,0,0,.2);color:#F4EAD0;padding:4px 12px;border-radius:20px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 70px}
+.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--radius);padding:26px 26px;border-inline-start:8px solid var(--gold);box-shadow:var(--shadow)}
+.hero h1{font-size:27px}
+.hero p{margin:10px 0 0;color:#EFE6CF;max-width:780px}
+.notice{display:flex;gap:12px;background:#E8F3EF;border:1px solid #9CCFC1;color:#0B4F41;border-radius:12px;padding:12px 16px;margin:16px 0}
+.notice.honest{background:#FFF6E3;border-color:#E6CB86;color:#5B4306}
+.notice .ic{font-size:22px;line-height:1.3}
+.notice b{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:18px 0}
+.card h2{font-size:20px;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1A1300;font-size:15px;font-weight:700}
+select,button,input{font-family:inherit;font-size:15px}
+select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;min-width:260px;max-width:100%}
+.btn{appearance:none;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:9px 16px;border-radius:10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1300;font-weight:700}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:focus-visible,select:focus-visible,summary:focus-visible,.drop:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.drop{border:2px dashed var(--gold);border-radius:14px;background:#FFFCF4;padding:26px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop.over{background:var(--gold-l);border-style:solid}
+.drop b{font-size:17px;color:var(--navy)}
+.drop small{display:block;color:var(--muted)}
+.files{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.files li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:#fff;font-size:14px}
+.files .fn{font-weight:600;word-break:break-all;flex:1;min-width:140px;unicode-bidi:plaintext;text-align:start}
+.files .meta{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.p-ok{background:#DDF3EC;color:var(--ok)}.p-warn{background:#FCEBD7;color:var(--warn)}.p-bad{background:#FADDD9;color:var(--bad)}.p-info{background:#DDEEF4;color:var(--info)}.p-n{background:#EEF0F3;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.stat{border-radius:14px;padding:14px;border:1px solid var(--line);background:#fff;border-top:5px solid var(--line)}
+.stat b{display:block;font-size:30px;font-family:"Noto Kufi Arabic",sans-serif;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--muted)}
+.stat.ok{border-top-color:var(--ok)}.stat.warn{border-top-color:var(--warn)}.stat.bad{border-top-color:var(--bad)}.stat.n{border-top-color:var(--navy2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-top:10px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;cursor:pointer;color:var(--muted);font-weight:700;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:3px 13px;cursor:pointer;font-size:13.5px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cl{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff;border-inline-start:6px solid var(--line)}
+.cl.s-found{border-inline-start-color:var(--ok)}.cl.s-weak{border-inline-start-color:var(--warn)}.cl.s-missing{border-inline-start-color:var(--bad)}
+.cl summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
+.cl summary::-webkit-details-marker{display:none}
+.cl summary .cn{font-weight:700;color:var(--navy);min-width:52px;direction:ltr;text-align:right}
+.cl summary .ct{flex:1;min-width:160px}
+.cl .body{padding:2px 14px 12px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:14.5px;align-items:start}
+.ev .why{grid-column:2;color:var(--muted);font-size:13px;margin-top:-3px}
+.q{border-radius:12px;background:#F3F6FA;border:1px solid #D9E2EC;padding:10px 14px;margin:10px 0}
+.q .a{font-weight:700;color:var(--navy)}
+.q .exp{font-size:13.5px;color:var(--muted);margin-top:4px}
+.small{font-size:13.5px;color:var(--muted)}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:right;vertical-align:top}
+table.t th{background:var(--gold-l)}
+.tscroll{overflow-x:auto}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13.5px}
+footer img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);vertical-align:middle;margin-inline-end:8px}
+.prog{height:8px;background:#EEE6D2;border-radius:8px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:.2s}
+.err{color:var(--bad);font-size:13px}
+@media(max-width:640px){.tab{padding:8px 8px;font-size:14px}.tabs{gap:0}.hero h1{font-size:22px}.hero{padding:18px}.wrap{padding:14px 12px 60px}.card{padding:14px}select{min-width:0;width:100%}.tag{display:none}.cl summary .ct{flex-basis:100%}.stat b{font-size:26px}}
+@media print{.top,.no-print{display:none}}
+
+.opts{margin-top:10px}.opt{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.readsum{margin:10px 0;padding:8px 12px;border-radius:10px;background:#F3F6FA;border:1px solid #D9E2EC;font-size:14px}
+.rstat{margin-top:10px;padding:8px 12px;border-radius:10px;background:#FFF6E3;border:1px solid #E6CB86;font-size:14px;word-break:break-all}
+.files .notes{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.files li.f-partial{border-color:#E6B77C}.files li.f-unreadable{border-color:#E8A9A2;background:#FFF8F7}
+.warnt{color:var(--warn)}
+.cat{margin:18px 0 8px;color:var(--navy,#0E2A47);font-size:17px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.scard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #E6DCC6;border-radius:12px;background:#fff;text-decoration:none;color:inherit;border-top:4px solid #B8901F;min-height:96px}
+.scard:hover,.scard:focus{box-shadow:0 4px 14px rgba(14,42,71,.15);outline:2px solid #B8901F}
+.scard b{color:#0E2A47;font-size:16px}.scard .sd{font-size:13px;color:#4a5563}.scard .sm{font-size:12px;color:#6b7684}
+.scard .pill{align-self:flex-start;margin-top:auto}
+.q-good{background:#E3F4EA;color:#14693A}.q-mid{background:#FFF1D6;color:#8A5A00}.q-weak{background:#FBE3E0;color:#A32A1E}
+.back{display:inline-block;margin-bottom:6px;color:#0E2A47;font-weight:700;text-decoration:none}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;border:2px solid #0E2A47;background:#fff;text-decoration:none;color:#1B2430}
+.path.gold{border-color:#B8901F;background:#FFF9EA}.path b{font-size:18px;color:#0E2A47}.path .ic{font-size:28px}.path span:last-child{font-size:14px;color:#4a5563;line-height:1.7}
+.path:hover,.path:focus{box-shadow:0 4px 16px rgba(14,42,71,.2)}
+.glink{display:inline-block;margin-top:8px;font-size:13px;color:#0E2A47;font-weight:700}
+@media(max-width:640px){.paths{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.sgrid{grid-template-columns:1fr}}
+.p-gray{background:#E9EDF2;color:#4a5563}.stat.gray{border-top-color:#8a94a3}
+</style></head><body><header class="top">
+ <div class="brand"><img src="data:image/jpeg;base64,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" alt="م. أكرم صبري"><div><b>م. أكرم صبري</b><small>جودة وسلامة غذاء · akram-sabry.github.io</small></div></div>
+ <span class="tag">نموذج تجريبي</span>
+</header>
+<div class="wrap">
+ <section class="hero">
+  <h1>مراجعة الفجوات: إيه الموجود وإيه الناقص؟</h1>
+  <p>اختار المواصفة الأول. بعدها تختار: ترفع ملفاتك وسجلاتك والصفحة تقولك إيه الموجود وإيه الناقص، أو تفتح كل بنود المواصفة في الدليل التفاعلي.</p>
+ </section>
+ <div class="notice"><div class="ic">🔒</div><div><b>ملفاتك مابتخرجش من جهازك.</b>القراءة والتحليل (وكمان OCR للصور والـ PDF الممسوح) بيتموا بالكامل داخل المتصفح بتاعك. مفيش رفع لأي سيرفر ولا حفظ للمحتوى، وبمجرد ما تقفل الصفحة أو تضغط «مسح» كل حاجة بتتمسح. مكونات القراءة بتتحمل من نفس الموقع بس (مفيش خدمات خارجية).</div></div>
+ <div class="notice honest"><div class="ic">⚖️</div><div><b>مهم تفهم حدود الأداة.</b>دي مطابقة نصية بالكلمات والعبارات (عربي وإنجليزي) بين ملفاتك وقائمة الأدلة المتوقعة في الدليل التفاعلي. مش حكم مدقق، ومش بتقيس التطبيق الفعلي في الموقع، ومش نسبة جاهزية للشهادة. الأدلة المتوقعة أمثلة شائعة مش كلها إلزامية في المواصفة نفسها. المدقق الحقيقي هو اللي بيقرر.</div></div>
+
+ <section id="v-home">
+  <div class="card"><h2><span class="num">1</span> اختار المواصفة</h2><p class="small">الأرقام بتعدّ بنود المواصفة والأدلة المتوقعة في الدليل التفاعلي لكل مواصفة. علامة «دقة المطابقة» جاية من اختبارات على ملفات تجريبية، وبتتحدث كل ما اتحسّن المطابقة.</p><div id="stdgrid"></div></div>
+ </section>
+ <section id="v-paths" hidden>
+  <div class="card"><a class="back" href="#/">← تغيير المواصفة</a>
+   <h2 id="pname"></h2><p class="small" id="pfull"></p><p class="small" id="pcount"></p><p id="pqual" class="small"></p>
+   <h3 class="cat">اختار طريقك</h3>
+   <div class="paths">
+    <a class="path gold" id="pup" href="#"><span class="ic">📂</span><b>ارفع ملفاتك وسجلاتك</b><span>الصفحة تقرأها (حتى الممسوح والصور) وتطلعلك إيه الموجود وإيه الناقص في كل بند، مع أسئلة مدقق محتملة. الملفات بتفضل على جهازك.</span></a>
+    <a class="path" id="pguide" href="#" target="_blank" rel="noopener"><span class="ic">📖</span><b>افتح كل البنود في الدليل</b><span>شرح كل بند وأسئلة المدقق والأدلة المطلوبة وأمثلة، في الدليل التفاعلي لنفس المواصفة.</span></a>
+   </div>
+  </div>
+ </section>
+ <section id="v-work" hidden>
+  <div class="card"><a class="back" id="wback" href="#">← رجوع</a> <h2 style="display:inline"><span id="wname"></span></h2> <a class="btn ghost sm" id="wguide" href="#" target="_blank" rel="noopener">📖 الدليل الكامل ↗</a>
+   <p class="small" id="stdinfo"></p><p class="small" id="wqual"></p></div>
+ <section class="card" id="s2">
+  <h2><span class="num">2</span> ارفع المستندات والإجراءات</h2>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="اسحب الملفات هنا أو اضغط للاختيار">
+   <b>اسحب الملفات هنا أو اضغط للاختيار</b>
+   <small>PDF (حتى الممسوح) · Word · Excel · PowerPoint · صور JPG/PNG/HEIC · TXT/CSV · ZIP</small>
+   <input type="file" id="file" multiple accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.pptx,.ppt,.odt,.ods,.odp,.rtf,.txt,.md,.zip,.html,.heic,.heif,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,application/pdf,image/*" hidden>
+  </div>
+  <div class="row opts"><label class="opt"><input type="checkbox" id="ocr" checked> قراءة الصور والـ PDF الممسوح بـ OCR (عربي + إنجليزي)</label><label class="opt">حد صفحات OCR لكل ملف <select id="ocrpages"><option>10</option><option selected>30</option><option>60</option><option>120</option></select></label><button class="btn ghost sm" id="camb" type="button" onclick="document.getElementById('cam').click()">📷 تصوير ورقة بالكاميرا</button><input type="file" id="cam" accept="image/*" capture="environment" hidden></div>
+  <p class="small">OCR بيحمّل حوالي 12 ميجا أول مرة، وبياخد من ثواني لدقائق للصفحة على الموبايل. قراءته للعربي تقريبية.</p>
+  <div class="readsum" id="readsum" hidden></div>
+  <ul class="files" id="files"></ul>
+  <div class="rstat" id="rstat" role="status" aria-live="polite" hidden></div>
+  <div class="prog" id="prog" hidden><i></i></div>
+  <div class="row">
+   <button class="btn gold" id="run" disabled>▶ شغّل المحاكاة</button>
+   <button class="btn ghost" id="clear" disabled>مسح الملفات والنتيجة</button><button class="btn ghost" id="cancel" hidden>⏹ إيقاف القراءة</button>
+   <span id="smp"><span class="small">أو جرّب بعينة تجريبية (شركة وهمية):</span>
+   <button class="btn ghost sm" id="smpA">عينة مجموعة شبه كاملة</button>
+   <button class="btn ghost sm" id="smpB">عينة مجموعة ضعيفة</button></span>
+  </div>
+ </section>
+
+ <section class="card" id="res" hidden>
+  <h2><span class="num">3</span> النتيجة</h2>
+  <p class="small" id="resnote"></p>
+  <div class="stats" id="stats"></div>
+  <div class="row no-print"><button class="btn gold" id="dlhtml">⬇ تحميل التقرير (HTML)</button><button class="btn ghost" id="dlcsv">⬇ جدول الفجوات (CSV)</button><button class="btn ghost" id="prt">🖨 طباعة / PDF</button></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" aria-selected="true" data-t="gaps">تقرير الفجوات</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="aud">محاكاة أسئلة المدقق</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="fl">الملفات</button>
+  </div>
+  <div id="t-gaps"><div class="filters" id="filters"></div><div id="gaplist"></div></div>
+  <div id="t-aud" hidden></div>
+  <div id="t-fl" hidden></div>
+ </section>
+ </section>
+ <footer><img src="data:image/jpeg;base64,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" alt=""><span>إعداد م. أكرم صبري · <a href="https://akram-sabry.github.io/" target="_blank" rel="noopener">akram-sabry.github.io</a> · مرجعية البنود مأخوذة من الأدلة التفاعلية للمواصفات وليست نص المواصفة الرسمي</span></footer>
+</div>
+<script>(function(){"use strict";
+var $=function(s){return document.querySelector(s)};
+/* ---------- normalization ---------- */
+function norm(s){
+ s=String(s||"").normalize("NFKC").toLowerCase();
+ s=s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ئ/g,"ي").replace(/ؤ/g,"و");
+ s=s.replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632)});
+ return s.replace(/[^a-z0-9\u0621-\u064A]+/g," ").trim();
+}
+function stem(t){
+ if(/^[a-z0-9]+$/.test(t)){ if(t.length>3&&/s$/.test(t)&&!/ss$/.test(t))t=t.slice(0,-1); return t;}
+ t=t.replace(/^(وال|بال|لل|كال|فال|ال)/,"");
+ if(t.length>4)t=t.replace(/(ات|ون|ين|ان)$/,"");
+ if(t.length>3)t=t.replace(/ه$/,"");
+ return t;
+}
+function toks(s){return norm(s).split(" ").filter(Boolean).map(stem)}
+var GENERIC={},ALWAYS={};
+"سجل سجلات نموذج قايمه قائمه جدول مصفوفه بطاقه بطاقات ورقه كل او مع في من علي الي عن ان وجد ما تم يشمل لكل بحسب بين عند ثم هذا هذه الا".split(" ").forEach(function(w){ALWAYS[stem(norm(w))]=1;GENERIC[stem(norm(w))]=1});
+"بعد قبل اعاد مقدم محضر محاضر تقرير تقارير خطه وثيقه ملف مستند قرار جوده نظام معلومات موثقه المنظمه شركه الخاص خاص المقدمه المرسل له الاجراءات فعليه".split(" ").forEach(function(w){GENERIC[stem(norm(w))]=1});
+var GROUPS=[["سياسة", "policy"], ["هدف", "أهداف", "objective", "objectives", "target"], ["مخاطر", "مخاطرة", "خطر", "risk", "risks"], ["فرص", "فرصة", "opportunity", "opportunities"], ["سياق", "context"], ["أطراف معنية", "الأطراف المعنية", "stakeholder", "stakeholders", "interested parties", "أصحاب المصلحة"], ["نطاق", "scope"], ["عمليات", "عملية", "process", "processes"], ["مستند", "وثيقة", "وثائق", "مستندات", "document", "documents", "documented"], ["تدقيق", "مدقق", "مدققين", "audit", "audits", "auditor", "internal audit"], ["مراجعة الإدارة", "management review"], ["مراجعة", "review"], ["عدم مطابقة", "غير مطابق", "غير المطابق", "nonconformity", "non-conformity", "non conformity", "ncr", "nonconforming", "non conforming"], ["تصحيحي", "إجراء تصحيحي", "corrective", "capa", "corrective action"], ["مورد", "موردين", "مزود", "مزودين", "supplier", "suppliers", "vendor", "vendors", "مزودي", "مزودو", "provider", "providers"], ["معايرة", "calibration", "calibrate"], ["تدريب", "تدريبي", "training"], ["كفاءة", "كفاءات", "competence", "competency", "skills", "efficiency", "efficient"], ["وعي", "awareness", "توعية", "توعيه"], ["تواصل", "اتصال", "communication"], ["عميل", "عملاء", "زبون", "customer", "customers", "client", "clients"], ["شكوى", "شكاوى", "complaint", "complaints"], ["رضا", "satisfaction"], ["تصميم", "تطوير", "design", "development"], ["تغيير", "تغييرات", "change", "changes"], ["تتبع", "traceability", "trace"], ["تعريف", "تحديد", "identification", "identify", "determine", "determining", "determination", "determined"], ["إفراج", "إطلاق", "release"], ["فحص", "تفتيش", "inspection", "inspect", "scan", "scans", "scanning"], ["صيانة", "maintenance"], ["بنية تحتية", "infrastructure", "معدات", "equipment", "machinery"], ["أجهزة", "جهاز", "instrument", "instruments", "devices"], ["بيئة", "environment"], ["معرفة", "knowledge"], ["عقد", "عقود", "طلب", "طلبات", "contract", "order", "orders", "purchase order"], ["اتفاقية", "agreement"], ["ممتلكات", "property", "assets", "أصول", "asset"], ["حفظ", "تخزين", "storage", "preservation", "مخازن", "warehouse", "مخزن", "store", "stores", "storeroom"], ["تسليم", "شحن", "delivery", "shipping"], ["مؤشر", "مؤشرات", "kpi", "kpis", "indicator", "indicators"], ["تحسين", "improvement", "improve"], ["أخلاق", "أخلاقي", "سلوك", "ethics", "conduct"], ["ثقافة", "culture"], ["هيكل تنظيمي", "organization chart", "org chart", "organizational chart", "organigram", "هيكل", "مخطط تنظيمي", "المخطط التنظيمي", "organogram", "organisation chart"], ["توصيف وظيفي", "وصف وظيفي", "job description", "أوصاف وظيفية", "الأوصاف الوظيفية", "job descriptions", "job profile", "job profiles"], ["مسؤوليات", "مسؤولية", "responsibilities", "responsibility", "raci"], ["صلاحيات", "سلطات", "authority", "authorities"], ["ممثل الإدارة", "management representative", "quality representative"], ["مواصفة", "مواصفات", "specification", "specifications"], ["قانوني", "قانونية", "legal", "regulatory", "تشريعات", "لوائح", "رقابي", "رقابية", "regulator", "regulators"], ["نسخ احتياطي", "backup"], ["احتفاظ", "retention"], ["إتلاف", "disposal", "destruction"], ["إصدار", "version", "revision", "rev", "issue", "محدث", "محدثة", "updated", "revised"], ["ضبط", "control", "مراقبة", "قياس", "رصد", "measurement", "monitoring", "تدابير", "تدبير", "measures", "measure", "arrangements", "monitor", "monitored", "monitors", "measuring"], ["سحب", "استرجاع", "recall", "withdrawal"], ["مرتجع", "مرتجعات", "returns", "return"], ["ضمان", "warranty"], ["احتمال", "likelihood", "probability"], ["أثر", "impact", "severity", "آثار", "اثار", "impacts"], ["استمرارية", "continuity", "bcp"], ["اجتماع", "اجتماعات", "لقاء", "لقاءات", "meeting", "meetings"], ["تقييم", "تقويم", "evaluation", "assessment", "assess"], ["دروس مستفادة", "lessons learned"], ["تعاقب", "succession"], ["حرارة", "temperature"], ["رطوبة", "humidity"], ["وردية", "shift"], ["قوى عاملة", "عمالة", "manpower", "workforce", "staff", "موظفين", "عاملين", "العاملون"], ["استلام", "receiving", "incoming"], ["شراء", "purchase", "procurement", "purchasing"], ["ملصق", "ملصقات", "label", "labels", "labelling", "وسم", "توسيم", "labeling", "marking"], ["ادعاءات", "claims"], ["دفعة", "دفعات", "batch", "batches", "لوت", "لوتات", "lot", "lots"], ["إنتاج", "production", "تشغيل", "operation", "operations", "تشغيلية"], ["معلمات", "parameters", "إعدادات", "settings"], ["ترقيم", "numbering", "coding", "ترميز"], ["تحقق", "verification", "verify"], ["صلاحية", "validation", "validity"], ["ميزانية", "budget"], ["موارد", "resources", "resource"], ["اعتماد", "موافقة", "approval", "approved"], ["تعليمات عمل", "تعليمات", "work instruction", "work instructions", "sop", "تعليمات تشغيل", "تعليمات التشغيل", "operating instructions", "operational instructions"], ["استبيان", "استبيانات", "survey", "questionnaire"], ["تغذية راجعة", "feedback"], ["اتجاه", "trend", "trends"], ["باريتو", "pareto"], ["مدونة", "code of conduct"], ["بلاغ", "بلاغات", "إبلاغ", "reporting", "whistleblowing", "hotline"], ["حوافز", "incentives"], ["مناخ", "climate"], ["ورشة", "workshop"], ["تراخيص", "ترخيص", "license", "licence", "licenses", "permit", "permits", "تصريح", "تصاريح"], ["شهادة", "شهادات", "certificate", "certificates", "certification"], ["استبعاد", "exclusion", "exclusions", "not applicable"], ["مواقع", "sites", "locations"], ["مالك", "ملاك", "owner", "owners", "process owner"], ["لوحة", "dashboard", "board"], ["تحليل", "analysis", "analyze"], ["مستفادة", "دروس", "lessons", "lesson"], ["أعطال", "breakdown", "breakdowns", "failures"], ["إصلاحات", "repair", "repairs"], ["ساعات", "إضافي", "overtime"], ["تعريفي", "توجيه", "onboarding", "induction", "إرشاد", "ارشاد", "briefing", "guidance"], ["تسليم الوردية", "handover"], ["خطر", "hazard"], ["أداء", "performance"], ["رقابة", "governance"], ["موقعة", "موقع", "signed", "signature", "signatures", "توقيع", "توقيعات"], ["عمل", "work"], ["معالجة", "treatment", "handling", "treat", "مناولة"], ["مرتبط", "related"], ["مطابقة", "مطابق", "conformity", "conforming", "compliance", "امتثال"], ["إدارة", "management"], ["منتج", "منتجات", "product", "products"], ["متطلب", "متطلبات", "requirement", "requirements"], ["مدخل", "مدخلات", "input", "inputs"], ["مخرج", "مخرجات", "output", "outputs"], ["ربط", "مطابقة جدول", "mapping", "linkage", "linked"], ["متابعة", "follow-up", "follow up", "tracking"], ["نتيجة", "نتائج", "result", "results"], ["برنامج", "programme", "program", "خطة", "خطط", "plan", "plans"], ["داخلي", "داخلية", "internal"], ["حرج", "حرجة", "critical"], ["فعالية", "effectiveness", "effective"], ["رئيسية", "رئيسي", "master"], ["اختبار", "test", "testing", "exam"], ["تعديل", "تعديلات", "amendment", "modification", "modifications"], ["نسخ", "نسخة", "copy", "copies"], ["سنوي", "سنوية", "annual", "yearly"], ["مشروع", "مشروعات", "project", "projects", "مشاريع"], ["تنظيمي", "تنظيمية", "regulatory", "authorities"], ["مبرر", "مبررات", "تبرير", "justification", "justified"], ["تنفيذ", "implementation", "implemented", "execution", "executed", "carried out", "performed", "performing"], ["مؤقت", "موقت", "temporary"], ["احتياطي", "احتياطية", "backup", "standby"], ["قالب", "template", "نموذج", "نماذج", "form", "forms", "استمارة", "استمارات", "templates"], ["تحديث", "update", "updating"], ["أمر", "order"], ["بيان", "statement", "كشف", "كشوف", "statements", "sheet", "sheets"], ["تجربة", "trial", "pilot", "test run"], ["تنازل", "تنازلات", "concession", "concessions", "waiver"], ["تصرف", "disposition"], ["عرض", "presentation"], ["تعاقدي", "تعاقدية", "contractual"], ["خبرة", "experience"], ["معيار", "معايير", "criteria", "criterion"], ["خطأ", "error", "mistake"], ["جرد", "inventory", "مخزون", "stock", "stocks"], ["تلف", "damage", "damaged"], ["فقد", "loss", "lost"], ["حماية", "protection"], ["ملكية فكرية", "intellectual property"], ["توريد", "supply"], ["قبول", "acceptance", "accept"], ["معتمد", "معتمدين", "approved"], ["مصفاة", "filter"], ["مصور", "مصورة", "illustrated", "pictorial"], ["مراحل", "stages", "phases"], ["موجز", "brief"], ["سابق", "سابقة", "previous", "prior"], ["تعارض", "conflict", "conflicts"], ["مشكلات", "مشكلة", "problem", "problems"], ["حزمة", "package"], ["ملاحظات", "ملاحظة", "findings", "observations", "finding"], ["سبب جذري", "السبب الجذري", "root cause"], ["اقتراحات", "اقتراح", "suggestions", "suggestion", "مقترح", "proposed", "proposal", "مقترحات"], ["حدث", "حوادث", "incident", "incidents"], ["مفتوح", "open"], ["متأخر", "متأخرة", "overdue", "late"], ["موثق", "documented"], ["خارجي", "خارجية", "external"], ["إلكتروني", "إلكترونية", "electronic"], ["توزيع", "distribution"], ["جدوى", "feasibility"], ["مراسلات", "correspondence"], ["مهم", "مهمة", "important", "key", "أهمية", "significance", "significant", "importance"], ["معارف", "knowledge"], ["مهام", "tasks", "duties"], ["بدائل", "بديل", "alternate", "alternates", "backups", "بدلاء", "deputies", "substitutes"], ["تفويض", "delegation", "deputy"], ["مقابل", "against"], ["رجعي", "retrospective"], ["فشل", "failure"], ["تدريبها", "trainings"], ["يومي", "daily"], ["وقائية", "وقائي", "preventive", "preventative"], ["شفهي", "شفهية", "verbal", "oral"], ["اختلاف", "اختلافات", "differences", "discrepancies", "deviation", "انحراف", "انحرافات", "deviations", "deviate"], ["تأخير", "delay", "delays"], ["تأكيد", "confirmation", "confirm"], ["تنبيه", "تنبيهات", "alert", "alerts", "notification"], ["إثبات", "proof", "evidence"], ["مرفق", "attached", "attachment"], ["ضوابط", "controls"], ["خام", "raw", "raw material", "raw materials"], ["نهائي", "final", "finished"], ["نقل", "transport", "transportation"], ["أولى", "first", "initial"], ["استثناء", "استثناءات", "exception", "exceptions"], ["لجنة", "committee"], ["تكرار", "recurrence", "repeat", "repeated"], ["شهري", "شهرية", "monthly"], ["محجوز", "hold", "quarantine", "held", "حجز", "حجر", "hold and release"], ["مخطط", "planned"], ["ملاحظ", "مدقق مؤهل", "مؤهلات", "qualification", "qualifications", "qualified", "تأهيل"], ["قرار", "قرارات", "decision", "decisions"], ["اتجاه استراتيجي", "strategic direction", "استراتيجي", "strategic"], ["وظيفي", "وظيفة", "job", "position"], ["ممثل", "representative"], ["تنظيف", "نظافة", "تنظيفات", "cleaning", "clean", "cleanliness", "sanitation"], ["تطهير", "تعقيم", "disinfection", "sanitizing", "sanitising", "sterilization", "sanitization"], ["غسيل", "غسل", "مغسلة", "washing", "wash", "laundry"], ["غسل الأيدي", "غسيل الأيدي", "handwashing", "hand washing", "hand wash"], ["مواد", "مادة", "materials", "material"], ["صور", "صورة", "photos", "photo", "photographs", "photograph", "pictures", "images"], ["خريطة", "خرائط", "map", "maps"], ["جولة", "جولات", "tour", "walkthrough", "walk-through", "inspection round"], ["إخطار", "اخطار", "إخطارات", "notice", "notices"], ["فريق", "فرق", "team", "teams"], ["تحاليل", "تحليلات", "lab analysis", "lab analyses", "laboratory analysis", "laboratory tests", "lab tests", "lab results"], ["فاتورة", "فواتير", "invoice", "invoices"], ["سلامة", "safety"], ["عينة", "عينات", "sample", "samples", "sampling", "أخذ العينات", "اخذ عينات", "أخذ عينة", "sample taking"], ["منطقة", "مناطق", "area", "areas", "zone", "zones"], ["حضور", "attendance", "attendees", "sign in sheet", "attendance sheet"], ["مخطط تدفق", "تدفق", "flow diagram", "flowchart", "flow chart", "process flow", "flow"], ["مياه", "ماء", "water"], ["استخدام", "use", "usage", "used"], ["وصف", "description", "describe"], ["أدوات", "أداة", "tools", "tool", "utensils"], ["إيصال", "إيصالات", "receipt", "receipts"], ["غذاء", "أغذية", "غذائي", "غذائية", "food", "foods", "foodstuff"], ["prp", "prps", "برامج المتطلبات الأساسية", "prerequisite programs", "prerequisite programmes", "prerequisite", "prerequisites", "pre-requisite"], ["ccp", "ccps", "نقطة تحكم حرجة", "نقاط التحكم الحرجة", "critical control point", "critical control points"], ["haccp", "هاسب", "hazard analysis and critical control points"], ["مسحات", "مسحة", "swab", "swabs", "swabbing"], ["مقاول", "مقاولين", "مقاولون", "contractor", "contractors", "subcontractor", "subcontractors"], ["حساسية", "مسببات الحساسية", "allergen", "allergens", "allergy", "allergies"], ["طوارئ", "طارئ", "طارئة", "emergency", "emergencies"], ["آفات", "افات", "مكافحة الآفات", "مكافحة الافات", "pest", "pests", "pest control", "pest management"], ["حدود", "limit", "limits"], ["مبيد", "مبيدات", "pesticide", "pesticides", "agrochemical", "agrochemicals", "plant protection product", "plant protection products"], ["خدمات", "خدمة", "service", "services"], ["فصل", "segregation", "separation", "separate"], ["مركبات", "مركبة", "vehicles", "vehicle", "fleet"], ["إقرار", "اقرار", "إقرارات", "declaration", "declarations", "undertaking", "acknowledgement"], ["رش", "spraying", "spray"], ["مصنع", "مصانع", "factory", "plant", "factories", "premises"], ["مرافق", "facilities", "facility", "utilities"], ["أمن", "security", "secure"], ["عبوات", "عبوة", "containers", "container", "packs", "pack"], ["زوار", "زائر", "visitor", "visitors"], ["زيارة", "زيارات", "مأمورية", "مأموريات", "visit", "visits", "inspection visit", "inspection visits"], ["صرف صحي", "مصارف", "مصرف", "drainage", "sewage", "wastewater", "sewer", "drain", "drains"], ["أجور", "أجر", "wages", "wage", "salaries", "salary", "payroll", "pay"], ["أنشطة", "نشاط", "activity", "activities"], ["دراسة", "دراسات", "study", "studies"], ["دليل", "أدلة", "manual", "manuals", "handbook", "guide", "guideline", "guidelines"], ["فهرس", "index", "catalog", "catalogue", "directory", "فهارس"], ["دخول", "وصول", "access", "entry"], ["زجاج", "glass"], ["كسر", "breakage", "broken", "breaking"], ["نفايات", "نفاية", "مخلفات", "waste", "wastes", "refuse"], ["معمل", "معامل", "lab", "labs", "laboratory", "laboratories", "مختبر", "مختبري", "مختبرات"], ["تعبئة", "filling", "fill", "bottling"], ["تصحيح", "correction", "corrections"], ["مصطلحات", "قاموس", "glossary", "terminology"], ["حساب", "حسابات", "account", "accounts", "calculation", "calculations"], ["فجوة", "فجوات", "gap", "gaps"], ["هواء", "air"], ["تصنيف", "classification", "classify", "categorization", "classified"], ["استبدال", "تبديل", "replacement", "replace", "substitution", "swap"], ["لافتة", "لافتات", "signage", "sign", "signs"], ["كيماويات", "كيميائي", "كيماوي", "كيميائية", "chemical", "chemicals"], ["خط", "خطوط", "line", "lines", "production line"], ["cb", "جهة منح الشهادات", "هيئة منح الشهادات", "certification body", "certifying body"], ["منصة", "منصات", "platform", "platforms"], ["جهة", "جهات", "party", "parties"], ["خطوة", "خطوات", "step", "steps"], ["غرفة", "غرف", "room", "rooms"], ["تحقيق", "investigation", "investigations", "investigate"], ["حاوية", "حاويات", "bin", "bins", "skip"], ["cip", "clean in place", "التنظيف في المكان"], ["تدوير", "recycling", "recycle", "recycled"], ["شخصي", "شخصية", "personal"], ["معدات الوقاية الشخصية", "ppe", "personal protective equipment", "protective equipment"], ["صحي", "صحية", "صحة", "health", "hygiene", "hygienic"], ["جديد", "new"], ["محيط", "surroundings", "perimeter"], ["مسار", "route", "path", "routing"], ["حركة", "movement", "traffic"], ["شبكة", "network", "networks"], ["إضاءة", "إنارة", "مصابيح", "lighting", "lights", "illumination", "lamp", "lamps", "bulbs"], ["كاشف المعادن", "كاشف معادن", "metal detector", "metal detection", "metal detectors"], ["معادن", "معدن", "metal", "metals"], ["مغناطيس", "مغانط", "magnet", "magnets", "magnetic"], ["رفض", "مرفوض", "مرفوضة", "reject", "rejects", "rejected", "rejection", "refusal"], ["إنذار", "alarm", "alarms"], ["دور", "أدوار", "role", "roles"], ["التزام", "commitment", "commit", "obligation", "obligations"], ["غش", "احتيال", "fraud", "adulteration", "food fraud"], ["أعضاء", "members", "member"], ["شجرة", "أشجار", "tree", "trees", "orchard"], ["مرجعي", "reference", "references"], ["إعادة تصنيع", "إعادة تشغيل", "rework", "reworked", "reprocessing", "reprocess"], ["خزان", "خزانات", "tank", "tanks"], ["atp", "atp test", "atp bioluminescence"], ["جمع", "collection", "collect"], ["إخلاء", "evacuation", "evacuate"], ["تمرين", "تمارين", "drill", "drills", "mock drill", "exercise", "exercises"], ["سماد", "أسمدة", "تسميد", "fertilizer", "fertilizers", "fertiliser", "fertilisers", "fertilization", "manure"], ["إغلاق", "closure", "closing", "close out", "closeout"], ["شعار", "logo", "logos"], ["تسجيل", "registration", "enrolment", "enrollment"], ["ملحق", "appendix", "annex", "addendum"], ["موازنة", "mass balance", "reconciliation", "balance"], ["تهديد", "تهديدات", "threat", "threats"], ["أفراد", "أشخاص", "individuals", "persons", "people", "personnel"], ["باب", "أبواب", "door", "doors"], ["دوري", "periodic", "periodical", "periodically", "regular", "regularly"], ["استجابة", "ردود", "response", "responses", "respond"], ["تبريد", "cooling", "refrigeration", "chilling", "chiller", "refrigerated"], ["فني", "technical", "technician"], ["مبدأ", "مبادئ", "principle", "principles"], ["نسبة", "نسب", "ratio", "ratios", "percentage"], ["طاقة", "energy", "power"], ["تربة", "soil", "soils"], ["محتوى", "content", "contents"], ["منتهي", "expired", "expiry", "expiration", "expire", "منتهي الصلاحية", "منتهية الصلاحية"], ["سري", "سرية", "confidential", "confidentiality"], ["ميداني", "on site", "onsite", "site visit"], ["علمي", "scientific"], ["أرشيف", "archive", "archives", "archiving"], ["ختم", "أختام", "seal", "seals", "stamp", "stamps"], ["انتقال", "transition", "migration"], ["عزل", "isolation", "segregate"], ["منع", "prevention", "prevent", "preventing"], ["تحميل", "loading", "load", "upload", "download"], ["مشرف", "مشرفين", "supervisor", "supervisors", "supervision"], ["زي", "ملابس", "uniform", "uniforms", "clothing", "garments", "workwear"], ["سلسلة الحضانة", "chain of custody", "coc"], ["سلسلة", "chain", "chains"], ["ملامسة", "ملامس", "contact", "contacts", "food contact"], ["عناصر", "عنصر", "elements", "element"], ["ايزو", "iso"], ["استهلاك", "consumption", "consumed"], ["حقل", "حقول", "field", "fields", "plot", "plots"], ["كلور", "chlorine", "chlorination"], ["مصيدة", "مصايد", "trap", "traps", "bait station", "bait stations"], ["متبقيات", "متبقي", "residue", "residues"], ["تطبيق", "application", "applying"], ["دعم", "support", "supporting"], ["شروط", "ظروف", "conditions", "terms", "terms and conditions"], ["رسالة", "رسائل", "messages", "message", "emails", "email", "letters"], ["فحوص", "فحوصات", "examination", "examinations", "checks", "check", "checking", "checked"], ["أرضية", "أرضيات", "floor", "floors"], ["تهوية", "ventilation", "aeration"], ["تركيب", "installation", "install", "installed"], ["قطع غيار", "spare parts", "spares", "parts"], ["أكل", "وجبات", "كافتيريا", "مطعم", "eating", "meals", "canteen", "cafeteria"], ["أسبوعي", "أسبوعية", "weekly"], ["فائض", "فايض", "surplus", "excess", "leftover"], ["أعلاف", "علف", "feed", "feeds", "animal feed", "fodder"], ["توصية", "توصيات", "recommendation", "recommendations"], ["بروتوكول", "protocol", "protocols"], ["ميكروبي", "ميكروبيولوجي", "microbial", "microbiological", "microbiology"], ["لاصق", "adhesive", "glue", "tape"], ["ضغط", "pressure"], ["مستقل", "independent"], ["منشأ", "origin", "provenance"], ["جاهزية", "readiness", "ready", "preparedness"], ["تخفيف", "mitigation", "mitigate", "reduction"], ["حصاد", "harvest", "harvesting", "harvested"], ["مخالفة", "مخالفات", "violation", "violations", "infringement", "infringements"], ["مزرعة", "مزارع", "farm", "farms", "farming"], ["رسوم", "fees", "fee", "charges", "رسم", "رسوم بيانية", "chart", "charts", "graph", "graphs"], ["زراعة", "زراعي", "زراعية", "محصول", "محاصيل", "cultivation", "agricultural", "agriculture", "crop", "crops"], ["ري", "irrigation", "irrigating"], ["ipm", "الإدارة المتكاملة للآفات", "integrated pest management"], ["طريقة", "طرق", "method", "methods", "methodology", "منهجية"], ["مستشار", "استشاري", "مشاور", "consultant", "consultants", "consulting", "advisory"], ["أساسي", "أساسية", "basic", "essential", "fundamental", "core"], ["جدول زمني", "زمني", "timeline", "timetable"], ["معدل", "rate", "rates"], ["رسمي", "formal", "official"], ["تجهيز", "preparation", "prepare"], ["عمر افتراضي", "عمر التخزين", "shelf life", "shelf-life"], ["مستوى", "مستويات", "level", "levels"], ["كفاية", "adequacy", "adequate", "sufficient"], ["وسيط", "وسطاء", "intermediary", "broker", "middleman", "trader", "traders"], ["محاكاة", "simulation", "mock", "mock recall", "simulate"], ["غاز", "غازات", "gas", "gases"], ["مشغل", "مشغلين", "operator", "operators"], ["حوض", "أحواض", "basin", "basins", "sink", "sinks"], ["مخصص", "مخصصة", "dedicated", "designated"], ["تفريغ", "unloading", "discharge"], ["منظف", "منظفات", "detergent", "detergents", "cleaner", "cleaners", "cleaning agent"], ["مركز", "center", "centre"], ["تسلسل", "sequence", "sequencing"], ["أزمة", "أزمات", "crisis", "crises"], ["أدوية", "دواء", "medicine", "medicines", "veterinary drugs"], ["أعراض", "symptoms", "symptom", "illness", "sickness"], ["طبي", "طبية", "medical"], ["coa", "certificate of analysis", "شهادة تحليل"], ["تفسير", "interpretation", "explanation"], ["تلوث", "التلوث", "contamination", "contaminated", "pollution", "cross contamination"], ["مفاتيح", "keys", "key control"], ["مبيعات", "sales"], ["صندوق", "صناديق", "box", "boxes", "crate", "crates"], ["سكن", "accommodation", "housing", "dormitory"], ["تحويل", "conversion", "transfer", "transformation"], ["مشتل", "مشاتل", "nursery", "nurseries"], ["تجديد", "renewal", "renew"], ["طقس", "weather"], ["مشاركة", "participants", "participation"], ["mrl", "الحد الأقصى للمتبقيات", "maximum residue limit", "maximum residue limits"], ["بلاستيك", "plastic", "plastics"], ["احتياج", "احتياجات", "needs", "need", "demand"], ["gmp", "ممارسات التصنيع الجيد", "good manufacturing practice", "good manufacturing practices"], ["ghp", "ممارسات النظافة الجيدة", "good hygiene practice", "good hygiene practices"], ["مرخص", "مرخصة", "licensed"], ["مباشر", "direct"], ["إطار", "framework"], ["استثمار", "investment"], ["غطاء", "أغطية", "cover", "covers", "lid", "lids"], ["أطفال", "عمالة الأطفال", "children", "child", "child labour", "child labor"], ["أصول المعلومات", "information assets", "asset register"], ["تشفير", "encryption", "encrypt", "cryptography", "cryptographic"], ["ثغرة", "ثغرات", "vulnerability", "vulnerabilities"], ["اختراق", "breach", "intrusion", "breaches"], ["كلمة المرور", "كلمات المرور", "password", "passwords"], ["حادث أمني", "حوادث أمنية", "security incident", "security incidents"], ["بيئي", "بيئية", "environmental"], ["جوانب بيئية", "جانب بيئي", "environmental aspect", "environmental aspects", "aspect", "aspects", "جوانب", "جانب"], ["انبعاثات", "انبعاث", "emissions", "emission"], ["إصابة", "إصابات", "injury", "injuries", "accident", "accidents"], ["إسعافات أولية", "first aid"], ["حريق", "إطفاء", "طفايات", "طفاية", "fire", "fires", "fire fighting", "firefighting", "extinguisher", "extinguishers"], ["عدم اليقين", "عدم يقين", "uncertainty", "measurement uncertainty"], ["قابلية التتبع القياسي", "metrological traceability"], ["اختبار الكفاءة", "اختبارات الكفاءة", "proficiency testing", "proficiency test", "interlaboratory comparison"], ["مواد مرجعية", "مادة مرجعية", "reference materials", "reference material"], ["حيادية", "impartiality"], ["طرق الاختبار", "طريقة الاختبار", "test methods", "test method"], ["تقييم المخاطر", "risk assessment", "risk evaluation"], ["قبول المخاطر", "شهية المخاطر", "risk acceptance", "risk appetite"], ["أمن مادي", "physical security"], ["سجل", "سجلات", "record", "records", "log", "logs", "register", "registry"], ["قائمة", "قوائم", "قايمه", "list", "lists", "checklist", "checklists"], ["جدول", "جداول", "table", "tables", "schedule", "schedules"], ["إجراء", "إجراءات", "اجراء", "procedure", "procedures"], ["محضر", "محاضر", "minutes", "meeting minutes"], ["تقرير", "تقارير", "report", "reports"], ["مصفوفة", "مصفوفات", "matrix", "matrices"], ["بطاقة", "بطاقات", "card", "cards"], ["ترقيع", "patching", "patch", "patches", "patched"], ["أشعة سينية", "الأشعة السينية", "اشعة سينية", "x-ray", "x ray", "xray"], ["حساس", "حساسات", "sensor", "sensors"], ["مستهلك", "مستهلكين", "consumer", "consumers"], ["نقاط حرجة", "النقاط الحرجة", "نقطة حرجة", "critical points"], ["عمال", "عامل", "عاملة", "worker", "workers", "employee", "employees"], ["سيرة ذاتية", "سير ذاتية", "cv", "cvs", "resume", "curriculum vitae"], ["تشكيل", "تكوين", "formation", "establishing", "establishment", "forming", "constitution"], ["صرف", "dispensing", "disbursement", "dispense"], ["مترولوجي", "مترولوجية", "metrology", "metrological"], ["ضمان صلاحية النتائج", "validity of results", "ensuring the validity of results", "assuring the validity of results", "results validity"], ["خرائط مراقبة الجودة", "control charts", "quality control charts", "qc charts"]];
+var G=GROUPS.map(function(g){return g.map(function(p){return toks(p)}).filter(function(a){return a.length})});
+var T2G={};G.forEach(function(g,i){g.forEach(function(p){if(p.length===1&&!(p[0] in T2G))T2G[p[0]]=i})});
+function toksItem(s){var a=norm(s).split(" ").filter(Boolean).map(function(w){
+ if(w.charAt(0)==="و"&&w.length>=4&&!/^(وثا|وثي|وظ|وردي|وعي|وسا|وقا)/.test(w)&&(w.length>4||groupOf(stem(w.slice(1)))>=0))w=w.slice(1);
+ return stem(w)});
+ var out=[];for(var i=0;i<a.length;i++){var hit=-1,len=0;
+  for(var g=0;g<G.length&&hit<0;g++)for(var p=0;p<G[g].length;p++){var ph=G[g][p];if(ph.length>1&&ph.length<=3&&i+ph.length<=a.length){var ok=true;for(var j=0;j<ph.length;j++)if(a[i+j]!==ph[j]){ok=false;break}if(ok){hit=g;len=ph.length;break}}}
+  if(hit>=0){out.push("§"+hit);i+=len-1}else out.push(a[i])}
+ return out}
+function groupOf(t){if(t.charAt(0)==="§")return +t.slice(1);if(t in T2G)return T2G[t];if(t.length>=5){for(var k in T2G){if(k.length>=4&&t.indexOf(k)===0&&t.length-k.length<=4)return T2G[k]}}return -1}
+var TYPEW={};"سجل سجلات قائمه قوائم جدول جداول خطه خطط اجراء اجراءات محضر محاضر تقرير تقارير نموذج نماذج استماره استمارات خريطه خرائط مصفوفه مصفوفات فهرس بطاقه بطاقات كشف كشوف".split(" ").forEach(function(w){TYPEW[stem(norm(w))]=1});
+var CL=[],VOC={};
+var TKFN=null;
+function prepare(data){
+ CL=data;
+TKFN=titleKeys;function titleKeys(title,own){
+ var okT=function(t){return t.length>=2&&!GENERIC[t]&&!ALWAYS[t]&&!/^\d+$/.test(t)};
+ var ts=toksItem(String(title).replace(/\(([^)]*)\)/g," ")).filter(okT);
+ var seen={},out=[];own.forEach(function(k){seen[k.k]=1});
+ ts.forEach(function(t){var gi=groupOf(t);var k=gi>=0?"g"+gi:"w"+t;if(!seen[k]){seen[k]=1;out.push({k:k,t:t})}});
+ return out.slice(0,6)}
+CL.forEach(function(c){c.items=c.ev.map(function(e,i){
+ var name=e[1],inner=[],outer=name.replace(/\(([^)]*)\)/g,function(m,x){inner.push(x);return " "});
+ var okT=function(t,G2){return t.length>=2&&!G2[t]&&!/^\d+$/.test(t)};
+ var ts=toksItem(outer).filter(function(t){return okT(t,GENERIC)});
+ if(ts.length<2){var ts2=toksItem(outer).filter(function(t){return okT(t,ALWAYS)});if(ts2.length>ts.length)ts=ts2}
+ if(!ts.length)ts=toks(inner.join(" ")).filter(function(t){return okT(t,GENERIC)});
+ var seen={},keys=[];ts.forEach(function(t){var gi=groupOf(t);var k=gi>=0?"g"+gi:"w"+t;if(!seen[k]){seen[k]=1;keys.push({k:k,t:t})}});
+ var ctx=[];if(keys.length===1){toksItem(outer).forEach(function(t){if(t.length>=2&&!/^\d+$/.test(t)&&("w"+t!==keys[0].k)&&(groupOf(t)<0||"g"+groupOf(t)!==keys[0].k)&&t!=="§"+keys[0].k.slice(1)){var gq=groupOf(t);ctx.push(gq>=0?"§"+gq:t)}})}
+ var it={code:e[0],name:name,type:e[2],owner:e[3],freq:e[4],keys:keys,ctx:ctx};
+ var oT=toksItem(outer).filter(function(t){return t.length>=2&&!/^\d+$/.test(t)});
+ var own=oT[0];
+ var tkeyOf=function(t){var gi0=groupOf(t);return{k:gi0>=0?"g"+gi0:"w"+t,t:t}};
+ if(keys.length<=1&&!ctx.length){
+  var tt=titleKeys(c.t,keys);
+  if(tt.length>=1){it.byTitle=true;it.keys=tt;it.typeWord=name;if(own)it.tkey=tkeyOf(own)}
+ }else if(own&&TYPEW[own]&&keys.length>=1){it.tkey=tkeyOf(own);it.typeWord=name.split(" ")[0]}
+ return it;
+})});
+var DF={};CL.forEach(function(c,ci){c.items.forEach(function(it){it.keys.forEach(function(k){var o=DF[k.k]||(DF[k.k]={});o[ci]=1})})});
+ var dfTh=Math.max(6,Math.round(CL.length*0.04));
+ CL.forEach(function(c){c.items.forEach(function(it){
+  if(it.byTitle||!it.keys.length||it.keys.length>2)return;
+  if(it.keys.every(function(k){return Object.keys(DF[k.k]).length>=dfTh})){
+   var tt=titleKeys(c.t,it.keys).slice(0,4);
+   if(tt.length>=1){it.dfGeneric=true;it.keys=it.keys.concat(tt)}
+  }})});
+ VOC={};CL.forEach(function(c){c.items.forEach(function(i){i.keys.forEach(function(k){VOC[k.t]=1})})});G.forEach(function(g){g.forEach(function(p){p.forEach(function(t){VOC[t]=1})})});
+
+ return CL}
+function toksDoc(s){return norm(s).split(" ").filter(Boolean).map(function(w){
+ if(w.charAt(0)==="و"&&w.length>3&&!VOC[stem(w)]){var t2=stem(w.slice(1));if(VOC[t2])return t2}
+ return stem(w)})}
+/* ---------- indexing a document ---------- */
+function docKind(d){
+ var t=d.text||"",lines=t.split("\n"),empt=0,rowsN=0;
+ lines.forEach(function(l){var c=l.split("|");if(c.length>=4){rowsN++;var e=c.filter(function(x){return !x.trim()}).length;if(e/c.length>=0.7)empt++}});
+ var tm=/\(template\)|\btemplate\b|قالب|نموذج فارغ/i.test(t.slice(0,3000)+" "+d.name);
+ var hasData=false;
+ var proc=0;["purpose","scope","responsibilit","procedure","related records","الغرض","النطاق","المسؤوليات","الإجراء","السجلات المرتبطة"].forEach(function(w){if(t.toLowerCase().indexOf(w)>=0)proc++});
+ var cl=0,ce=0;lines.forEach(function(l){if(/^\s*\|/.test(l)){cl++;if(/^\s*\|\s*$/.test(l))ce++}});
+ if((empt>=3&&empt>=rowsN*0.5)||(ce>=8&&ce>=cl*0.6)||(tm&&(ce>=2||empt>=1)&&proc<3))return "template";
+ if(proc>=4&&/\b4\.|1\.\s*purpose|1\.\s*الغرض/i.test(t)||proc>=5)return "procedure";
+ return "record";
+}
+function indexDoc(d){
+ var seq=toks(d.name.replace(/\.[a-z0-9]+$/i,"")).concat(["|"]);
+ d.nameLen=seq.length-1;
+ seq=seq.concat(toksDoc(d.text));
+ var idx={};for(var i=0;i<seq.length;i++){var t=seq[i];(idx[t]||(idx[t]=[])).push(i)}
+ d.seq=seq;d.idx=idx;d.cache={};d.stems=Object.keys(idx);
+ d.kind=docKind(d);
+ var n=norm(d.text+" "+d.name);
+ var cats=0;
+ if(/تاريخ|date|\b20[12]\d\b/.test(n))cats++;
+ if(/اعتماد|اعتمد|موافقه|وافق|approv|توقيع|signed|signature/.test(n))cats++;
+ if(/اصدار|version|\brev|issue/.test(n))cats++;
+ if(/مسوول|مسؤول|مالك|owner|responsib|اعداد|اعده|اعد|prepared/.test(n)||/مسول/.test(n))cats++;
+ d.cues=cats;
+}
+function positions(d,key,tok){
+ var ck=key;if(d.cache[ck])return d.cache[ck];
+ var out=[];
+ if(key.charAt(0)==="g"){
+  G[+key.slice(1)].forEach(function(ph){
+   if(ph.length===1&&ph[0].length>=4){d.stems.forEach(function(st){if(st!==ph[0]&&st.indexOf(ph[0])===0)out=out.concat(d.idx[st])})}
+   var first=d.idx[ph[0]]; if(!first)return;
+   first.forEach(function(p){var ok=true;for(var j=1;j<ph.length;j++){if(d.seq[p+j]!==ph[j]){ok=false;break}}if(ok)out.push(p)});
+  });
+ }else{
+  var a=d.idx[tok];if(a)out=a.slice();
+  else if(tok.length>=4){d.stems.forEach(function(s){if(s.length>=4&&(s.indexOf(tok)===0||(tok.length>=5&&tok.indexOf(s)===0&&s.length>=5)))out=out.concat(d.idx[s])})}
+ }
+ out.sort(function(a,b){return a-b});d.cache[ck]=out;return out;
+}
+var NEG={};["استبعاد","exclusion","exclusions","exclude","excluded","ينطبق","applicable","مستبعد"].forEach(function(w){NEG[stem(norm(w))]=1});
+function scoreItem(item,d){
+ var K=item.keys,n=K.length;if(!n)return null;
+ var P=K.map(function(k){return positions(d,k.k,k.t)});
+ var present=P.map(function(p){return p.length>0});
+ var docDistinct=present.filter(Boolean).length;
+ if(!docDistinct)return{docDistinct:0,win:0,present:present,inName:false};
+ var ev=[];P.forEach(function(p,i){p.forEach(function(x){ev.push([x,i])})});
+ ev.sort(function(a,b){return a[0]-b[0]});
+ var W=n<=2?8:n===3?14:22;var cnt=new Array(n).fill(0),have=0,best=0,l=0,bl=0,br=0;
+ for(var r=0;r<ev.length;r++){
+  if(cnt[ev[r][1]]++===0)have++;
+  while(ev[r][0]-ev[l][0]>=W||cnt[ev[l][1]]>1){if(--cnt[ev[l][1]]===0)have--;l++}
+  if(have>best||(have===best&&ev[r][0]-ev[l][0]<br-bl)){best=have;bl=ev[l][0];br=ev[r][0]}
+ }
+ var neg=false;
+ if(!item.keys.some(function(k){return k.k==="g"+T2G[stem(norm("استبعاد"))]})){var tot=0,ng=0;
+  P.forEach(function(pl){pl.forEach(function(p){if(p<=d.nameLen)return;tot++;for(var q=Math.max(0,p-4);q<=Math.min(d.seq.length-1,p+5);q++){if(NEG[d.seq[q]]){ng++;break}}})});
+  neg=tot>0&&ng===tot}
+ var inName=P.some(function(p){return p.length&&p[0]<d.nameLen});
+ var ctxHit=false;if(n===1&&item.ctx&&item.ctx.length){var cs={};item.ctx.forEach(function(t){cs[t]=1});P[0].forEach(function(p){for(var o=-2;o<=2;o++){var tk=d.seq[p+o];if(o&&tk&&(cs[tk]||(tk!=="|"&&groupOf(tk)>=0&&cs["§"+groupOf(tk)])))ctxHit=true}})}
+ var total=P.reduce(function(a,p){return a+p.length},0);
+ var typeNear=true;if(item.tkey){var Pt=positions(d,item.tkey.k,item.tkey.t);var need0=n===1?1:Math.ceil(n*0.67);typeNear=Pt.some(function(p){var c=0;for(var ki=0;ki<n;ki++){if(P[ki].some(function(q){return Math.abs(q-p)<=W})){c++}}return c>=need0})}
+ return{typeNear:typeNear,docDistinct:docDistinct,win:best,present:present,inName:inName,total:total,neg:neg,ctxHit:ctxHit};
+}
+function judge(item,docs){
+ var n=item.keys.length,best=null,bestD=null,bestRank=-1;
+ docs.forEach(function(d){
+  var s=scoreItem(item,d);if(!s)return;
+  var need=n===1?1:Math.ceil(n*0.67);
+  var st="missing",reason="";
+  if(s.win>=need&&(n>1||s.inName||s.ctxHit)){st="found";if(item.tkey&&!s.typeNear){st="weak";reason="موضوع الدليل ظاهر في الملف لكن نوع المستند المطلوب ("+item.typeWord+") مش ظاهر جنبه"}}
+  else if(s.win>=2||s.docDistinct>=Math.ceil(n*0.5)&&s.docDistinct>=1||n===1&&s.docDistinct===1){st="weak";reason=s.win>=2?"الكلمات موجودة قريبة من بعض لكن مش كل المطلوب":"الكلمات المطلوبة مبعثرة في الملف أو ظهرت مرة واحدة بس"}
+  if(st==="weak"&&n===1&&!(item.ctx&&item.ctx.length)&&s.docDistinct===1&&!s.inName){st="vague";reason="اسم الدليل في المرجع كلمة واحدة عامة ("+item.name+")، فالمطابقة النصية مش بتقدر تحكم عليه. راجعه بنفسك"}
+  var kind=null;
+  if(d.kind==="template"&&(st==="found"||st==="weak")){st="tmpl";kind="tmpl";reason="لقيت قالب أو نموذج فاضي بالاسم ده، لكن مفيش بيانات معبّأة. يعني القالب موجود والدليل الفعلي لسه"}
+  else if(d.kind==="procedure"&&st==="found"&&item.type==="سجل"){st="weak";reason="الموضوع مذكور في إجراء مكتوب، لكن مفيش سجل معبّأ ظاهر كدليل تنفيذ"}
+  var topic=false;if(st==="found"&&(item.byTitle||item.dfGeneric)&&!(STD&&STD.slug==="iso-9001-2026")&&!s.inName){st="vague";topic=true;reason="موضوع البند مذكور في الملف، لكن اسم الدليل عام ("+item.name+") فمقدرش أتأكد إن السجل نفسه موجود. مستوى موضوع مش سجل بعينه"}
+  if(st==="found"&&s.neg){st="weak";reason="الموضوع مذكور بجانب كلمة استبعاد / لا ينطبق، يعني غالبًا مش موجود كدليل فعلي"}
+  if(st==="found"&&d.cues<2){st="weak";reason="الموضوع مذكور لكن الملف مفيهوش مؤشرات تاريخ / اعتماد / إصدار / مسؤول (أقل من اثنين)"}
+  var rank=st==="found"?2:(st==="weak"||st==="vague"||st==="tmpl")?1:0;
+  var score=rank*100+s.win*10+s.docDistinct;
+  if(score>bestRank){bestRank=score;best={st:st,reason:reason,doc:d.name,s:s,topic:topic}}
+ });
+ if(!best)best={st:"missing",doc:null,s:{present:item.keys.map(function(){return false})}};
+ best.missingTerms=item.keys.filter(function(k,i){return !best.s.present[i]}).map(function(k){return k.k.charAt(0)==="g"?G[+k.k.slice(1)][0].join(" "):k.t});
+ return best;
+}
+function coverDocs(c,docs){
+ var tk=TKFN?TKFN(c.t,[]).slice(0,4):[],P=[],T=[];
+ if(!tk.length)return {P:P,T:T};
+ docs.forEach(function(d){
+  if(d.kind!=="procedure"&&d.kind!=="template")return;
+  var hn=0,ha=0;
+  tk.forEach(function(k){var pp=positions(d,k.k,k.t);if(pp.some(function(p){return p<d.nameLen}))hn++;if(pp.length)ha++});
+  var need=Math.max(1,Math.ceil(tk.length*0.5));
+  if(hn>=need||(tk.length>=2&&ha>=tk.length&&hn>=1)){(d.kind==="procedure"?P:T).push(d)}
+ });
+ return {P:P,T:T};
+}
+function analyze(docs,progress){
+ var res=[],i=0;
+ return new Promise(function(resolve){
+  (function step(){
+   var t0=Date.now();
+   while(i<CL.length&&Date.now()-t0<30){
+    var c=CL[i++];var its=c.items.map(function(it){var j=judge(it,docs);j.item=it;return j});
+    var cov=coverDocs(c,docs);
+    if(cov.P.length||cov.T.length)its.forEach(function(x){
+     if(x.item.type==="مستند"&&x.st!=="found"&&cov.P.length){x.st="found";x.doc=cov.P[0].name;x.proc=true;x.reason=""}
+     else if(x.item.type==="سجل"&&(x.st==="weak"||x.st==="vague")&&cov.T.length&&!x.proc){x.st="tmpl";x.doc=cov.T[0].name;x.reason="لقيت قالب أو نموذج فاضي للبند ده، لكن مفيش بيانات معبّأة"}
+    });
+    var f=its.filter(function(x){return x.st==="found"}).length,w=its.filter(function(x){return x.st==="weak"||x.st==="vague"||x.st==="tmpl"}).length,n=its.length;
+    var st=f/n>=0.75?"found":(f+w>=1?"weak":"missing");
+    res.push({c:c,items:its,f:f,w:w,n:n,st:st});
+   }
+   progress(i/CL.length);
+   if(i<CL.length)setTimeout(step,0);else resolve(res);
+  })();
+ });
+}
+/* ---------- file readers (all in-browser) ---------- */
+function u16(b,o){return b[o]|b[o+1]<<8}function u32(b,o){return (b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0}
+var loaded={};
+function loadScript(src){
+ if(loaded[src])return loaded[src];
+ return loaded[src]=new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=function(){res()};s.onerror=function(){delete loaded[src];rej(new Error("تعذّر تحميل مكوّن: "+src+" (لازم الصفحة تتفتح من الموقع نفسه مع مجلد vendor)"))};document.head.appendChild(s)});
+}
+async function inflate(raw){
+ if(typeof DecompressionStream==="undefined")throw new Error("المتصفح قديم: استخدم نسخة حديثة من Chrome أو Safari 16.4+ أو Edge");
+ var ds=new DecompressionStream("deflate-raw");
+ return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer());
+}
+async function unzip(buf){
+ var b=new Uint8Array(buf),e=-1;
+ for(var i=b.length-22;i>=Math.max(0,b.length-70000);i--){if(u32(b,i)===0x06054b50){e=i;break}}
+ if(e<0)throw new Error("ملف مضغوط غير صالح أو تالف");
+ var n=u16(b,e+10),off=u32(b,e+16),files={};
+ for(var k=0;k<n;k++){
+  if(u32(b,off)!==0x02014b50)break;
+  var flags=u16(b,off+8),method=u16(b,off+10),csz=u32(b,off+20),nl=u16(b,off+28),el=u16(b,off+30),cl=u16(b,off+32),lh=u32(b,off+42);
+  var name=new TextDecoder((flags&0x800)?"utf-8":"utf-8").decode(b.subarray(off+46,off+46+nl));
+  files[name]={method:method,csz:csz,lh:lh,enc:!!(flags&1)};off+=46+nl+el+cl;
+ }
+ async function bytes(name){
+  var f=files[name];if(!f)return null;if(f.enc)throw new Error("الملف المضغوط محمي بكلمة سر");
+  var o=f.lh,l=u16(b,o+26)+u16(b,o+28),data=b.subarray(o+30+l,o+30+l+f.csz);
+  return f.method===0?data:await inflate(data);
+ }
+ return{names:Object.keys(files),bytes:bytes,get:async function(n){var x=await bytes(n);return x?new TextDecoder("utf-8").decode(x):null}};
+}
+function ent(s){return s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,function(m,d){return String.fromCharCode(+d)}).replace(/&#x([0-9a-f]+);/gi,function(m,d){return String.fromCharCode(parseInt(d,16))}).replace(/&amp;/g,"&")}
+function sniff(buf,name){
+ var b=new Uint8Array(buf.slice(0,16)),ext=(name.split(".").pop()||"").toLowerCase();
+ var s=String.fromCharCode.apply(null,Array.prototype.slice.call(b,0,12));
+ if(s.indexOf("%PDF")===0)return"pdf";
+ if(b[0]===0x50&&b[1]===0x4B)return"zip";
+ if(b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0)return ext==="xls"?"xls":ext==="ppt"?"ppt":"doc";
+ if(b[0]===0xFF&&b[1]===0xD8)return"img";
+ if(b[0]===0x89&&s.indexOf("PNG")===1)return"img";
+ if(s.indexOf("GIF8")===0||s.indexOf("BM")===0&&ext==="bmp")return"img";
+ if(s.indexOf("RIFF")===0&&s.indexOf("WEBP")===8)return"img";
+ if(s.indexOf("ftyp")===4){var br=String.fromCharCode.apply(null,Array.prototype.slice.call(b,8,12));return /^(heic|heix|hevc|mif1|msf1|heim|heis)/.test(br)?"heic":"unknown"}
+ if(s.indexOf("II*")===0||s.indexOf("MM\0*")===0)return"tiff";
+ if(s.indexOf("{\\rtf")===0)return"rtf";
+ if(["txt","md","csv","tsv","json","xml","html","htm","log"].indexOf(ext)>=0)return ext==="html"||ext==="htm"?"html":"text";
+ if(["jpg","jpeg","png","webp","bmp","gif","heic","heif","tif","tiff"].indexOf(ext)>=0)return ext.indexOf("he")===0?"heic":"img";
+ // text probe
+ var probe=new Uint8Array(buf.slice(0,4000)),bad=0;for(var i=0;i<probe.length;i++){var c=probe[i];if(c===0||(c<9)||(c>13&&c<32))bad++}
+ return probe.length&&bad/probe.length<0.02?"text":"unknown";
+}
+function R(text,status,notes,method){return{text:text||"",status:status||"full",notes:notes||[],method:method||"نص"}}
+/* ---- text ---- */
+async function readText(buf){
+ var t=new TextDecoder("utf-8").decode(buf);
+ if((t.match(/\uFFFD/g)||[]).length>3){try{t=new TextDecoder("windows-1256").decode(buf)}catch(e){}}
+ return R(t);
+}
+function readHtml(buf){var t=new TextDecoder("utf-8").decode(buf).replace(/<(script|style)[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ");return R(ent(t))}
+function readRtf(buf){
+ var t=new TextDecoder("windows-1252").decode(buf);
+ t=t.replace(/\\u(-?\d+)\??/g,function(m,n){n=+n;if(n<0)n+=65536;return String.fromCharCode(n)}).replace(/\\'([0-9a-f]{2})/gi,function(m,h){return String.fromCharCode(parseInt(h,16))});
+ t=t.replace(/\\par[d]?/g,"\n").replace(/\{\\\*[^{}]*\}/g," ").replace(/\\[a-z]+-?\d* ?/gi," ").replace(/[{}]/g," ");
+ return R(t,"partial",["RTF: قراءة تقريبية للنص"],"RTF");
+}
+/* ---- office zip formats ---- */
+async function readOffice(buf,name,opts){
+ var z=await unzip(buf),n=z.names,out=[],notes=[],img=n.filter(function(x){return /\/media\/.+\.(png|jpe?g|gif|bmp|webp|tiff?)$/i.test(x)}).length;
+ var kind=n.some(function(x){return /^word\//.test(x)})?"docx":n.some(function(x){return /^xl\//.test(x)})?"xlsx":n.some(function(x){return /^ppt\//.test(x)})?"pptx":n.indexOf("content.xml")>=0?"odf":"other";
+ if(kind==="docx"){
+  var parts=n.filter(function(x){return /^word\/(document|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/.test(x)});
+  for(var p of parts){var x=await z.get(p);x=x.replace(/<\/w:p>/g,"\n").replace(/<\/w:tc>/g," | ").replace(/<w:tab\/>|<w:br\/>/g," ").replace(/<[^>]+>/g,"");out.push(ent(x))}
+ }else if(kind==="pptx"){
+  var sl=n.filter(function(x){return /^ppt\/(slides\/slide|notesSlides\/notesSlide)\d+\.xml$/.test(x)}).sort(function(a,b){return (+a.replace(/\D+/g,"")||0)-(+b.replace(/\D+/g,"")||0)});
+  for(var p2 of sl){var y=await z.get(p2);out.push(ent((y.match(/<a:t>[\s\S]*?<\/a:t>/g)||[]).map(function(t){return t.replace(/<[^>]+>/g,"")}).join(" ")))}
+  notes.push(sl.length+" ملف شرائح/ملاحظات");
+ }else if(kind==="xlsx"){
+  return await readXlsxFromZip(z,n,img);
+ }else if(kind==="odf"){
+  var c=await z.get("content.xml");out.push(ent(c.replace(/<\/text:p>|<\/text:h>|<\/table:table-row>/g,"\n").replace(/<\/table:table-cell>/g," | ").replace(/<[^>]+>/g,"")));
+ }else throw new Error("ملف مضغوط (ZIP) مش Office");
+ var text=out.join("\n"),words=(text.match(/\S+/g)||[]).length;
+ var r=R(text,"full",notes,kind.toUpperCase());
+ if(img){ if(words<30){r.status="partial";r.notes.push("فيه "+img+" صورة لم تُقرأ والنص قليل: ممكن يكون المحتوى صور")}else r.notes.push("فيه "+img+" صورة (غالبًا شعارات) لم تُقرأ") }
+ if(!words){r.status="unreadable";r.notes.push("لم يظهر نص")}
+ return r;
+}
+async function readXlsxFromZip(z,n,img){
+ var ss=[],out=[];
+ var sx=await z.get("xl/sharedStrings.xml");
+ if(sx){(sx.match(/<si[\s>][\s\S]*?<\/si>/g)||[]).forEach(function(si){ss.push(ent((si.match(/<t[^>]*>[\s\S]*?<\/t>/g)||[]).map(function(t){return t.replace(/<[^>]+>/g,"")}).join("")))})}
+ var wb=await z.get("xl/workbook.xml");
+ if(wb)(wb.match(/<sheet [^>]*name="[^"]*"/g)||[]).forEach(function(s){out.push(ent(s.replace(/.*name="/,"").replace(/"$/,"")))});
+ var sheets=n.filter(function(x){return /^xl\/worksheets\/sheet\d+\.xml$/.test(x)});
+ if(!sheets.length)throw new Error("مش ملف XLSX صالح");
+ var cells=0;
+ for(var p of sheets){var x=await z.get(p);
+  (x.match(/<row[\s>][\s\S]*?<\/row>/g)||[]).forEach(function(row){
+   var cs=[];(row.match(/<c [^>]*?(\/>|>[\s\S]*?<\/c>)/g)||[]).forEach(function(c){
+    var t=(c.match(/ t="(\w+)"/)||[])[1],v=(c.match(/<v>([\s\S]*?)<\/v>/)||[])[1];
+    if(t==="s"&&v!=null)cs.push(ss[+v]||"");else if(t==="inlineStr")cs.push(ent((c.match(/<t[^>]*>([\s\S]*?)<\/t>/)||[])[1]||""));else if(v!=null)cs.push(ent(v));
+   });
+   if(cs.length){out.push(cs.join(" | "));cells+=cs.length}
+  });
+ }
+ var r=R(out.join("\n"),"full",[sheets.length+" ورقة"],"XLSX");
+ if(!cells){r.status="unreadable";r.notes.push("الجدول فاضي")}
+ return r;
+}
+async function readSheetJS(buf,label){
+ await loadScript("vendor/11-xlsx.full.min.js");
+ var wb=XLSX.read(new Uint8Array(buf),{type:"array",cellDates:true}),out=[];
+ wb.SheetNames.forEach(function(sn){out.push(sn);out.push(XLSX.utils.sheet_to_csv(wb.Sheets[sn],{FS:" | "}))});
+ var r=R(out.join("\n"),"full",[wb.SheetNames.length+" ورقة"],label);
+ if(!(r.text.match(/\S+/g)||[]).length){r.status="unreadable";r.notes.push("لم يظهر نص")}
+ return r;
+}
+/* old binary .doc: approximate */
+async function readOldDoc(buf,label){
+ var b=new Uint8Array(buf),parts=[],cur=[];
+ for(var i=0;i+1<b.length;i+=2){var c=b[i]|b[i+1]<<8;
+  if((c>=0x20&&c<0x7F)||(c>=0x600&&c<=0x6FF)||c===10||c===13||c===9){cur.push(c)}
+  else{if(cur.length>=6)parts.push(String.fromCharCode.apply(null,cur));cur=[]}}
+ if(cur.length>=6)parts.push(String.fromCharCode.apply(null,cur));
+ var t=parts.join("\n"),r=R(t,"partial",["ملف "+label+" قديم: قراءة تقريبية. للأفضل احفظه DOCX/PPTX وأعد رفعه"],label+" (تقريبي)");
+ if((t.match(/\S+/g)||[]).length<15){r.status="unreadable";r.notes=["صيغة "+label+" القديمة لم تُقرأ. احفظه بصيغة حديثة وأعد رفعه"]}
+ return r;
+}
+/* ---- OCR ---- */
+var ocrWorker=null,ocrBusy=null;
+async function getOcr(setStatus){
+ if(ocrWorker)return ocrWorker;
+ if(ocrBusy)return ocrBusy;
+ ocrBusy=(async function(){
+  setStatus&&setStatus("تحميل محرك OCR (أول مرة بس، حوالي 12 ميجا من نفس الموقع)…");
+  await loadScript("vendor/6-tesseract.min.js");
+  var simd=false;try{simd=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){}
+  var base=new URL("vendor/",location.href).href;
+  var w=await Tesseract.createWorker(["ara","eng"],1,{workerPath:base+"12-tw.js",corePath:base+"core/"+(simd?"2-tesseract-core-simd-lstm.wasm.js":"3-tesseract-core-lstm.wasm.js"),langPath:base+"tessdata",gzip:true,workerBlobURL:false,logger:function(){}});
+  ocrWorker=w;return w;
+ })();
+ try{return await ocrBusy}catch(e){ocrBusy=null;throw e}
+}
+function canvasFromBitmap(bmp,maxSide){
+ var w=bmp.width,h=bmp.height,sc=Math.min(1,maxSide/Math.max(w,h));
+ var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));
+ var x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+ // grayscale + simple auto-levels
+ var im=x.getImageData(0,0,c.width,c.height),d=im.data,lo=255,hi=0,i;
+ for(i=0;i<d.length;i+=4){var g=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11)|0;d[i]=d[i+1]=d[i+2]=g;if(g<lo)lo=g;if(g>hi)hi=g}
+ if(hi-lo>40){var k=255/(hi-lo);for(i=0;i<d.length;i+=4){var v=Math.max(0,Math.min(255,((d[i]-lo)*k)|0));d[i]=d[i+1]=d[i+2]=v}}
+ x.putImageData(im,0,0);return c;
+}
+async function ocrCanvas(c,setStatus){
+ var w=await getOcr(setStatus);
+ var r=await w.recognize(c);
+ return{text:r.data.text||"",conf:r.data.confidence||0};
+}
+async function decodeImage(buf,kind,name){
+ var blob=new Blob([buf]);
+ try{return await createImageBitmap(blob)}catch(e){}
+ if(kind==="heic"){
+  await loadScript("vendor/10-heic2any.min.js");
+  var out=await heic2any({blob:blob,toType:"image/jpeg",quality:0.9});
+  out=Array.isArray(out)?out[0]:out;
+  return await createImageBitmap(out);
+ }
+ throw new Error("تعذّر فك ترميز الصورة");
+}
+async function readImage(buf,kind,name,opts){
+ if(!opts.ocr)return R("","unreadable",["الصورة تحتاج OCR وهو متوقف من الإعدادات"],"صورة");
+ var bmp;try{bmp=await decodeImage(buf,kind,name)}catch(e){return R("","unreadable",[e.message||"تعذّر فتح الصورة"+(kind==="heic"?" (HEIC غير مدعوم في هذا المتصفح: صوّرها JPG)":"")],"صورة")}
+ var c=canvasFromBitmap(bmp,2400);if(bmp.close)bmp.close();
+ var o=await ocrCanvas(c,opts.status);c.width=c.height=1;
+ var words=(o.text.match(/\S+/g)||[]).length,r=R(o.text,"full",["OCR ثقة "+Math.round(o.conf)+"%"],"OCR صورة");
+ if(words<8){r.status="unreadable";r.notes.push("لم يظهر نص واضح في الصورة")}
+ else if(o.conf<65){r.status="partial";r.notes.push("جودة القراءة منخفضة: ممكن كلمات ناقصة أو غلط. صوّر أو امسح بوضوح أعلى")}
+ return r;
+}
+/* ---- PDF (text layer + OCR for scanned pages) ---- */
+var pdfReady=false;
+async function initPdf(){
+ await loadScript("vendor/8-pdf.min.js");
+ if(!pdfReady){pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("vendor/9-pdf.worker.min.js",location.href).href;pdfReady=true}
+}
+async function readPdf(buf,opts){
+ await initPdf();
+ var task=pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}),pdf;
+ try{pdf=await task.promise}catch(e){if(e&&e.name==="PasswordException")throw new Error("الـ PDF محمي بكلمة سر");throw e}
+ var out=[],ocrPages=[],skipped=[],failed=[],lowConf=[],textPages=0,N=pdf.numPages,ocrCount=0,confSum=0;
+ for(var p=1;p<=N;p++){
+  if(opts.cancelled())break;
+  opts.status&&opts.status("PDF صفحة "+p+" من "+N);
+  var pg=await pdf.getPage(p),tc=await pg.getTextContent(),t=tc.items.map(function(it){return it.str+(it.hasEOL?"\n":" ")}).join("").trim();
+  if(t.replace(/\s/g,"").length>=25){out.push(t);textPages++;pg.cleanup();continue}
+  // scanned / image-only page
+  if(!opts.ocr){skipped.push(p);pg.cleanup();continue}
+  if(ocrCount>=opts.ocrPages){skipped.push(p);pg.cleanup();continue}
+  try{
+   var vp0=pg.getViewport({scale:1}),sc=Math.min(3,2200/Math.max(vp0.width,vp0.height)),vp=pg.getViewport({scale:Math.max(1,sc)});
+   var cv=document.createElement("canvas");cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+   var cx=cv.getContext("2d",{willReadFrequently:true});cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+   await pg.render({canvasContext:cx,viewport:vp}).promise;
+   var c2=canvasFromBitmap(cv,2400);
+   opts.status&&opts.status("OCR صفحة "+p+" من "+N+" (ممكن ياخد وقت)…");
+   var o=await ocrCanvas(c2,opts.status);
+   ocrCount++;ocrPages.push(p);confSum+=o.conf;if(o.conf<65)lowConf.push(p);
+   out.push(o.text);cv.width=cv.height=1;c2.width=c2.height=1;
+  }catch(e){failed.push(p)}
+  pg.cleanup();
+ }
+ await pdf.destroy();
+ var text=out.join("\n"),notes=[],status="full",words=(text.match(/\S+/g)||[]).length;
+ notes.push(N+" صفحة"+(textPages?" · نص مباشر "+textPages:"")+(ocrPages.length?" · OCR "+ocrPages.length+" (متوسط ثقة "+Math.round(confSum/ocrPages.length)+"%)":""));
+ if(skipped.length){status="partial";notes.push("لم تُقرأ صفحات: "+rangeStr(skipped)+(opts.ocr?" (تجاوزت حد OCR "+opts.ocrPages+" صفحة)":" (صفحات ممسوحة وOCR متوقف)"))}
+ if(failed.length){status="partial";notes.push("فشلت قراءة صفحات: "+rangeStr(failed))}
+ if(lowConf.length){status="partial";notes.push("جودة OCR منخفضة في صفحات: "+rangeStr(lowConf))}
+ if(opts.cancelled()){status="partial";notes.push("اتوقفت القراءة قبل ما تخلص")}
+ if(words<10){status="unreadable";notes.push("لم يظهر نص")}
+ return R(text,status,notes,ocrPages.length?(textPages?"PDF نص + OCR":"PDF OCR"):"PDF نص");
+}
+function rangeStr(a){var o=[],s=a[0],pv=a[0];for(var i=1;i<=a.length;i++){if(a[i]!==pv+1){o.push(s===pv?""+s:s+"-"+pv);s=a[i]}pv=a[i]}return o.join("، ")}
+/* ---- dispatcher: returns array of results [{name,res}] (zip may expand) ---- */
+async function readAny(f,opts,depth){
+ depth=depth||0;
+ var name=f.name,size=f.size;
+ if(size>200*1024*1024)return[{name:name,res:R("","unreadable",["الملف أكبر من 200 ميجا. قسّمه أو صدّر الجزء المهم"],"")}];
+ var buf=await (f.arrayBuffer?f.arrayBuffer():new Response(f).arrayBuffer());
+ if(!buf.byteLength)return[{name:name,res:R("","unreadable",["الملف فاضي"],"")}];
+ var kind=sniff(buf,name),res;
+ try{
+  if(kind==="pdf")res=await readPdf(buf,opts);
+  else if(kind==="zip"){
+   var z=await unzip(buf.slice(0)).catch(function(){return null});
+   var isOffice=z&&z.names.some(function(x){return /^(word|xl|ppt)\//.test(x)||x==="content.xml"});
+   if(isOffice)res=await readOffice(buf,name,opts);
+   else if(z&&depth<1){
+    var list=z.names.filter(function(x){return !/\/$/.test(x)&&!/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)/.test(x)}),outl=[];
+    if(list.length>300)outl.push({name:name,res:R("","partial",["الأرشيف فيه "+list.length+" ملف: هتتقرا أول 300 بس"],"ZIP")});
+    for(var nm of list.slice(0,300)){
+     if(opts.cancelled())break;
+     opts.status&&opts.status(name+" ← "+nm);
+     var by=await z.bytes(nm);if(!by)continue;
+     var sub=await readAny({name:name+" ▸ "+nm.split("/").pop(),size:by.length,arrayBuffer:async function(){return by.buffer.slice(by.byteOffset,by.byteOffset+by.byteLength)}},opts,depth+1);
+     sub.forEach(function(s){outl.push(s)});
+    }
+    return outl.length?outl:[{name:name,res:R("","unreadable",["الأرشيف فاضي"],"ZIP")}];
+   }else res=R("","unreadable",["أرشيف داخل أرشيف: فُكّه الأول"],"ZIP");
+  }
+  else if(kind==="xls")res=await readSheetJS(buf,"XLS");
+  else if(kind==="doc")res=await readOldDoc(buf,"DOC");
+  else if(kind==="ppt")res=await readOldDoc(buf,"PPT");
+  else if(kind==="img"||kind==="heic"||kind==="tiff")res=await readImage(buf,kind,name,opts);
+  else if(kind==="rtf")res=readRtf(buf);
+  else if(kind==="html")res=readHtml(buf);
+  else if(kind==="text"){var ext=(name.split(".").pop()||"").toLowerCase();res=(ext==="csv"||ext==="tsv")?await readText(buf):await readText(buf);}
+  else res=R("","unreadable",["صيغة غير مدعومة"],"");
+ }catch(e){res=R("","unreadable",[e&&e.message?e.message:String(e)],"")}
+ return[{name:name,res:res}];
+}
+
+/* ---------- state & UI ---------- */
+var docs=[],results=null,runSeq=0;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var ST={found:["موجود (تطابق نصي)","p-ok"],weak:["ضعيف / جزئي","p-warn"],missing:["غير موجود","p-bad"],vague:["مذكور على مستوى الموضوع / غير محسوم","p-gray"],tmpl:["قالب فاضي فقط، مفيش بيانات معبّأة","p-gray"]};
+var STL={full:["اتقرا بالكامل","p-ok"],partial:["اتقرا جزئيًا","p-warn"],unreadable:["لم يُقرأ","p-bad"]};
+var cancelFlag=false,busy=false;
+function setStatus(t){var e=$("#rstat");if(e){e.textContent=t||"";e.hidden=!t}}
+function renderFiles(){
+ var ul=$("#files");ul.innerHTML=docs.map(function(d,i){
+  var st=STL[d.status]||STL.unreadable;
+  var meta=(d.status!=="unreadable"?d.words+" كلمة · ":"")+(d.method?d.method+(d.sample?" · عينة":""):(d.sample?"عينة":""));
+  return '<li class="f-'+d.status+'"><span class="fn" dir="auto">'+esc(d.name)+'</span><span class="pill '+st[1]+'">'+st[0]+'</span><span class="meta">'+esc(meta)+'</span><button class="btn ghost sm" data-rm="'+i+'" aria-label="حذف">✕</button>'+(d.notes&&d.notes.length?'<span class="notes">'+d.notes.map(esc).join(" · ")+'</span>':'')+'</li>'}).join("");
+ var ok=docs.filter(function(d){return d.status!=="unreadable"}).length,bad=docs.filter(function(d){return d.status!=="full"}).length;
+ var sm=$("#readsum");
+ sm.hidden=!docs.length;
+ if(docs.length)sm.innerHTML=docs.length+' ملف: <b>'+docs.filter(function(d){return d.status==="full"}).length+'</b> اتقرا بالكامل · <b>'+docs.filter(function(d){return d.status==="partial"}).length+'</b> جزئيًا · <b>'+docs.filter(function(d){return d.status==="unreadable"}).length+'</b> لم يُقرأ'+(bad?' — الملفات الجزئية أو غير المقروءة معناها ممكن يكون في أدلة مش ظاهرة للأداة، راجع الملاحظات تحت كل ملف.':'');
+ $("#run").disabled=busy||!ok;$("#clear").disabled=busy||(!docs.length&&!results);$("#cancel").hidden=!busy;
+}
+function addDoc(name,res,sample){
+ var d={name:name,text:res.text||"",status:res.status,notes:res.notes||[],method:res.method||"",sample:!!sample};
+ d.words=(d.text.match(/\S+/g)||[]).length;docs.push(d);return d;
+}
+async function addFiles(list){
+ var arr=Array.prototype.slice.call(list);if(!arr.length)return;
+ busy=true;cancelFlag=false;renderFiles();
+ var opts={ocr:$("#ocr").checked,ocrPages:+$("#ocrpages").value,status:setStatus,cancelled:function(){return cancelFlag}};
+ var pr=$("#prog");pr.hidden=false;var bar=pr.firstElementChild;
+ for(var i=0;i<arr.length;i++){
+  if(cancelFlag)break;
+  bar.style.width=Math.round(i/arr.length*100)+"%";
+  var f=arr[i];
+  setStatus("قراءة "+(i+1)+" من "+arr.length+": "+f.name);
+  if(docs.some(function(d){return d.name===f.name&&!d.sample}))continue;
+  try{
+   var outs=await readAny(f,opts);
+   outs.forEach(function(o){addDoc(o.name,o.res)});
+  }catch(e){addDoc(f.name,R("","unreadable",[(e&&e.message)||"فشل غير متوقع (ممكن الذاكرة خلصت: جرّب ملفات أقل في المرة)"],""))}
+  renderFiles();
+ }
+ bar.style.width="100%";setTimeout(function(){pr.hidden=true;bar.style.width="0"},400);
+ setStatus("");busy=false;renderFiles();
+}
+var sel="all";
+function statTile(cls,n,label){return '<div class="stat '+cls+'"><b>'+n+'</b><span>'+label+'</span></div>'}
+function summary(){
+ var R=results,cf=0,cw=0,cm=0,it={found:0,weak:0,missing:0,vague:0,tmpl:0};
+ R.forEach(function(r){r.st==="found"?cf++:r.st==="weak"?cw++:cm++;r.items.forEach(function(x){it[x.st]++})});
+ return{cf:cf,cw:cw,cm:cm,it:it,n:R.length};
+}
+function render(){
+ var S=summary();
+ $("#res").hidden=false;
+ var nf=docs.filter(function(d){return d.status==="partial"}).length,nu=docs.filter(function(d){return d.status==="unreadable"}).length;
+ $("#resnote").innerHTML="تمت مقارنة "+docs.filter(function(d){return d.status!=="unreadable"}).length+" ملف ببنود قابلة للتدقيق ("+S.n+" بند) وبقائمة الأدلة المتوقعة لكل بند. الأرقام عدّ بنود وأدلة، مش نسبة جاهزية."+((nf||nu)?'<br><b class="warnt">تنبيه: '+(nf?nf+" ملف اتقرا جزئيًا":"")+(nf&&nu?" و":"")+(nu?nu+" ملف لم يُقرأ":"")+". أي دليل فيهم مش ظاهر للأداة يعني \"مش اتقرا\" مش \"مش موجود\". شوف تبويب الملفات.</b>":"");
+ $("#stats").innerHTML=statTile("n",S.n,"بند تمت مراجعته")+statTile("ok",S.cf,"بند: دليله موجود نصيًا")+statTile("warn",S.cw,"بند: دليل جزئي / ضعيف")+statTile("bad",S.cm,"بند: لا يوجد دليل مطابق")+statTile("bad",S.it.missing,"دليل متوقع غير موجود (من "+(S.it.found+S.it.weak+S.it.missing+S.it.vague+S.it.tmpl)+")")+(S.it.vague?statTile("gray",S.it.vague,"دليل غير محسوم نصيًا (اسمه عام)"):"")+(S.it.tmpl?statTile("gray",S.it.tmpl,"دليل: قالب فاضي فقط"):"");
+ var fl=[["all","الكل"],["missing","ناقص"],["weak","ضعيف / غير محسوم"],["found","موجود"]];
+ $("#filters").innerHTML=fl.map(function(f){return '<button class="chip'+(sel===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("");
+ $("#gaplist").innerHTML=results.filter(function(r){return sel==="all"||r.st===sel}).map(clauseHTML).join("")||'<p class="small">لا توجد بنود في هذا التصنيف.</p>';
+ $("#t-aud").innerHTML=audHTML();
+ $("#t-fl").innerHTML=filesHTML();
+}
+function itemHTML(x){
+ var s=ST[x.st];
+ var why=x.st==="found"?("وُجد في: "+esc(x.doc)):(x.st==="weak"||x.st==="vague"||x.st==="tmpl")?(esc(x.reason)+(x.doc?" · الأقرب: "+esc(x.doc):"")+(x.missingTerms.length?" · لم يظهر: "+esc(x.missingTerms.join("، ")):"")):("لم يظهر: "+esc(x.missingTerms.join("، ")));
+ return '<div class="ev"><span class="pill '+s[1]+'">'+s[0]+'</span><span>'+esc(x.item.name)+' <span class="small">('+esc(x.item.type)+(x.item.owner?" · "+esc(x.item.owner):"")+')</span></span><span class="why">'+why+'</span></div>';
+}
+function clauseHTML(r){
+ var s=ST[r.st];
+ return '<details class="cl s-'+r.st+'"><summary><span class="cn">'+esc(r.c.c)+'</span><span class="ct">'+esc(r.c.t)+'</span><span class="small">'+r.f+' من '+r.n+' أدلة موجودة'+(r.w?" · "+r.w+" ضعيف":"")+'</span><span class="pill '+s[1]+'">'+s[0]+'</span></summary><div class="body">'+r.items.map(itemHTML).join("")+'<a class="glink" target="_blank" rel="noopener" href="'+GUIDE+STD.file+'.html#n-'+esc(r.c.id)+'">افتح شرح البند في الدليل ↗</a></div></details>';
+}
+function questionsFor(r){
+ var q=[];r.c.q.slice(0,2).forEach(function(x){q.push({q:x,e:"الدليل المتوقع: "+r.items.filter(function(i){return i.st!=="found"}).slice(0,2).map(function(i){return i.item.name}).join(" / ")})});
+ r.items.filter(function(i){return i.st==="missing"}).slice(0,2).forEach(function(i){q.push({q:"ممكن تورّيني "+i.item.name+"؟",e:"الدليل ده لم يظهر في الملفات المرفوعة."})});
+ r.items.filter(function(i){return i.st==="weak"||i.st==="vague"||i.st==="tmpl"}).slice(0,1).forEach(function(i){q.push({q:"الدليل ده موجود بس مش واضح: "+i.item.name+". مين اعتمده ومتى وإيه آخر إصدار؟",e:i.reason||"الدليل جزئي."})});
+ return q;
+}
+var audAll=false;
+function audGaps(){return results.filter(function(r){return r.st!=="found"}).sort(function(a,b){return (a.st==="missing"?0:1)-(b.st==="missing"?0:1)})}
+function audHTML(){
+ var g=audGaps();
+ if(!g.length)return '<p class="small">مفيش بنود فيها فجوات بحسب المطابقة النصية، فمفيش أسئلة متولدة. ده لا يعني إن المدقق مش هيسأل.</p>';
+ var lim=audAll?g.length:Math.min(10,g.length);
+ var h='<p class="small">أسئلة محتملة مأخوذة من الدليل التفاعلي للبنود اللي فيها فجوات (الناقص أولًا). دي تدريب مش نص جلسة تدقيق حقيقية، والمدقق ممكن يسأل عن حاجات تانية.</p>';
+ h+=g.slice(0,lim).map(function(r){return '<div class="cl s-'+r.st+'"><div class="body"><b>بند '+esc(r.c.c)+' — '+esc(r.c.t)+'</b> <span class="pill '+ST[r.st][1]+'">'+ST[r.st][0]+'</span>'+questionsFor(r).map(function(q){return '<div class="q"><div class="a">المدقق: '+esc(q.q)+'</div><div class="exp">'+esc(q.e)+'</div></div>'}).join("")+'</div></div>'}).join("");
+ if(lim<g.length)h+='<button class="btn ghost" id="augmore">عرض باقي البنود ('+(g.length-lim)+')</button>';
+ return h;
+}
+function filesHTML(){
+ var h='<div class="tscroll"><table class="t"><tr><th>الملف</th><th>حالة القراءة</th><th>أدلة مطابقة (موجود)</th><th>أدلة جزئية</th></tr>';
+ docs.forEach(function(d){
+  var f=0,w=0;results.forEach(function(r){r.items.forEach(function(x){if(x.doc===d.name){x.st==="found"?f++:(x.st==="weak"||x.st==="vague"||x.st==="tmpl")&&w++}})});
+  h+='<tr><td dir="auto">'+esc(d.name)+'</td><td><span class="pill '+STL[d.status][1]+'">'+STL[d.status][0]+'</span> '+esc((d.method?d.method+" · ":"")+d.words+" كلمة")+(d.notes.length?'<br><span class="small">'+d.notes.map(esc).join(" · ")+'</span>':'')+'</td><td>'+f+'</td><td>'+w+'</td></tr>'});
+ h+='</table></div><p class="small">الدليل يُنسب للملف الأقرب مطابقة له فقط. ملف بصفر مطابقات قد يكون خارج نطاق هذه المواصفة أو ممسوحًا ضوئيًا.</p>';
+ return h;
+}
+/* ---------- report downloads ---------- */
+function dl(name,mime,data){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function reportHTML(){
+ var S=summary(),d=new Date().toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+ var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير فجوات '+esc(STD.short)+' — محاكاة نصية</title><style>body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1B2430;line-height:1.8}h1{color:#0E2A47;border-bottom:4px solid #B8901F;padding-bottom:8px}h2{color:#0E2A47;margin-top:26px}.n{background:#FFF6E3;border:1px solid #E6CB86;padding:10px 14px;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border:1px solid #E6DCC6;padding:5px 8px;text-align:right;vertical-align:top}th{background:#F3E7C4}.f{color:#0E7C66}.w{color:#B54708}.m{color:#B42318}.c{margin-top:14px;font-weight:700}</style></head><body>';
+ h+='<h1>تقرير فجوات '+esc(STD.short)+' (محاكاة نصية)</h1><p>التاريخ: '+esc(d)+' · أداة تجريبية من إعداد م. أكرم صبري · akram-sabry.github.io</p>';
+ h+='<div class="n"><b>تنبيه:</b> هذا التقرير نتيجة مطابقة نصية بالكلمات بين الملفات المرفوعة وقائمة أدلة متوقعة. ليس حكم مدقق ولا تقييمًا للتطبيق الفعلي ولا نسبة جاهزية. الأدلة المتوقعة أمثلة شائعة وليست كلها إلزامية في المواصفة. محتوى الملفات لم يُرفع لأي جهة ولا يظهر في هذا التقرير إلا أسماء الملفات.</div>';
+ h+='<div class="n"><b>مستوى ثقة المطابقة لهذه المواصفة:</b> '+esc(QUALTXT(STD.slug))+'</div>';
+ h+='<h2>الملخص</h2><p>بنود تمت مراجعتها: '+S.n+' · دليلها موجود نصيًا: '+S.cf+' · جزئي: '+S.cw+' · لا يوجد دليل مطابق: '+S.cm+' · أدلة متوقعة غير موجودة: '+S.it.missing+' · جزئية: '+S.it.weak+' · غير محسومة نصيًا (اسم الدليل عام): '+S.it.vague+' · موجودة: '+S.it.found+'</p>';
+ h+='<h2>الملفات المحللة</h2><ul>'+docs.map(function(x){return '<li>'+esc(x.name)+' — '+STL[x.status][0]+(x.method?' ('+esc(x.method)+')':'')+(x.notes.length?': '+x.notes.map(esc).join(" · "):'')+'</li>'}).join("")+'</ul>';
+ h+='<h2>قائمة الفجوات حسب البند</h2>';
+ results.forEach(function(r){
+  if(r.st==="found")return;
+  h+='<div class="c">'+esc(r.c.c)+' — '+esc(r.c.t)+' ('+ST[r.st][0]+')</div><table><tr><th>الدليل المتوقع</th><th>الحالة</th><th>ملاحظة</th></tr>';
+  r.items.forEach(function(x){h+='<tr><td>'+esc(x.item.name)+'</td><td class="'+(x.st==="found"?"f":x.st==="missing"?"m":"w")+'">'+ST[x.st][0]+'</td><td>'+(x.st==="found"?esc(x.doc):(x.st==="weak"||x.st==="vague"||x.st==="tmpl")?esc(x.reason):"لم يظهر: "+esc(x.missingTerms.join("، ")))+'</td></tr>'});
+  h+='</table>'});
+ h+='<h2>بنود دليلها موجود نصيًا</h2><p>'+results.filter(function(r){return r.st==="found"}).map(function(r){return esc(r.c.c)}).join("، ")+'</p>';
+ h+='<h2>محاكاة أسئلة المدقق على الفجوات</h2>';
+ audGaps().forEach(function(r){h+='<div class="c">'+esc(r.c.c)+' — '+esc(r.c.t)+'</div><ol>'+questionsFor(r).map(function(q){return '<li>'+esc(q.q)+'</li>'}).join("")+'</ol>'});
+ return h+'</body></html>';
+}
+function csv(){
+ var rows=[["clause","clause_title","clause_status","expected_evidence","evidence_status","note"]];
+ results.forEach(function(r){r.items.forEach(function(x){rows.push([r.c.c,r.c.t,r.st,x.item.name,x.st,x.st==="found"?x.doc:(x.st==="weak"||x.st==="vague"||x.st==="tmpl")?x.reason:"missing terms: "+x.missingTerms.join(" ")])})});
+ return "\ufeff"+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+}
+/* ---------- samples ---------- */
+/* ---------- events ---------- */
+var drop=$("#drop"),inp=$("#file");
+drop.addEventListener("click",function(){inp.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}});
+inp.addEventListener("change",function(){addFiles(inp.files);inp.value=""});
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+$("#files").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){docs.splice(+b.dataset.rm,1);renderFiles()}});
+$("#cancel").addEventListener("click",function(){cancelFlag=true;setStatus("جاري الإيقاف…")});
+$("#cam").addEventListener("change",function(){addFiles(this.files);this.value=""});
+$("#clear").addEventListener("click",function(){docs=[];results=null;$("#res").hidden=true;renderFiles()});
+$("#run").addEventListener("click",async function(){
+ var ok=docs.filter(function(d){return d.status!=="unreadable"});if(!ok.length)return;
+ var b=this;b.disabled=true;b.textContent="جاري التحليل…";
+ var pr=$("#prog");pr.hidden=false;var bar=pr.firstElementChild;
+ ok.forEach(function(d){if(!d.seq)indexDoc(d)});
+ var myStd=STD,myRun=++runSeq;
+ var rr=await analyze(ok,function(p){bar.style.width=Math.round(p*100)+"%"});
+ if(myRun!==runSeq||myStd!==STD){return}
+ results=rr;
+ pr.hidden=true;b.textContent="▶ شغّل المحاكاة";sel="all";render();renderFiles();
+ $("#res").scrollIntoView({behavior:"smooth"});
+});
+$("#res").addEventListener("click",function(e){
+ var t=e.target.closest(".tab");
+ if(t){document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===t)});["gaps","aud","fl"].forEach(function(k){$("#t-"+k).hidden=(k!==t.dataset.t)})}
+ var c=e.target.closest("[data-f]");if(c){sel=c.dataset.f;render()}
+ if(e.target.id==="augmore"){audAll=true;$("#t-aud").innerHTML=audHTML()}
+});
+$("#dlhtml").addEventListener("click",function(){dl(STD.slug+"-gap-report.html","text/html;charset=utf-8",reportHTML())});
+$("#dlcsv").addEventListener("click",function(){dl(STD.slug+"-gap-report.csv","text/csv;charset=utf-8",csv())});
+$("#prt").addEventListener("click",function(){var w=window.open("","_blank");if(w){w.document.write(reportHTML());w.document.close();w.focus();setTimeout(function(){w.print()},400)}});
+renderFiles();
+/* ---------- standards, quality labels, router ---------- */
+var GUIDE="https://akram-sabry.github.io/standards/";
+var STDS=[{"slug": "iso-9001-2026", "file": "iso-9001-2026", "short": "ISO 9001:2026", "name": "ISO 9001:2026", "cat": "أنظمة الإدارة", "n": 64, "items": 231}, {"slug": "iso-14001-2026", "file": "iso-14001-2026", "short": "ISO 14001:2026", "name": "ISO 14001:2026 (نظام الإدارة البيئية)", "cat": "أنظمة الإدارة", "n": 28, "items": 57}, {"slug": "iso-45001-2018", "file": "iso-45001-2018", "short": "ISO 45001:2018", "name": "ISO 45001:2018 (الصحة والسلامة المهنية)", "cat": "أنظمة الإدارة", "n": 25, "items": 44}, {"slug": "iso-27001-2022", "file": "iso-27001-2022", "short": "ISO/IEC 27001:2022", "name": "ISO/IEC 27001:2022", "cat": "أنظمة الإدارة", "n": 25, "items": 55}, {"slug": "iso-31000-2018", "file": "iso-31000-2018", "short": "ISO 31000:2018", "name": "ISO 31000:2018 لإدارة المخاطر", "cat": "أنظمة الإدارة", "n": 13, "items": 19}, {"slug": "iso-19011-2026", "file": "iso-19011-2026", "short": "ISO 19011:2026", "name": "ISO 19011:2026", "cat": "أنظمة الإدارة", "n": 12, "items": 16}, {"slug": "iso-17025-2017", "file": "iso-17025-2017", "short": "ISO/IEC 17025:2017", "name": "ISO/IEC 17025:2017 (اعتماد المختبرات)", "cat": "أنظمة الإدارة", "n": 23, "items": 60}, {"slug": "iso-22000-2018", "file": "iso-22000-2018", "short": "ISO 22000:2018", "name": "ISO 22000:2018", "cat": "سلامة الغذاء", "n": 67, "items": 219}, {"slug": "fssc-22000-v7", "file": "fssc-22000-v7", "short": "FSSC 22000 V7", "name": "FSSC 22000 (V7)", "cat": "سلامة الغذاء", "n": 40, "items": 133}, {"slug": "1-brcgs-food-issue9", "file": "1-brcgs-food-issue9", "short": "BRCGS Food Issue 9", "name": "BRCGS سلامة الغذاء (الإصدار 9)", "cat": "سلامة الغذاء", "n": 328, "items": 1042}, {"slug": "sqf-food-manufacturing-ed9", "file": "sqf-food-manufacturing-ed9", "short": "SQF تصنيع Ed.9", "name": "SQF للتصنيع (الإصدار 9)", "cat": "سلامة الغذاء", "n": 300, "items": 1002}, {"slug": "iso-22002-1-2025", "file": "iso-22002-1-2025", "short": "ISO 22002-1:2025", "name": "ISO 22002-1:2025 (برامج المتطلبات الأولية لتصنيع الغذاء)", "cat": "سلامة الغذاء", "n": 34, "items": 91}, {"slug": "iso-22002-4", "file": "iso-22002-4", "short": "ISO 22002-4", "name": "ISO 22002-4 (تغليف الأغذية)", "cat": "سلامة الغذاء", "n": 59, "items": 186}, {"slug": "iso-22005", "file": "iso-22005", "short": "ISO 22005 (التتبع)", "name": "ISO 22005 (التتبع)", "cat": "سلامة الغذاء", "n": 22, "items": 68}, {"slug": "haccp-codex", "file": "haccp-codex", "short": "HACCP والكودكس", "name": "HACCP والكودكس", "cat": "سلامة الغذاء", "n": 84, "items": 335}, {"slug": "gmp-ghp", "file": "gmp-ghp", "short": "GMP / GHP", "name": "GMP وGHP", "cat": "سلامة الغذاء", "n": 54, "items": 216}, {"slug": "nfsa-white-list", "file": "nfsa-white-list", "short": "القائمة البيضاء NFSA", "name": "القائمة البيضاء لمصانع الأغذية (NFSA)", "cat": "سلامة الغذاء", "n": 29, "items": 99}, {"slug": "globalgap-ifa", "file": "globalgap-ifa", "short": "GLOBALG.A.P. IFA", "name": "GLOBALG.A.P. IFA", "cat": "المزارع والاستدامة", "n": 187, "items": 561}, {"slug": "rainforest-alliance-2020", "file": "rainforest-alliance-2020", "short": "Rainforest Alliance 2020", "name": "Rainforest Alliance 2020", "cat": "المزارع والاستدامة", "n": 207, "items": 621}],QUAL={"iso-9001-2026": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 99% من البنود المكتوبة بنفس الاسم، و10% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-14001-2026": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و0% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-45001-2018": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و15% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-27001-2022": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و0% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-31000-2018": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و0% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-19011-2026": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و0% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-17025-2017": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 98% من البنود المكتوبة بنفس الاسم، و0% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-22000-2018": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 99% من البنود المكتوبة بنفس الاسم، و8% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "fssc-22000-v7": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و8% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-22002-1-2025": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و4% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-22002-4": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 99% من البنود المكتوبة بنفس الاسم، و7% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "iso-22005": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و11% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "nfsa-white-list": {"lv": "good", "txt": "دقة كويسة على ملفات الاختبار: لقى 100% من البنود المكتوبة بنفس الاسم، و7% بس من البنود الناقصة اتعلّمت غلط إنها موجودة. لسه نص مش حكم مدقق، والإنجليزي أضعف من العربي."}, "1-brcgs-food-issue9": {"lv": "mid", "txt": "في الدليل ده أسماء أدلة كتير عامة (سجل، قائمة، صور). لما الاسم عام، الصفحة بتقول «مذكور على مستوى الموضوع» مش «موجود». في الاختبار: 94% من الأدلة اتلقت بالاسم الدقيق، و5% اتصنفت مستوى موضوع، و20% تقريبًا من البنود الناقصة اتعلّمت غلط إنها موجودة لتشابه البنود المجاورة. استخدمها كنظرة على المواضيع وراجع الدليل (المسار التاني)."}, "haccp-codex": {"lv": "mid", "txt": "في الدليل ده أسماء أدلة كتير عامة (سجل، قائمة، صور). لما الاسم عام، الصفحة بتقول «مذكور على مستوى الموضوع» مش «موجود». في الاختبار: 74% من الأدلة اتلقت بالاسم الدقيق، و21% اتصنفت مستوى موضوع، و17% تقريبًا من البنود الناقصة اتعلّمت غلط إنها موجودة لتشابه البنود المجاورة. استخدمها كنظرة على المواضيع وراجع الدليل (المسار التاني)."}, "gmp-ghp": {"lv": "weak", "txt": "في الدليل ده أسماء أدلة كتير عامة (سجل، قائمة، صور). لما الاسم عام، الصفحة بتقول «مذكور على مستوى الموضوع» مش «موجود». في الاختبار: 43% من الأدلة اتلقت بالاسم الدقيق، و52% اتصنفت مستوى موضوع، و17% تقريبًا من البنود الناقصة اتعلّمت غلط إنها موجودة لتشابه البنود المجاورة. استخدمها كنظرة على المواضيع وراجع الدليل (المسار التاني)."}, "globalgap-ifa": {"lv": "mid", "txt": "في الدليل ده أسماء أدلة كتير عامة (سجل، قائمة، صور). لما الاسم عام، الصفحة بتقول «مذكور على مستوى الموضوع» مش «موجود». في الاختبار: 80% من الأدلة اتلقت بالاسم الدقيق، و19% اتصنفت مستوى موضوع، و17% تقريبًا من البنود الناقصة اتعلّمت غلط إنها موجودة لتشابه البنود المجاورة. استخدمها كنظرة على المواضيع وراجع الدليل (المسار التاني)."}, "rainforest-alliance-2020": {"lv": "mid", "txt": "في الدليل ده أسماء أدلة كتير عامة (سجل، قائمة، صور). لما الاسم عام، الصفحة بتقول «مذكور على مستوى الموضوع» مش «موجود». في الاختبار: 67% من الأدلة اتلقت بالاسم الدقيق، و33% اتصنفت مستوى موضوع، و20% تقريبًا من البنود الناقصة اتعلّمت غلط إنها موجودة لتشابه البنود المجاورة. استخدمها كنظرة على المواضيع وراجع الدليل (المسار التاني)."}, "sqf-food-manufacturing-ed9": {"lv": "weak", "txt": "في الدليل ده أسماء أدلة كتير عامة (سجل، قائمة، صور). لما الاسم عام، الصفحة بتقول «مذكور على مستوى الموضوع» مش «موجود». في الاختبار: 50% من الأدلة اتلقت بالاسم الدقيق، و46% اتصنفت مستوى موضوع، و35% تقريبًا من البنود الناقصة اتعلّمت غلط إنها موجودة لتشابه البنود المجاورة. استخدمها كنظرة على المواضيع وراجع الدليل (المسار التاني)."}},STD=null,DATA_CACHE={};
+function QUALTXT(slug){var q=QUAL[slug];return q?q.txt:"لم يُقس بعد"}
+var LV={good:["مطابقة جيدة نسبيًا","q-good"],mid:["مطابقة متوسطة","q-mid"],weak:["مطابقة ضعيفة، استخدمها بحذر","q-weak"]};
+function resetResultsUI(){$("#res").hidden=true;["stats","gaplist","filters","t-aud","t-fl","resnote"].forEach(function(i){var e=document.getElementById(i);if(e)e.innerHTML=""});var pr=$("#prog");if(pr)pr.hidden=true;var r=$("#run");if(r)r.textContent="▶ شغّل المحاكاة";try{renderFiles()}catch(e){}}
+function loadStd(slug){
+ var st=STDS.filter(function(x){return x.slug===slug})[0];if(!st)return Promise.resolve(false);
+ var go=function(data){STD=st;prepare(data);docs.forEach(function(d){delete d.seq});results=null;runSeq++;resetResultsUI();return true};
+ if(DATA_CACHE[slug])return Promise.resolve(go(DATA_CACHE[slug]));
+ return fetch("data/"+slug+".json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){DATA_CACHE[slug]=d;return go(d)});
+}
+function view(v){["home","paths","work"].forEach(function(x){$("#v-"+x).hidden=(x!==v)});window.scrollTo(0,0)}
+function stdCard(x){var q=QUAL[x.slug],l=q?LV[q.lv]:null;
+ return '<a class="scard" href="#/'+x.slug+'"><b>'+esc(x.short)+'</b><span class="sd">'+esc(x.name)+'</span><span class="sm">'+x.n+' بند · '+x.items+' دليل متوقع</span>'+(l?'<span class="pill '+l[1]+'">'+l[0]+'</span>':'')+'</a>'}
+function renderHome(){
+ var cats=[];STDS.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat)});
+ $("#stdgrid").innerHTML=cats.map(function(c){return '<h3 class="cat">'+esc(c)+'</h3><div class="sgrid">'+STDS.filter(function(x){return x.cat===c}).map(stdCard).join("")+'</div>'}).join("");
+}
+function renderPaths(){
+ $("#pname").textContent=STD.short;$("#pfull").textContent=STD.name;
+ $("#pcount").textContent=CL.length+" بند قابل للمراجعة · "+CL.reduce(function(a,c){return a+c.items.length},0)+" دليل متوقع";
+ var q=QUAL[STD.slug];$("#pqual").innerHTML=q?'<span class="pill '+LV[q.lv][1]+'">'+LV[q.lv][0]+'</span> '+esc(q.txt):"";
+ $("#pguide").href=GUIDE+STD.file+".html";$("#pup").href="#/"+STD.slug+"/upload";
+ $("#wname").textContent=STD.short;$("#wqual").innerHTML=q?'<b>دقة المطابقة لهذه المواصفة:</b> <span class="pill '+LV[q.lv][1]+'">'+LV[q.lv][0]+'</span> '+esc(q.txt):"";
+ $("#wguide").href=GUIDE+STD.file+".html";$("#wback").href="#/"+STD.slug;
+ $("#stdinfo").textContent="مرجعية البنود: "+CL.length+" بند قابل للمراجعة مع الأدلة المتوقعة لكل بند، من الدليل التفاعلي لـ "+STD.short+". المقدمة والملاحق والأدوات مش بتتقيّم.";
+ $("#smp").hidden=!SAMPLES[STD.slug];
+}
+var SAMPLES={"iso-9001-2026": {"A": [["01-سياسة-الجودة.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nسياسة الجودة موقعة من المدير العام. نلتزم بتقديم منتجات تلبي متطلبات العميل والمتطلبات القانونية والتنظيمية، وبالتحسين المستمر لنظام إدارة الجودة، وبالسلوك الأخلاقي والنزاهة. تتوافق السياسة مع الاتجاه الاستراتيجي للشركة وتوفر إطارًا لوضع أهداف الجودة. تم إبلاغ السياسة لجميع العاملين وهي متاحة للأطراف المعنية. نراجع السياسة سنويًا في مراجعة الإدارة. جدول ربط السياسة بأهداف الجودة: خفض الشكاوى، التسليم في الميعاد، خفض الفاقد."], ["02-سياق-المنظمة-والاطراف-المعنية.docx", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nورقة تحليل السياق الداخلي والخارجي للمنظمة: تحليل SWOT وPESTEL يشمل المنافسة والموردين والتشريعات وسلسلة التوريد. تم عقد ورشة السياق وكتابة محضر ورشة السياق. تم ربط السياق بسجل المخاطر والفرص. قرار بشأن صلة تغيّر المناخ: غير مؤثر على العمليات حاليًا مع التبرير.\nجدول الأطراف المعنية ومتطلباتها: العملاء، الموردون، الهيئة القومية لسلامة الغذاء، العاملون، الملاك. مصفوفة المتطلبات القانونية والتعاقدية. سجل متابعة تراخيص وشهادات الجهات التنظيمية. قرار بالمتطلبات التي يعالجها النظام."], ["03-نطاق-النظام-والعمليات.docx", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nوثيقة نطاق نظام إدارة الجودة: تصنيع وتعبئة الشوكولاتة والبسكويت في مصنع برج العرب. قائمة المواقع والعمليات المشمولة: الاستلام، الإنتاج، التعبئة، المخازن، الشحن. جدول الاستبعاد والمبررات: لا يوجد استبعاد باستثناء التصميم والتطوير مع المبرر. بطاقات العمليات لكل عملية: المدخلات والمخرجات والمالك والمؤشرات والمخاطر. قرار تعيين ملاك العمليات. لوحة مؤشرات العمليات. تقييم العمليات وفرص تحسينها سنويًا."], ["04-الهيكل-التنظيمي-والمسؤوليات.pdf", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nالهيكل التنظيمي والتوصيف الوظيفي لكل وظيفة: المسؤوليات والصلاحيات. مصفوفة المسؤوليات RACI. قرار تعيين ممثل الإدارة لنظام الجودة. مصفوفة التفويض في غياب المسؤول. مدونة السلوك وقناة الإبلاغ عن المخالفات. رسائل الإدارة العليا عن الجودة والأخلاق ومحاضر الإدارة."], ["05-المخاطر-والفرص.xlsx", "كود | النوع | الوصف | الاحتمال | الأثر | الدرجة | الإجراء المخطط | المالك | تاريخ الاستحقاق | الحالة\nRSK-001 | مخاطرة | مورد كاكاو وحيد | 3 | 5 | 15 | اعتماد مورد بديل | المشتريات | 2026-12-15 | مفتوح\nRSK-002 | مخاطرة | انقطاع الكهرباء | 2 | 4 | 8 | خطة استمرارية العمل ومولد احتياطي | الصيانة | 2026-10-01 | مغلق\nOPP-001 | فرصة | التصدير لأسواق جديدة |  |  |  | خطة تنفيذ فرصة بميزانية ومالك وموعد | المبيعات | 2027-03-01 | مفتوح\n |  | معيار تقييم الاحتمال والأثر مرفق |  |  |  | سجل المخاطر والفرص مع التحليل والتقييم | مدير الجودة |  | \n |  | خطة معالجة المخاطر وتقييم فعالية الإجراءات وإعادة تقييم الخطر بعد الإجراء |  |  |  |  |  |  | "], ["06-اهداف-الجودة-والمؤشرات.xlsx", "الهدف | المؤشر | المستهدف | المالك | التاريخ | الحالة\nلوحة أهداف الجودة | نسبة الشكاوى | أقل من 0.5% | مدير الجودة | 2026-01-15 | قيد المتابعة\nبطاقة هدف التسليم | التسليم في الميعاد | 95% | المبيعات | 2026-01-15 | قيد المتابعة\nخطة عمل أهداف الجودة | ميزانية الأنشطة | 50000 | المدير العام | 2026-01-20 | معتمدة\nتقرير تقدم الأهداف الربع سنوي | محضر متابعة الأهداف وتعديل الخطط |  | مدير الجودة | 2026-04-05 | "], ["07-اجراء-ضبط-الوثائق-والسجلات.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nإجراء ضبط الوثائق: القائمة الرئيسية للمستندات والسجلات، قالب المستند وترميزه، سجل الإصدارات والتعديلات، سجل اعتماد المستندات، سجل توزيع النسخ المراقبة. جدول مدد الاحتفاظ والإتلاف ومحضر إتلاف السجلات المنتهية. قائمة الوثائق الخارجية ومتابعة تحديثها. سجل النسخ الاحتياطي وصلاحيات أنظمة المعلومات."], ["08-التدريب-والكفاءة.xlsx", "الكود | الاسم | الوظيفة | المهمة الحرجة | تاريخ التدريب | طريقة تقييم الكفاءة | النتيجة | المدرب | المسؤول\nTRN-001 | م. أحمد | مشغل | مراقبة التبريد | 2026-02-01 | اختبار عملي | ناجح | مدير الجودة | مدير الإنتاج\nمصفوفة الكفاءة والتدريب | خطة التدريب السنوية | سجلات التدريب وتقييم الفعالية | ملف كل موظف شهادات وخبرة |  |  |  |  | \nمادة تعريف الموظف الجديد | سجل اللقاءات القصيرة وموضوعاتها | سجل اختبارات الوعي بسياسة الجودة |  |  |  |  |  | "], ["09-المعايرة-والصيانة.xlsx", "الكود | الجهاز | فترة المعايرة | آخر معايرة | المعايرة القادمة | رقم الشهادة | المسؤول\nCAL-001 | ميزان تعبئة | 6 أشهر | 2026-09-10 | 2027-03-10 | C-8841 | الصيانة\nقائمة أجهزة القياس | سجل الفحص الداخلي اليومي | خطة الصيانة والمعايرة | شهادات المعايرة | ملصقات حالة الأجهزة | تقييم الأثر الرجعي عند فشل المعايرة | الصيانة\nقائمة المعدات الحرجة | جدول الصيانة الوقائية | سجل الأعطال والإصلاحات |  |  |  | "], ["10-الشكاوى-ورضا-العملاء.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nإجراء التواصل مع العملاء وسجل الشكاوى والاستفسارات. تقرير الشكاوى وتحليلها شهريًا. استبيان رضا العملاء ونتائجه وخطة تحسين من تغذية العملاء الراجعة. محاضر لقاءات العملاء. ملف متطلبات العملاء الرئيسيين. تقييم أداء التسليم للعملاء. سجل مراجعة الطلبات والعقود وقائمة فحص مراجعة الطلب قبل قبول أمر العميل."], ["11-اجراء-تقييم-الموردين.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nقائمة الموردين المعتمدين وتصنيفهم بحسب الخطر. سجل تقييم الموردين السنوي وشهادات الموردين وصلاحيتها. مواصفات الشراء وأمر الشراء والمواصفة المرفقة. سجل فحص الاستلام. سجل شكاوى وعدم مطابقة الموردين. تقارير تدقيق الموردين. اتفاقية التوريد وملاحقها."], ["12-التحكم-في-الانتاج-والتتبع.docx", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nمواصفات المنتجات. تعليمات العمل المصورة وسجلات إعدادات الخط والمعلمات. نظام ترقيم اللوتات وسجل ربط لوتات الخام بالمنتج النهائي وسجل اختبار التتبع. ملصقات حالة المنتج قيد الفحص ومقبول ومحجوز. سجل حرارة ورطوبة المخازن وسجل الصلاحية وFEFO وإجراء التخزين والنقل. سجل الإفراج عن الدفعات وقائمة فحص الإفراج وربط أمر الشحن بسجل الإفراج. إجراء السحب والاسترجاع وسجل تجربة السحب وسجل المرتجعات."], ["13-المنتج-غير-المطابق-والتصحيحي.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nإجراء ضبط المنتج غير المطابق وسجل المنتجات غير المطابقة والتنازلات. محاضر لجنة التصرف في المحجوز. نموذج عدم المطابقة والتصرف وسجل التنازلات وموافقات العميل. تحليل تكرار عدم المطابقة. سجل عدم المطابقة والإجراء التصحيحي: السبب الجذري والإجراء التصحيحي والتحقق من الفعالية وسجل متابعة الإجراءات."], ["14-التدقيق-الداخلي.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nبرنامج التدقيق الداخلي السنوي وبرنامج التدقيق بالمخاطر. خطة التدقيق وقوائم الفحص. تقارير التدقيق الداخلي وسجل متابعة الملاحظات. سجل مؤهلات المدققين الداخليين. سجل الإجراءات الناتجة عن التدقيق."], ["15-مراجعة-الادارة.txt", "شركة النيل للأغذية (عينة وهمية) | تاريخ الإصدار: 2026-01-10 | الإصدار: 02 | أعدّه: مدير الجودة | اعتمده: المدير العام\nجدول مراجعات الإدارة السنوي. عرض المدخلات: تقارير الأداء ونتائج الأهداف ورضا العملاء وأداء الموردين ونتائج التدقيق وحالة الإجراءات التصحيحية. محضر مراجعة الإدارة وقراراتها بشأن الموارد والتغيير والتحسين. جدول متابعة مخرجات المراجعة. لوحة المؤشرات الشهرية وبطاقات المؤشرات وتقرير تحليل الأداء. تقرير تحليل البيانات السنوي."]], "B": [["سياسة-الجودة.txt", "سياسة الجودة: نلتزم بإرضاء العملاء وتقديم منتج جيد."], ["شكاوى-العملاء.txt", "سجل شكاوى العملاء: تاريخ الشكوى، اسم العميل، وصف الشكوى."], ["موردين.xlsx", "المورد | المادة\nمورد كاكاو | كاكاو خام\nمورد تعبئة | عبوات"]]}};
+function loadSample(k){docs=docs.filter(function(d){return !d.sample});results=null;$("#res").hidden=true;SAMPLES[STD.slug][k].forEach(function(s){addDoc(s[0],R(s[1],"full",[],"نص"),true)});renderFiles()}
+$("#smpA").addEventListener("click",function(){loadSample("A")});$("#smpB").addEventListener("click",function(){loadSample("B")});
+var routing=0;
+function route(){
+ var h=location.hash.replace(/^#\/?/,"").split("/"),slug=h[0],mode=h[1]||"";
+ if(!slug){view("home");document.title="مراجعة الفجوات: اختار المواصفة · م. أكرم صبري";return}
+ var my=++routing;
+ loadStd(slug).then(function(ok){
+  if(my!==routing)return;
+  if(!ok){location.hash="#/";return}
+  renderPaths();document.title="مراجعة فجوات "+STD.short+" · م. أكرم صبري";
+  view(mode==="upload"?"work":"paths");renderFiles();
+ }).catch(function(e){alert("تعذر تحميل مرجعية هذه المواصفة ("+(e&&e.message)+"). افتح الصفحة من الموقع المنشور وليس كملف محلي.");location.hash="#/"});
+}
+window.addEventListener("hashchange",route);
+renderHome();renderFiles();route();
+window.__t={readAny:readAny,R:R,addFiles:addFiles,judge:judge,scoreItem:scoreItem,analyze:analyze,indexDoc:indexDoc,loadStd:loadStd,prepare:prepare,CL:function(){return CL},docs:function(){return docs},setDocs:function(a){docs=a}};
+})();
+</script></body></html>
