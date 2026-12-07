@@ -277,8 +277,8 @@ p{margin:0 0 13px;color:rgba(248,250,249,.78);font-size:14px}
       var z=cam-k*GAP, o=1, dir=(k%2?1:-1), xoff=0, spin=0;
       if(z>0){
         var q=Math.min(1, z/300);
-        xoff=dir*Math.pow(q,1.15)*390; spin=dir*q*14;
-        o = z>110 ? 1-(z-110)/220 : 1;
+        xoff=dir*Math.pow(q,1.15)*430; spin=dir*q*14;
+        o = z>60 ? 1-(z-60)/200 : 1;
       } else {
         var a=Math.min(1, (-z)/1000);
         xoff=dir*Math.pow(a,0.9)*150;
