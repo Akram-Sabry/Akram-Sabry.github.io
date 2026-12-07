@@ -432,6 +432,14 @@ function onScroll(){
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 
+/* opt-in fps readout: /preview/3d3/?fps */
+if(location.search.indexOf('fps')>=0){
+  const badge=document.createElement('div');
+  badge.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;font:12px/1.5 ui-monospace,monospace;color:#c99a45;background:rgba(0,0,0,.65);padding:5px 9px;border-radius:7px;letter-spacing:.04em';
+  document.body.appendChild(badge);
+  setInterval(()=>{const s=window.__stats||{};badge.textContent=(s.fps||0)+' fps / '+(s.calls||0)+' draws';},400);
+}
+
 window.__ready = true;
 </script>
 </body>
