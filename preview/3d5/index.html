@@ -469,6 +469,16 @@ function layout() {
   contact.position.set(rig.position.x, 0.003, 0);
   window.__stats = Object.assign(window.__stats || {}, { dpr: renderer.getPixelRatio(), wide });
 }
+// hero copy fades out as it scrolls up over the machine, so the two never collide
+const heroCopyEl = document.querySelector('.hero-copy');
+function fadeHero() {
+  if (!heroCopyEl) return;
+  const k = Math.min(1, (window.scrollY || 0) / (window.innerHeight * 0.42));
+  heroCopyEl.style.opacity = (1 - k).toFixed(3);
+}
+window.addEventListener('scroll', fadeHero, { passive: true });
+fadeHero();
+
 window.addEventListener('resize', layout, { passive: true });
 window.addEventListener('orientationchange', () => setTimeout(layout, 120), { passive: true });
 layout();
