@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#070809">
+<title>أكرم صبري — معاينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c99a45;
+    --ink:#070809;
+    --paper:#f4f1ea;
+    --muted:#b6b0a5;
+    --hair:rgba(244,241,234,.14);
+    --font:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  #veil{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 70% 40%,rgba(7,8,9,0) 0%,rgba(7,8,9,.55) 55%,rgba(7,8,9,.92) 100%);
+    opacity:.55;transition:opacity .3s linear;
+  }
+  #scrim{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(to top,rgba(7,8,9,.97) 0%,rgba(7,8,9,.9) 30%,rgba(7,8,9,.55) 54%,rgba(7,8,9,0) 80%);
+  }
+  header{
+    position:fixed;top:0;right:0;left:0;z-index:3;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:22px clamp(18px,4vw,54px);
+  }
+  .brand{font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+  .brand span{color:var(--gold)}
+  nav{display:flex;align-items:center;gap:26px;font-size:13.5px;color:var(--muted)}
+  nav a{color:inherit;text-decoration:none}
+  nav a:hover{color:var(--paper)}
+  .pill{
+    display:inline-block;padding:9px 18px;border:1px solid rgba(201,154,69,.5);
+    border-radius:999px;color:var(--gold);font-size:13px;text-decoration:none;white-space:nowrap;
+  }
+  main{position:relative;z-index:2}
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 clamp(18px,4vw,54px) clamp(22px,4vh,42px);
+  }
+  .hero-copy{max-width:min(760px,100%)}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    margin:0 0 18px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.8}
+  h1{
+    margin:0 0 20px;font-weight:700;letter-spacing:-.01em;
+    font-size:clamp(34px,6.4vw,74px);line-height:1.12;max-width:13ch;
+  }
+  .sub{
+    margin:0 0 30px;max-width:34ch;color:var(--muted);
+    font-size:clamp(14.5px,1.55vw,17.5px);line-height:1.75;
+  }
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;
+    font-size:14.5px;font-weight:700;border:1px solid transparent;
+  }
+  .btn-solid{background:var(--gold);color:#100d08}
+  .btn-ghost{border-color:rgba(244,241,234,.22);color:var(--paper)}
+  .strip{
+    display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
+    margin-top:clamp(26px,5vh,46px);padding-top:18px;border-top:1px solid var(--hair);
+    font-size:11.5px;letter-spacing:.2em;color:rgba(244,241,234,.42);
+    font-variant-numeric:tabular-nums;
+  }
+  .strip b{font-weight:400;color:rgba(201,154,69,.72)}
+  section.standards{
+    position:relative;z-index:2;background:linear-gradient(to bottom,rgba(7,8,9,.86),#070809 18%);
+    padding:clamp(40px,7vh,72px) clamp(18px,4vw,54px) clamp(46px,8vh,84px);
+  }
+  .kicker{
+    margin:0 0 26px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold);
+  }
+  .rows{border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,70px)}
+  .row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    padding:15px 0;border-bottom:1px solid var(--hair);
+    font-size:clamp(16px,1.9vw,22px);font-weight:700;letter-spacing:-.01em;
+  }
+  .row small{font-size:11px;font-weight:400;letter-spacing:.12em;color:rgba(244,241,234,.38);text-align:left}
+  @media (max-width:700px){.rows{grid-template-columns:1fr}.row{padding:12px 0;font-size:16px}}
+  footer{
+    position:relative;z-index:2;background:#070809;
+    padding:0 clamp(18px,4vw,54px) 46px;font-size:12px;color:rgba(244,241,234,.34);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  @media (max-width:860px){
+    nav{display:none}
+    .hero{justify-content:flex-start;padding-top:63svh;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+    .hero .strip{display:none}
+    .hero h1{font-size:clamp(27px,7.4vw,38px)}
+    .hero .sub{font-size:14px;margin-bottom:22px}
+    h1{max-width:11ch}
+    .sub{max-width:30ch}
+    #scrim{background:linear-gradient(to top,rgba(7,8,9,.99) 0%,rgba(7,8,9,.96) 34%,rgba(7,8,9,.72) 52%,rgba(7,8,9,0) 74%)}
+    .strip{font-size:10.5px;letter-spacing:.16em;gap:8px 14px}
+    .btn{padding:13px 22px;font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){#veil{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="veil"></div>
+<div id="scrim"></div>
+
+<header>
+  <div class="brand">م. أكرم صبري<span>.</span></div>
+  <nav>
+    <a href="#">الرئيسية</a>
+    <a href="#">استشارات المنشآت</a>
+    <a href="#">سابقة الأعمال</a>
+    <a href="#">التدريب والامتحانات</a>
+    <a href="#">الخبرات</a>
+    <a href="#">تواصل</a>
+  </nav>
+  <a class="pill" href="#">اطلب تقييمًا أوليًا</a>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">استشاري سلامة الغذاء والجودة</p>
+      <h1>نحو منشأة غذائية أكثر جاهزية وثقة</h1>
+      <p class="sub">تأهيل ومراجعة أنظمة الجودة وسلامة الغذاء للمصانع والشركات، من تحليل الفجوات إلى التطبيق والتدريب.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#">استشارة للمنشآت</a>
+        <a class="btn btn-ghost" href="#">برامج التدريب</a>
+      </div>
+      <div class="strip">
+        <span><b>HACCP</b></span><span><b>ISO 22000</b></span><span><b>ISO 9001</b></span>
+        <span><b>BRCGS</b></span><span><b>NFSA</b></span><span>RAINFOREST ALLIANCE</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="standards">
+    <p class="kicker">مجالات التخصص والأنظمة</p>
+    <div class="rows">
+      <div class="row"><span>HACCP</span><small>تحليل المخاطر</small></div>
+      <div class="row"><span>ISO 22000</span><small>إدارة سلامة الغذاء</small></div>
+      <div class="row"><span>ISO 9001</span><small>إدارة الجودة</small></div>
+      <div class="row"><span>BRCGS</span><small>سلامة الغذاء</small></div>
+      <div class="row"><span>NFSA</span><small>الجاهزية للتفتيش</small></div>
+      <div class="row"><span>Rainforest Alliance</span><small>الاستدامة</small></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>م. أكرم صبري — استشاري سلامة الغذاء والجودة</span>
+    <span>معاينة تصميم — غير مفهرسة</span>
+  </footer>
+</main>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+let RoundedBoxGeometry = null;
+try{ ({ RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js')); }catch(e){}
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+renderer.setClearColor(0x070809, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x070809, 15, 42);
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
+
+/* ---------- environment (cheap, generated once) ---------- */
+const pmrem = new THREE.PMREMGenerator(renderer);
+pmrem.compileEquirectangularShader();
+const envScene = new THREE.Scene();
+envScene.background = new THREE.Color(0x050607);
+function envPanel(w,h,color,intensity,pos,rot){
+  const g = new THREE.PlaneGeometry(w,h);
+  const m = new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity), side:THREE.DoubleSide});
+  const mesh = new THREE.Mesh(g,m);
+  mesh.position.set(pos[0],pos[1],pos[2]);
+  mesh.rotation.set(rot[0],rot[1],rot[2]);
+  envScene.add(mesh);
+}
+envScene.background = new THREE.Color(0x000000);
+envPanel(7,5,0xffffff,4.4,[-3.2,4.2,3.4],[-0.9,0.5,0]);
+envPanel(3.4,3.4,0xf3f7fa,1.9,[4.2,2.6,1.2],[0,-0.9,0]);
+envPanel(0.5,6,0xffffff,9.0,[-1.6,2.0,-3.2],[0,0.2,0]);
+envPanel(0.35,5,0xc99a45,3.0,[2.6,1.2,-2.6],[0,-0.6,0]);
+envPanel(8,8,0x14181b,1.0,[0,-1.8,0],[-Math.PI/2,0,0]);
+const envRT = pmrem.fromScene(envScene, 0.008);
+scene.environment = envRT.texture;
+
+/* ---------- lights ---------- */
+const key = new THREE.DirectionalLight(0xffffff, 2.8);
+key.position.set(-4,5.5,4.5);
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0xc99a45, 4.2);
+rim.position.set(3.6,2.2,-4.6);
+scene.add(rim);
+
+const fill = new THREE.DirectionalLight(0xb9c9d4, 0.35);
+fill.position.set(2,1.6,6);
+scene.add(fill);
+
+const rim2 = new THREE.DirectionalLight(0xcfe0ea, 1.6);
+rim2.position.set(-4.5,2.0,-3.0);
+scene.add(rim2);
+scene.add(new THREE.AmbientLight(0x232b31, 0.55));
+
+/* ---------- materials ---------- */
+const matSteel = new THREE.MeshStandardMaterial({color:0xe6eaee, metalness:1.0, roughness:0.14, envMapIntensity:2.4});
+const matSteelDark = new THREE.MeshStandardMaterial({color:0x848d95, metalness:0.95, roughness:0.26, envMapIntensity:1.8});
+const matGold = new THREE.MeshStandardMaterial({color:0xd6a54c, metalness:1.0, roughness:0.22, envMapIntensity:1.6, emissive:0x2a1c08, emissiveIntensity:1});
+const matBelt = new THREE.MeshStandardMaterial({color:0x101314, metalness:0.15, roughness:0.75});
+const matCarton = new THREE.MeshStandardMaterial({color:0xdad3c3, metalness:0.02, roughness:0.75});
+const matScreen = new THREE.MeshStandardMaterial({color:0x1a1410, emissive:0xc99a45, emissiveIntensity:1.4, roughness:0.35, metalness:0.2});
+
+/* ---------- the object: conveyor metal detector head ---------- */
+const rig = new THREE.Group();
+const r = 0.009;
+const boxGeo = (w,h,d)=> RoundedBoxGeometry
+  ? new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2.2,h/2.2,d/2.2))
+  : new THREE.BoxGeometry(w,h,d);
+const box = (w,h,d,mat,x,y,z)=>{
+  const m = new THREE.Mesh(boxGeo(w,h,d), mat);
+  m.position.set(x,y,z);
+  return m;
+};
+const cyl = (r,h,mat,x,y,z,axis)=>{
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16), mat);
+  if(axis==='z') m.rotation.x = Math.PI/2;
+  if(axis==='x') m.rotation.z = Math.PI/2;
+  m.position.set(x,y,z);
+  return m;
+};
+
+// conveyor frame
+const BELT_Y = 0.86, HALF_L = 1.30, HALF_W = 0.29;
+rig.add(box(HALF_L*2, 0.10, 0.07, matSteelDark, 0, BELT_Y-0.03,  HALF_W));
+rig.add(box(HALF_L*2, 0.10, 0.07, matSteelDark, 0, BELT_Y-0.03, -HALF_W));
+rig.add(box(HALF_L*2, 0.05, 0.50, matBelt, 0, BELT_Y, 0));
+// rollers
+[-1,1].forEach(s=>{
+  rig.add(cyl(0.055, 0.56, matSteel, s*HALF_L, BELT_Y, 0, 'z'));
+});
+// legs + castors + braces
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{
+  const lx = sx*(HALF_L-0.14), lz = sz*(HALF_W-0.02);
+  rig.add(box(0.06, BELT_Y-0.12, 0.06, matSteel, lx, (BELT_Y-0.12)/2, lz));
+  rig.add(cyl(0.055, 0.035, matSteelDark, lx, 0.055, lz, 'z'));
+});
+rig.add(box(HALF_L*2-0.28, 0.045, 0.045, matSteel, 0, 0.42,  HALF_W-0.02));
+rig.add(box(HALF_L*2-0.28, 0.045, 0.045, matSteel, 0, 0.42, -HALF_W+0.02));
+
+// detector head: rectangular tunnel over the belt
+const HEAD_W = 0.42;           // half width of aperture (along Z)
+const AP_TOP = 1.62;           // aperture ceiling
+const HEAD_TOP = 1.82;
+const wallT = 0.10;
+[-1,1].forEach(s=>{
+  rig.add(box(0.26, HEAD_TOP-BELT_Y, wallT*2.0, matSteel, 0, (BELT_Y+HEAD_TOP)/2, s*(HEAD_W+wallT)));
+});
+rig.add(box(0.30, 0.18, (HEAD_W+wallT)*2, matSteel, 0, HEAD_TOP+0.04, 0));
+// head trim + gold band
+rig.add(box(0.36, 0.022, (HEAD_W+wallT)*2+0.012, matGold, 0, HEAD_TOP-0.055, 0));
+// aperture gold scan line
+const scan = box(0.30, 0.012, HEAD_W*2-0.02, new THREE.MeshStandardMaterial({color:0x2a1f10, emissive:0xc99a45, emissiveIntensity:2.2, roughness:0.4}), 0, AP_TOP-0.02, 0);
+rig.add(scan);
+
+// control panel on one side
+rig.add(box(0.22, 0.36, 0.26, matSteelDark, 0, 1.30, HEAD_W+wallT+0.14));
+rig.add(box(0.19, 0.13, 0.005, matScreen, 0, 1.40, HEAD_W+wallT+0.275));
+[-0.07,0,0.07].forEach((dz,i)=>{
+  rig.add(cyl(0.014, 0.012, i===1?matGold:matSteel, 0.055, 1.22, HEAD_W+wallT+0.14+dz, 'z'));
+});
+// small gold badge on the head
+rig.add(box(0.02, 0.06, 0.10, matGold, 0.176, HEAD_TOP+0.06, 0.10));
+
+// product cartons travelling through the head
+const cartons = [];
+const cartonGeo = new THREE.BoxGeometry(0.20, 0.13, 0.24);
+const tapeGeo = new THREE.BoxGeometry(0.202, 0.004, 0.045);
+for(let i=0;i<3;i++){
+  const g = new THREE.Group();
+  const c = new THREE.Mesh(cartonGeo, matCarton);
+  g.add(c);
+  const tape = new THREE.Mesh(tapeGeo, matGold);
+  tape.position.y = 0.066;
+  g.add(tape);
+  g.position.set(-1.2 + i*0.9, BELT_Y + 0.09, (i%2?1:-1)*0.10);
+  rig.add(g);
+  cartons.push(g);
+}
+
+scene.add(rig);
+
+/* ---------- floor + glow ---------- */
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(60,60),
+  new THREE.MeshStandardMaterial({color:0x060708, metalness:0.2, roughness:0.7, envMapIntensity:0.22})
+);
+floor.rotation.x = -Math.PI/2;
+scene.add(floor);
+
+function radialTexture(stops){
+  const s = 256;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = s;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+  stops.forEach(([o,c])=>g.addColorStop(o,c));
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,s,s);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const glowTex = radialTexture([[0,'rgba(201,154,69,0.55)'],[0.45,'rgba(201,154,69,0.16)'],[1,'rgba(201,154,69,0)']]);
+
+// pool of light on the floor
+const pool = new THREE.Mesh(
+  new THREE.PlaneGeometry(6,6),
+  new THREE.MeshBasicMaterial({map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, opacity:0.62})
+);
+pool.rotation.x = -Math.PI/2;
+pool.position.y = 0.004;
+scene.add(pool);
+
+// the single glow behind the object
+const back = new THREE.Sprite(new THREE.SpriteMaterial({map:radialTexture([[0,'rgba(150,168,180,0.30)'],[0.5,'rgba(120,138,150,0.10)'],[1,'rgba(0,0,0,0)']]), transparent:true, depthWrite:false, opacity:0.85}));
+back.scale.set(9.5,7.5,1);
+back.position.set(0,1.3,-2.6);
+scene.add(back);
+
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, opacity:0.42}));
+glow.scale.set(5.4,5.4,1);
+glow.position.set(0,1.25,-1.4);
+scene.add(glow);
+
+/* ---------- layout / responsiveness ---------- */
+let wide = true;
+function layout(){
+  const w = window.innerWidth, h = window.innerHeight;
+  wide = w >= 880;
+  const dpr = Math.min(window.devicePixelRatio || 1, wide ? 2 : 1.9);
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h;
+  if(wide){
+    camera.fov = 32;
+    camera.position.set(0.1, 1.56, 5.30);
+    camera.lookAt(0, 0.95, 0);
+    rig.position.set(-1.05, 0, 0);
+  }else{
+    camera.fov = h > w*1.6 ? 40 : 34;
+    camera.position.set(0, 2.0, 7.0);
+    camera.lookAt(0, 0.42, 0);
+    rig.position.set(0, 0, 0);
+  }
+  camera.updateProjectionMatrix();
+  glow.position.set(rig.position.x, 1.30, -1.5);
+  pool.position.set(rig.position.x, 0.004, 0);
+  window.__stats = Object.assign(window.__stats || {}, {dpr, wide});
+}
+window.addEventListener('resize', layout, {passive:true});
+window.addEventListener('orientationchange', ()=>setTimeout(layout,120), {passive:true});
+layout();
+
+/* ---------- motion ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+let frames = 0, fpsT = 0, running = true;
+window.__stats = window.__stats || {};
+
+document.addEventListener('visibilitychange', ()=>{
+  running = !document.hidden;
+  if(running){ clock.getDelta(); }
+});
+
+function frame(){
+  requestAnimationFrame(frame);
+  if(!running) return;
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  if(!reduce){
+    rig.rotation.y = 1.18 + Math.sin(t * 0.17) * 0.20;
+    cartons.forEach((c,i)=>{
+      c.position.x += dt * 0.26;
+      if(c.position.x > 1.45) c.position.x = -1.45;
+    });
+    scan.material.emissiveIntensity = 1.8 + Math.sin(t*1.6)*0.55;
+    glow.material.opacity = 0.28 + Math.sin(t*0.9)*0.04;
+  }
+  renderer.render(scene, camera);
+
+  frames++;
+  fpsT += dt;
+  if(fpsT >= 0.5){
+    window.__stats.fps = Math.round(frames / fpsT);
+    window.__stats.calls = renderer.info.render.calls;
+    window.__stats.tris = renderer.info.render.triangles;
+    frames = 0; fpsT = 0;
+  }
+}
+requestAnimationFrame(frame);
+
+/* ---------- scroll: dim the scene behind the next section ---------- */
+const veil = document.getElementById('veil');
+function onScroll(){
+  const vh = window.innerHeight;
+  const p = Math.min(1, Math.max(0, window.scrollY / (vh*0.7)));
+  veil.style.opacity = (0.55 + p*0.45).toFixed(3);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* opt-in fps readout: /preview/3d3/?fps */
+if(location.search.indexOf('fps')>=0){
+  const badge=document.createElement('div');
+  badge.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;font:12px/1.5 ui-monospace,monospace;color:#c99a45;background:rgba(0,0,0,.65);padding:5px 9px;border-radius:7px;letter-spacing:.04em';
+  document.body.appendChild(badge);
+  setInterval(()=>{const s=window.__stats||{};badge.textContent=(s.fps||0)+' fps / '+(s.calls||0)+' draws';},400);
+}
+
+window.__ready = true;
+</script>
+</body>
+</html>
