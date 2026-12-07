@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08141a">
+<title>نموذج الصفحة الرئيسية ثلاثية الأبعاد | م. أكرم صبري</title>
+<style>
+:root{
+  --forest:#0b5d4f; --navy:#17252b; --gold:#c99a45; --gold-soft:#e9d7ad; --cream:#f8faf9;
+  --pw:312px; --persp:830px; --screens:6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#061016;color:var(--cream);
+  font-family:'IBM Plex Sans Arabic','Cairo',Tahoma,Arial,sans-serif;line-height:1.7;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+.stage{position:fixed;inset:0;overflow:hidden;perspective:var(--persp);perspective-origin:50% 46%;
+  background:radial-gradient(130% 85% at 50% -10%, #14353f 0%, #0a1c24 45%, #050d12 100%)}
+.world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.deco,#main{position:absolute;inset:0;transform-style:preserve-3d}
+#main{will-change:transform}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(75% 55% at 50% 46%, rgba(0,0,0,0) 40%, rgba(2,7,10,.55) 100%)}
+
+.plane{position:absolute;left:50%;top:50%;transform-style:preserve-3d;backface-visibility:visible}
+.shell{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(-2600px)}
+.floor,.ceil{width:3000px;height:9000px}
+.floor{transform:translate(-50%,-50%) translateY(310px) rotateX(90deg);
+  background:
+    repeating-linear-gradient(to right, rgba(201,154,69,.18) 0 1px, transparent 1px 130px),
+    repeating-linear-gradient(to bottom, rgba(201,154,69,.18) 0 1px, transparent 1px 130px),
+    radial-gradient(55% 38% at 50% 50%, rgba(11,93,79,.45), rgba(5,13,18,.96) 75%)}
+.ceil{transform:translate(-50%,-50%) translateY(-310px) rotateX(90deg);
+  background:
+    repeating-linear-gradient(to right, rgba(201,154,69,.09) 0 1px, transparent 1px 260px),
+    repeating-linear-gradient(to bottom, rgba(201,154,69,.09) 0 1px, transparent 1px 260px),
+    radial-gradient(55% 38% at 50% 50%, rgba(23,37,43,.92), rgba(4,10,14,.98) 75%)}
+.aisle{width:130px;height:9000px;transform:translate(-50%,-50%) translateY(308px) rotateX(90deg);
+  background:linear-gradient(to bottom, rgba(201,154,69,0) 0%, rgba(201,154,69,.28) 45%, rgba(201,154,69,0) 100%)}
+.wseg{width:1100px;height:640px;background:linear-gradient(to bottom, rgba(14,30,38,.94), rgba(7,18,24,.94))}
+.wseg::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(to right, rgba(201,154,69,.14) 0 1px, transparent 1px 366px)}
+.wseg-l{transform:translate(-50%,-50%) translateX(calc(var(--pw) / -2 - 70px)) translateZ(var(--z)) rotateY(90deg)}
+.wseg-r{transform:translate(-50%,-50%) translateX(calc(var(--pw) / 2 + 70px)) translateZ(var(--z)) rotateY(90deg)}
+.exhibit{width:190px;height:250px;border:1px solid rgba(201,154,69,.42);border-radius:10px;
+  background:linear-gradient(165deg, rgba(11,93,79,.35), rgba(9,22,28,.85));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold-soft);font-weight:800;font-size:17px;letter-spacing:.5px}
+.exhibit-l{transform:translate(-50%,-50%) translateX(calc(var(--pw) / -2 - 68px)) translateZ(var(--z)) rotateY(90deg)}
+.exhibit-r{transform:translate(-50%,-50%) translateX(calc(var(--pw) / 2 + 68px)) translateZ(var(--z)) rotateY(-90deg)}
+.lamp{width:74px;height:74px;border-radius:50%;transform:translate(-50%,-50%) translateY(-292px) translateZ(var(--z));
+  background:radial-gradient(circle, rgba(233,215,173,.85) 0%, rgba(201,154,69,.42) 30%, rgba(201,154,69,0) 70%)}
+.arch{width:calc(var(--pw) + 150px);height:calc(var(--pw) * 1.44);border:1px solid rgba(201,154,69,.32);
+  border-radius:22px;transform:translate(-50%,-50%) translateZ(var(--z))}
+
+.panel{position:absolute;left:50%;top:50%;width:var(--pw);transform-style:preserve-3d;
+  transform:translate(-50%,-50%) translateZ(0)}
+.card{position:relative;transform-style:preserve-3d;border-radius:20px;
+  border:1px solid rgba(201,154,69,.45);
+  background:linear-gradient(165deg, #17252b 0%, #0a1a22 100%);
+  padding:20px 19px 22px;
+  box-shadow:0 0 0 1px rgba(11,93,79,.35) inset, 0 18px 40px rgba(0,0,0,.4)}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;
+  border:1px solid rgba(201,154,69,.22);transform:translate3d(9px,11px,-30px);
+  background:rgba(201,154,69,.10);z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.6px}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:99px;background:var(--gold)}
+h1,h2{margin:9px 0 10px;color:#fff;line-height:1.32;letter-spacing:-.4px}
+h1{font-size:26px}
+h2{font-size:22px}
+p{margin:0 0 13px;color:rgba(248,250,249,.78);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0;list-style:none}
+.chips li{font-size:12px;font-weight:700;color:var(--gold-soft);border:1px solid rgba(201,154,69,.32);
+  border-radius:99px;padding:5px 11px;background:rgba(201,154,69,.07)}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;
+  border-radius:10px;font-size:13px;font-weight:800;border:1px solid transparent}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-ghost{border-color:rgba(201,154,69,.4);color:var(--gold-soft);background:rgba(201,154,69,.06)}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,154,69,.6);flex:0 0 auto}
+.logo-chip{background:#fff;border-radius:9px;padding:3px 5px;display:flex;align-items:center;flex:0 0 auto}
+.logo-chip img{height:22px;width:auto}
+.brand-txt{min-width:0}
+.brand b{display:block;font-size:13px;color:#fff;line-height:1.3}
+.brand .role{display:block;font-size:10.5px;color:rgba(248,250,249,.6);line-height:1.3}
+.contact-lines{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;font-size:13.5px}
+.contact-lines a{color:var(--gold-soft)}
+
+.badge{position:fixed;top:12px;inset-inline-start:12px;z-index:6;display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--gold-soft);
+  background:rgba(8,20,26,.75);border:1px solid rgba(201,154,69,.3);border-radius:99px;padding:6px 12px}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);font-style:normal}
+.back{position:fixed;top:12px;inset-inline-end:12px;z-index:6;font-size:11px;font-weight:800;
+  color:rgba(248,250,249,.72);border:1px solid rgba(248,250,249,.18);border-radius:99px;padding:6px 12px;
+  background:rgba(8,20,26,.6)}
+.rail{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:8px;
+  padding:7px 11px;border-radius:99px;background:rgba(8,20,26,.6);border:1px solid rgba(201,154,69,.18)}
+.rail button{width:7px;height:7px;padding:0;border-radius:50%;border:0;cursor:pointer;background:rgba(248,250,249,.28)}
+.rail button[aria-current="true"]{background:var(--gold);box-shadow:0 0 10px rgba(201,154,69,.8)}
+.hint{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);z-index:5;font-size:11.5px;
+  font-weight:700;color:rgba(233,215,173,.85);transition:opacity .5s ease;text-align:center}
+.hint span{display:block;font-size:15px;animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(5px);opacity:1}}
+.track{height:calc((var(--screens) - 0.5) * 100vh)}
+@media (prefers-reduced-motion: reduce){.hint span{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="world" id="world">
+   <div class="deco" aria-hidden="true">
+    <div class="shell">
+     <div class="plane floor"></div>
+     <div class="plane ceil"></div>
+     <div class="plane aisle"></div>
+    </div>
+    <div class="plane lamp" style="--z:-140px"></div>
+    <div class="plane lamp" style="--z:-1040px"></div>
+    <div class="plane lamp" style="--z:-1940px"></div>
+    <div class="plane lamp" style="--z:-2840px"></div>
+    <div class="plane lamp" style="--z:-3740px"></div>
+    <div class="plane lamp" style="--z:-4640px"></div>
+    <div class="plane lamp" style="--z:-5540px"></div>
+    <div class="plane arch" style="--z:-450px"></div>
+    <div class="plane arch" style="--z:-1350px"></div>
+    <div class="plane arch" style="--z:-2250px"></div>
+    <div class="plane arch" style="--z:-3150px"></div>
+    <div class="plane arch" style="--z:-4050px"></div>
+    <div class="plane arch" style="--z:-4950px"></div>
+    <div class="plane exhibit exhibit-l" style="--z:-180px">HACCP</div>
+    <div class="plane exhibit exhibit-r" style="--z:-430px">ISO 22000</div>
+    <div class="plane exhibit exhibit-l" style="--z:-1080px">ISO 9001</div>
+    <div class="plane exhibit exhibit-r" style="--z:-1330px">BRCGS</div>
+    <div class="plane exhibit exhibit-l" style="--z:-1980px">NFSA</div>
+    <div class="plane exhibit exhibit-r" style="--z:-2230px">PRPs</div>
+    <div class="plane exhibit exhibit-l" style="--z:-2880px">CAPA</div>
+    <div class="plane exhibit exhibit-r" style="--z:-3130px">GMP</div>
+   </div>
+  </div>
+  <main id="main">
+
+  <section class="panel" aria-label="الرئيسية">
+    <div class="card">
+      <div class="brand">
+        <img class="avatar" src="../../assets/performance/akram-profile-192.webp" alt="م. أكرم صبري" width="42" height="42">
+        <span class="brand-txt"><b>م. أكرم صبري</b><span class="role">استشاري جودة وسلامة الغذاء</span></span>
+        <span class="logo-chip"><img src="../../assets/akram-company-logo.png" alt="شعار خطوة" width="40" height="22"></span>
+      </div>
+      <span class="eyebrow">استشاري سلامة الغذاء والجودة</span>
+      <h1>استشاري سلامة الغذاء والجودة للمنشآت الغذائية في مصر</h1>
+      <p>تأهيل ومراجعة أنظمة الجودة وسلامة الغذاء للمصانع والشركات، من تحليل الفجوات إلى التطبيق والتدريب.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="../../#contact">اطلب استشارة مجانية</a>
+        <a class="btn btn-ghost" href="../../services.html">الخدمات</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="الخدمات">
+    <div class="card">
+      <span class="eyebrow">الخدمات</span>
+      <h2>حلول جودة وسلامة غذاء مصممة حسب نشاطك</h2>
+      <p>من التقييم الأولي إلى التطبيق والمتابعة، بخطوات واضحة وواقعية.</p>
+      <ul class="chips">
+        <li>بناء نظام HACCP</li><li>ISO 22000 وISO 9001</li><li>BRCGS</li><li>NFSA والقائمة البيضاء</li><li>المراجعات الداخلية</li>
+      </ul>
+      <div class="actions"><a class="btn btn-ghost" href="../../services.html">تفاصيل الخدمات</a></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="حسب نوع النشاط">
+    <div class="card">
+      <span class="eyebrow">حسب نوع النشاط</span>
+      <h2>ابدأ من طبيعة منشأتك</h2>
+      <p>اختر المجال الأقرب لعملك للوصول إلى الخدمات والموارد المرتبطة باحتياجك.</p>
+      <ul class="chips"><li>مصانع الأغذية</li><li>مطاعم وفنادق</li><li>تجهيز وتعبئة</li><li>فرق الجودة</li></ul>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="التدريب">
+    <div class="card">
+      <span class="eyebrow">مسار التدريب</span>
+      <h2>برامج عملية في الجودة وسلامة الغذاء</h2>
+      <p>تدريب للطلبة وحديثي التخرج وفرق المصانع، يربط المتطلبات بالتطبيق والسجلات المستخدمة في بيئة العمل.</p>
+      <div class="actions"><a class="btn btn-ghost" href="../../courses/">البرامج التدريبية</a></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="المعايير والأدوات">
+    <div class="card">
+      <span class="eyebrow">مرجع محدث</span>
+      <h2>أحدث المعايير ومصطلحات سلامة الغذاء</h2>
+      <p>نظرة سريعة على الإصدارات الجديدة ومفاهيم التطبيق التي تهم فرق الجودة وسلامة الغذاء.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="../../standards/">أدلة المواصفات</a>
+        <a class="btn btn-ghost" href="../../standards/tools/">أدوات الجودة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="تواصل">
+    <div class="card">
+      <span class="eyebrow">استشارات وتنسيق خدمات</span>
+      <h2>ما الدعم المناسب لاحتياجك؟</h2>
+      <div class="contact-lines">
+        <a href="tel:+201155780461">اتصال مباشر: 01155780461</a>
+        <a href="https://wa.me/201155780461" rel="noopener">مراسلة عبر واتساب</a>
+        <a href="mailto:akramsabry257@gmail.com">akramsabry257@gmail.com</a>
+      </div>
+      <div class="actions"><a class="btn btn-primary" href="../../#contact">اطلب استشارة مجانية</a></div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="badge"><i></i>نموذج تجريبي · الصفحة الرئيسية ثلاثية الأبعاد</div>
+<a class="back" href="../../">الموقع الأصلي</a>
+<div class="hint" id="hint">اسحب لأسفل للدخول<span>⌄</span></div>
+<nav class="rail" id="rail" aria-label="التنقل بين الأقسام"></nav>
+<div class="track" id="track"></div>
+
+<noscript><style>.stage,.hint,.rail,.vignette{display:none}.panel{position:static;transform:none!important;margin:16px auto;width:min(92vw,420px)}body{background:#0a1a22}</style></noscript>
+
+<script>
+(function(){
+  var world=document.getElementById('world');
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var rail=document.getElementById('rail');
+  var hint=document.getElementById('hint');
+  var GAP=900, N=panels.length, LAST=N-1;
+  var BASE_X=[0,24,-24,24,-24,0], BASE_RY=[0,-6,6,-6,6,0];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.style.setProperty('--screens', N);
+
+
+  function fit(){
+    var w=Math.min(window.innerWidth, window.innerHeight*0.62);
+    var pw=Math.round(Math.min(w*0.80, 420));
+    document.documentElement.style.setProperty('--pw', pw+'px');
+    document.documentElement.style.setProperty('--persp', Math.round(pw*2.66)+'px');
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  panels.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label', p.getAttribute('aria-label')||('قسم '+(i+1)));
+    b.addEventListener('click', function(){ window.scrollTo({top:i*window.innerHeight, behavior:'smooth'}); });
+    rail.appendChild(b);
+  });
+  var dots=Array.prototype.slice.call(rail.children);
+
+  function ease(f){ return f<0.5 ? 2*f*f : 1-Math.pow(-2*f+2,2)/2; }
+  function camFor(c){
+    var i=Math.min(LAST-1, Math.floor(c));
+    var f=Math.max(0, Math.min(1, c-i));
+    return (i+ease(f))*GAP;
+  }
+
+  function render(cam, t){
+    var sx=0, sy=0, ry=0, rx=0;
+    if(!reduce && t){
+      sx=Math.sin(t/2700)*10; sy=Math.cos(t/3300)*6;
+      ry=Math.sin(t/4100)*1.6; rx=Math.cos(t/5200)*1.1;
+    }
+    world.style.transform='translate3d('+sx.toFixed(2)+'px,'+sy.toFixed(2)+'px,'+cam.toFixed(1)+'px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+
+    for(var k=0;k<N;k++){
+      var z=cam-k*GAP, o=1, dir=(k%2?1:-1), xoff=0, spin=0;
+      if(z>0){
+        var q=Math.min(1, z/300);
+        xoff=dir*Math.pow(q,1.15)*390; spin=dir*q*14;
+        o = z>110 ? 1-(z-110)/220 : 1;
+      } else {
+        var a=Math.min(1, (-z)/1000);
+        xoff=dir*Math.pow(a,0.9)*150;
+        if(z<-1250) o = 1-(-1250-z)/500;
+      }
+      if(o<0) o=0;
+      var el=panels[k];
+      if(o<=0.02){
+        if(el.style.visibility!=='hidden'){ el.style.visibility='hidden'; el.style.opacity='0'; }
+        continue;
+      }
+      if(el.style.visibility==='hidden'){ el.style.visibility='visible'; }
+      el.style.opacity=o.toFixed(3);
+      el.style.transform='translate(-50%,-50%) translate3d('+(BASE_X[k]+xoff).toFixed(1)+'px,0,'+z.toFixed(1)+'px) rotateY('+(BASE_RY[k]+spin).toFixed(1)+'deg)';
+    }
+  }
+
+  var target=0, cur=0, raf=null;
+  function readScroll(){ target=window.scrollY/window.innerHeight; }
+
+  function loop(t){
+    raf=null;
+    readScroll();
+    cur += (target-cur)*0.16;
+    if(Math.abs(target-cur)<0.0008) cur=target;
+    var c=Math.max(0, Math.min(LAST, cur));
+    render(camFor(c), t);
+    var nearest=Math.round(c);
+    dots.forEach(function(d,k){ d.setAttribute('aria-current', k===nearest?'true':'false'); });
+    hint.style.opacity=(c>0.15)?'0':'1';
+    if(Math.abs(target-cur)>0.0005) raf=requestAnimationFrame(loop);
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+  window.addEventListener('scroll', kick, {passive:true});
+  window.addEventListener('resize', kick);
+
+  readScroll(); cur=target;
+  render(camFor(cur), 0);
+  kick();
+
+  window.__setCam=function(p, t){
+    cur=target=Math.max(0, Math.min(LAST, p));
+    render(camFor(cur), t||0);
+    var nearest=Math.round(cur);
+    dots.forEach(function(d,k){ d.setAttribute('aria-current', k===nearest?'true':'false'); });
+    hint.style.opacity=(cur>0.15)?'0':'1';
+    return cur;
+  };
+})();
+</script>
+</body>
+</html>
