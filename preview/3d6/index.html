@@ -57,7 +57,15 @@
     min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
     padding:0 clamp(18px,4vw,54px) clamp(22px,4vh,42px);
   }
-  .hero-copy{max-width:min(760px,100%)}
+  .hero-copy{max-width:min(760px,100%);position:relative}
+  .copy{min-width:0}
+  .portrait{
+    position:static;width:clamp(88px,6.6vw,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+    margin:0 0 20px;
+    box-shadow:0 0 0 1.5px rgba(201,154,69,.9),0 20px 40px rgba(0,0,0,.6),0 0 70px 30px rgba(7,8,9,.45);
+    background:rgba(255,255,255,.04);
+  }
+  .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
   .eyebrow{
     display:flex;align-items:center;gap:12px;
     margin:0 0 18px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);
@@ -107,7 +115,8 @@
   }
   @media (max-width:860px){
     nav{display:none}
-    .hero{justify-content:flex-start;padding-top:63svh;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+    .hero{justify-content:flex-start;padding-top:55svh;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+    .portrait{position:static;width:clamp(74px,20vw,86px);margin:0 0 18px;box-shadow:0 0 0 1.5px rgba(201,154,69,.9),0 16px 34px rgba(0,0,0,.6),0 0 60px 24px rgba(7,8,9,.45)}
     .hero .strip{display:none}
     .hero h1{font-size:clamp(27px,7.4vw,38px)}
     .hero .sub{font-size:14px;margin-bottom:22px}
@@ -141,6 +150,8 @@
 <main>
   <div class="hero">
     <div class="hero-copy">
+      <div class="portrait"><img src="/1-akram-portrait.jpg" alt="المهندس أكرم صبري" width="480" height="480" loading="eager" decoding="async"></div>
+      <div class="copy">
       <p class="eyebrow">استشاري سلامة الغذاء والجودة</p>
       <h1>نحو منشأة غذائية أكثر جاهزية وثقة</h1>
       <p class="sub">تأهيل ومراجعة أنظمة الجودة وسلامة الغذاء للمصانع والشركات، من تحليل الفجوات إلى التطبيق والتدريب.</p>
@@ -151,6 +162,7 @@
       <div class="strip">
         <span><b>HACCP</b></span><span><b>ISO 22000</b></span><span><b>ISO 9001</b></span>
         <span><b>BRCGS</b></span><span><b>NFSA</b></span><span>RAINFOREST ALLIANCE</span>
+      </div>
       </div>
     </div>
   </div>
