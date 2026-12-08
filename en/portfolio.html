@@ -122,12 +122,19 @@ footer{color:rgba(23,37,43,.72)}
 .footlinks a{color:#17252b;text-decoration:none;border-bottom:1px solid rgba(23,37,43,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
 .footlinks a:visited{color:#5b6879}
 .footlinks a:hover,.footlinks a:focus-visible{color:#0b5d4f;border-bottom-color:#0b5d4f}
+/* tools group as an accordion in the mobile menu */
+.sheet .grp.acc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-top:1px solid rgba(244,241,234,.16);font:inherit;font-size:16.5px;font-weight:700;color:var(--gold);text-align:start;cursor:pointer;padding:14px 0 12px;margin:6px 0 0}
+.sheet .grp.acc .acc-ic{flex:0 0 auto;width:9px;height:9px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);transition:transform .22s ease;margin-inline-end:2px}
+.sheet .grp.acc[aria-expanded="true"] .acc-ic{transform:rotate(-135deg)}
+.sheet .accp[hidden]{display:none}
+.sheet .accp a.sub{padding-inline-start:26px;font-weight:500;color:rgba(244,241,234,.92)}
+.sheet .grp.acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="/en/">Akram Sabry<span>.</span></a>
-  <nav><a href="/en/">Home</a><a href="/en/consulting.html">Business consulting</a><a class="on" href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training & exams</a><div class="drop"><a href="/en/tools.html">Tools<span class="car"></span></a><div class="panel"><a href="/en/tools.html">Quality Tools</a><a href="https://akram-sabry.github.io/standards/">Interactive Standards Guides</a><a href="https://akram-sabry.github.io/certificate-verification/">Verify a certificate</a></div></div><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/contact.html">Contact</a></nav>
+  <nav><a href="/en/">Home</a><a href="/en/consulting.html">Business consulting</a><a class="on" href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training & exams</a><div class="drop"><a href="/en/tools.html">Tools<span class="car"></span></a><div class="panel" id="navpanel"><a href="/en/tools.html">Quality Tools</a><a href="https://akram-sabry.github.io/standards/">Interactive Standards Guides</a><a href="https://akram-sabry.github.io/certificate-verification/">Verify a certificate</a><a href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener" aria-label="Procedures Generator — separate site, opens in a new tab">Procedures Generator</a></div></div><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/contact.html">Contact</a></nav>
   <div class="hdr-end">
     <div class="lang"><a data-l="ar" href="/portfolio.html" class="">AR</a><a data-l="en" href="/en/portfolio.html" class="on">EN</a></div>
     <button class="menubtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -135,8 +142,8 @@ footer{color:rgba(23,37,43,.72)}
 </header>
 <div class="sheet" id="sheet">
   <a href="/en/">Home</a><a href="/en/consulting.html">Business consulting</a><a href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training & exams</a><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/contact.html">Contact</a>
-  <div class="grp">Tools</div>
-  <a class="sub" href="/en/tools.html">Quality Tools</a><a class="sub" href="https://akram-sabry.github.io/standards/">Interactive Standards Guides</a><a class="sub" href="https://akram-sabry.github.io/certificate-verification/">Verify a certificate</a>
+  <button class="grp acc" type="button" id="accbtn-tools" aria-expanded="false" aria-controls="acc-tools">Tools<i class="acc-ic" aria-hidden="true"></i></button>
+  <div class="accp" id="acc-tools" hidden><a class="sub" href="/en/tools.html">Quality Tools</a><a class="sub" href="https://akram-sabry.github.io/standards/">Interactive Standards Guides</a><a class="sub" href="https://akram-sabry.github.io/certificate-verification/">Verify a certificate</a><a class="sub" href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener" aria-label="Procedures Generator — separate site, opens in a new tab">Procedures Generator</a></div>
 </div>
 <main style="padding:0;max-width:none">
   <section class="band">
@@ -158,8 +165,11 @@ footer{color:rgba(23,37,43,.72)}
   var mb=document.getElementById('menubtn'),sheet=document.getElementById('sheet');
   if(mb&&sheet){mb.addEventListener('click',function(){var o=sheet.classList.toggle('open');mb.setAttribute('aria-expanded',o)})}
   var d=document.querySelector('.drop');
-  if(d){var t=d.querySelector('a');t.addEventListener('click',function(e){e.preventDefault();d.classList.toggle('open')});
-    document.addEventListener('click',function(e){if(!d.contains(e.target))d.classList.remove('open')});}
+  if(d){var t=d.querySelector('a');t.setAttribute('aria-expanded','false');t.setAttribute('aria-controls','navpanel');t.addEventListener('click',function(e){e.preventDefault();var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
+    document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');t.setAttribute('aria-expanded','false')}});}
+  var ab=document.getElementById('accbtn-tools'),ap=document.getElementById('acc-tools');
+  if(ab&&ap){ab.addEventListener('click',function(){var o=ab.getAttribute('aria-expanded')==='true';ab.setAttribute('aria-expanded',o?'false':'true');if(o){ap.setAttribute('hidden','')}else{ap.removeAttribute('hidden')}});}
+
 })();
 </script>
 </body></html>
