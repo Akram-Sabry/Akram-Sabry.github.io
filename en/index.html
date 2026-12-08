@@ -131,7 +131,7 @@
     box-shadow:0 0 0 1.5px rgba(201,154,69,.9),0 20px 40px rgba(0,0,0,.6),0 0 70px 30px rgba(7,8,9,.45);
     background:rgba(255,255,255,.04);
   }
-  .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .eyebrow{
     display:flex;align-items:center;gap:12px;
     margin:0 0 18px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);
@@ -250,6 +250,12 @@ footer{color:rgba(244,241,234,.66)}
 .sheet .accp[hidden]{display:none}
 .sheet .accp a.sub{padding-inline-start:26px;font-weight:500;color:rgba(244,241,234,.92)}
 .sheet .grp.acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+@media (min-width:861px){
+  .english-site .hero{position:relative}
+  .english-site .hero-copy{position:static}
+  .english-site .portrait{position:absolute;top:clamp(18px,4.5vh,44px);right:clamp(16px,3.5vw,52px);margin:0;z-index:4}
+}
 </style>
 <style>
   #veil{background:radial-gradient(130% 95% at 72% 38%,rgba(7,8,9,0) 0%,rgba(7,8,9,.5) 52%,rgba(7,8,9,.9) 100%)}
@@ -303,7 +309,7 @@ footer{color:rgba(244,241,234,.66)}
 <main>
   <div class="hero">
     <div class="hero-copy">
-      <div class="portrait"><img src="/1-akram-portrait.jpg" alt="Akram Sabry" width="480" height="480" loading="eager" decoding="async"></div>
+      <div class="portrait"><img src="/1-akram-portrait-v2.jpg?v=3" alt="Akram Sabry" width="480" height="480" loading="eager" decoding="async"></div>
       <div class="copy">
       <p class="eyebrow">FOOD SAFETY &amp; QUALITY CONSULTING</p>
       <h1>Build audit readiness and confidence into your food business</h1>
