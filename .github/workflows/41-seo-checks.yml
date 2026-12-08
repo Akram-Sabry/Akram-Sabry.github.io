@@ -1,0 +1,176 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-checks
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://akram-sabry.github.io
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check sitemap and internal links
+        id: check
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, time, urllib.request, urllib.error
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urljoin, urlparse
+
+          SITE = "https://akram-sabry.github.io"
+          NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          problems = []
+
+          # 1. sitemap validity
+          try:
+              tree = ET.parse("sitemap.xml")
+          except Exception as e:
+              problems.append(f"sitemap.xml does not parse: {e}")
+              tree = None
+          locs = []
+          if tree is not None:
+              root = tree.getroot()
+              if not root.tag.endswith("urlset"):
+                  problems.append(f"sitemap root element is {root.tag}, expected urlset")
+              locs = [e.text.strip() for e in root.findall("s:url/s:loc", NS) if e.text]
+              if not locs:
+                  problems.append("sitemap.xml contains no <loc> entries")
+              if len(locs) != len(set(locs)):
+                  dupes = sorted({u for u in locs if locs.count(u) > 1})
+                  problems.append("duplicate sitemap entries: " + ", ".join(dupes))
+              for u in locs:
+                  if not u.startswith(SITE + "/"):
+                      problems.append(f"sitemap entry outside the site host: {u}")
+                  p = urlparse(u).path.lstrip("/")
+                  if p == "":
+                      p = "index.html"
+                  if p.endswith("/"):
+                      p += "index.html"
+                  if not os.path.exists(p):
+                      problems.append(f"sitemap entry has no file in the repo: {u} -> {p}")
+
+          # 2. internal links resolve to files in the repo
+          skip_dirs = {".git", "preview", "node_modules"}
+          html_files = []
+          for base, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in skip_dirs]
+              for f in files:
+                  if f.endswith(".html"):
+                      html_files.append(os.path.join(base, f))
+          link_re = re.compile(r'(?:href|src)="([^"]+)"')
+          checked = 0
+          for f in html_files:
+              page_dir = os.path.dirname(f).lstrip("./")
+              text = open(f, encoding="utf-8", errors="ignore").read()
+              for raw in link_re.findall(text):
+                  if raw.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:", "javascript:", "//")):
+                      continue
+                  if "${" in raw or "'+" in raw or "+'" in raw:
+                      continue
+                  target = raw.split("#")[0].split("?")[0]
+                  if not target:
+                      continue
+                  if target.startswith("/"):
+                      p = target.lstrip("/")
+                  else:
+                      p = os.path.normpath(os.path.join(page_dir, target))
+                  if p == "" or p == ".":
+                      p = "index.html"
+                  if p.endswith("/"):
+                      p += "index.html"
+                  checked += 1
+                  if not os.path.exists(p):
+                      problems.append(f"broken internal link: {f} -> {raw}")
+          print(f"scanned {len(html_files)} html files and {checked} internal links")
+
+          # 3. every sitemap URL answers 200
+          ua = {"User-Agent": "khatwa-site-check/1.0"}
+          for u in locs:
+              ok = False
+              last = None
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(u, headers=ua, method="GET")
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          ok = r.status == 200
+                          last = r.status
+                          break
+                  except urllib.error.HTTPError as e:
+                      last = e.code
+                      if e.code < 500:
+                          break
+                  except Exception as e:
+                      last = str(e)
+                  time.sleep(3)
+              if not ok:
+                  problems.append(f"sitemap URL did not return 200: {u} ({last})")
+
+          report = "\n".join(f"- {p}" for p in problems) if problems else "All checks passed."
+          open("check-report.txt", "w", encoding="utf-8").write(
+              f"Checked {len(locs)} sitemap URLs and {checked} internal links across {len(html_files)} pages.\n\n{report}\n")
+          print(report)
+          sys.exit(1 if problems else 0)
+          PY
+
+      - name: Open or update the failure issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE="Site check failing"
+          {
+            echo "Automated daily check found problems on $(date -u '+%Y-%m-%d %H:%M UTC')."
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            cat check-report.txt
+          } > issue-body.txt
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title=="'"$TITLE"'") | .number' | head -n1)
+          if [ -n "${NUM:-}" ]; then
+            gh issue comment "$NUM" --body-file issue-body.txt
+          else
+            gh issue create --title "$TITLE" --body-file issue-body.txt
+          fi
+
+      - name: Submit sitemap URLs to IndexNow
+        if: steps.check.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          import xml.etree.ElementTree as ET
+          NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          key = open("indexnow-key.txt", encoding="utf-8").read().strip()
+          root = ET.parse("sitemap.xml").getroot()
+          urls = [e.text.strip() for e in root.findall("s:url/s:loc", NS) if e.text]
+          payload = {
+              "host": "akram-sabry.github.io",
+              "key": key,
+              "keyLocation": f"https://akram-sabry.github.io/{key}.txt",
+              "urlList": urls[:10000],
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print("IndexNow response:", r.status)
+              print(f"submitted {len(payload['urlList'])} URLs")
+          PY
