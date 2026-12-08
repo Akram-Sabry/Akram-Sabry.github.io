@@ -275,7 +275,7 @@
   </nav>
   <div class="hdr-end">
     <a class="pill" href="#" data-ar="اطلب تقييمًا أوليًا" data-en="Request an initial assessment">اطلب تقييمًا أوليًا</a>
-    <div class="lang" role="group" aria-label="Language"><button type="button" class="on" data-l="ar">AR</button><button type="button" data-l="en">EN</button></div>
+    <div class="lang" role="group" aria-label="Language"><a class="on" role="button" tabindex="0" data-l="ar" href="/preview/3d12/portfolio/">AR</a><a role="button" tabindex="0" data-l="en" href="/preview/3d12/en/portfolio/">EN</a></div>
     <button class="menubtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -308,7 +308,7 @@
     sheet.style.direction=(l==='en'?'ltr':'rtl'); sheet.style.textAlign=(l==='en'?'left':'right');
     document.querySelector('.drop .panel').style.direction=(l==='en'?'ltr':'rtl');
   }
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+  var LANG={ar:'/preview/3d12/portfolio/',en:'/preview/3d12/en/portfolio/'};document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');if(LANG[l]&&LANG[l]!==location.pathname){location.href=LANG[l];return}setLang(l)})});
   mb.addEventListener('click',function(){var o=sheet.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
   dt.addEventListener('click',function(e){e.preventDefault();var o=drop.classList.toggle('open');dt.setAttribute('aria-expanded',o)});
   document.addEventListener('click',function(e){if(!drop.contains(e.target)){drop.classList.remove('open');dt.setAttribute('aria-expanded','false')}});
@@ -324,7 +324,7 @@
     <div class="veil"></div>
     <div class="inner">
       <p class="kicker">EXPERIENCE &amp; COLLABORATION</p>
-      <h1>Selected Work</h1>
+      <h1>Portfolio</h1>
       <p>Logos representing organizations and brands from professional, consulting, and training engagements.</p>
     </div>
   </section>
