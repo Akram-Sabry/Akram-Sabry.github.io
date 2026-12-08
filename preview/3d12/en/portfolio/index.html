@@ -65,8 +65,9 @@
   .panel a:hover{background:rgba(244,241,234,.09);border-bottom:0}
   .hdr-end{display:flex;align-items:center;gap:12px}
   .lang{display:inline-flex;align-items:center;border:1px solid rgba(244,241,234,.36);border-radius:999px;overflow:hidden;font-size:12.5px;font-weight:700;letter-spacing:.06em;font-family:Arial,sans-serif;direction:ltr}
-  .lang button{all:unset;cursor:pointer;padding:8px 12px;color:rgba(244,241,234,.78)}
-  .lang button.on{background:#f4f1ea;color:#0b0f11}
+  .lang button,.lang a{all:unset;cursor:pointer;padding:8px 12px;color:rgba(244,241,234,.78);display:inline-block}
+  .lang a.on{background:#f4f1ea;color:#0b0f11}
+  .lang button.on,.lang a.on{background:#f4f1ea;color:#0b0f11}
   .menubtn{all:unset;display:none;cursor:pointer;width:42px;height:42px;border:1px solid rgba(244,241,234,.36);border-radius:50%;position:relative}
   .menubtn i{position:absolute;left:12px;right:12px;height:2px;background:#f4f1ea;border-radius:2px}
   .menubtn i:nth-child(1){top:15px}.menubtn i:nth-child(2){top:20px}.menubtn i:nth-child(3){top:25px}
@@ -308,7 +309,7 @@
     sheet.style.direction=(l==='en'?'ltr':'rtl'); sheet.style.textAlign=(l==='en'?'left':'right');
     document.querySelector('.drop .panel').style.direction=(l==='en'?'ltr':'rtl');
   }
-  var LANG={ar:'/preview/3d12/portfolio/',en:'/preview/3d12/en/portfolio/'};document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');if(LANG[l]&&LANG[l]!==location.pathname){location.href=LANG[l];return}setLang(l)})});
+  var LANG={ar:'/preview/3d12/portfolio/',en:'/preview/3d12/en/portfolio/'};document.querySelectorAll('.lang button,.lang a').forEach(function(b){b.addEventListener('click',function(e){var l=b.getAttribute('data-l');if(LANG[l]&&LANG[l]!==location.pathname){e.preventDefault();location.href=LANG[l];return}setLang(l)})});
   mb.addEventListener('click',function(){var o=sheet.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
   dt.addEventListener('click',function(e){e.preventDefault();var o=drop.classList.toggle('open');dt.setAttribute('aria-expanded',o)});
   document.addEventListener('click',function(e){if(!drop.contains(e.target)){drop.classList.remove('open');dt.setAttribute('aria-expanded','false')}});
