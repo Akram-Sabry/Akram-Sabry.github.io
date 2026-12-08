@@ -704,7 +704,7 @@ const matStand = new THREE.MeshStandardMaterial({ color: 0x2b3236, roughness: 0.
 const products = [];
 const plateShadows = new THREE.Group(); scene.add(plateShadows);
 const plateShadowTex = radial([[0, 'rgba(0,0,0,.5)'], [.45, 'rgba(0,0,0,.2)'], [1, 'rgba(0,0,0,0)']]);
-const ATLAS_URI = '/assets/portfolio/marks-atlas.webp';
+const ATLAS_URI = '/assets/portfolio/19-marks-atlas.webp';
 const atlasImg = new Image();
 let atlasReady = false;
 atlasImg.onload = () => { atlasReady = true; products.forEach(p => paintPlate(p, p.mi)); buildMarksRow(); };
