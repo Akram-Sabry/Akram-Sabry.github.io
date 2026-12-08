@@ -582,54 +582,44 @@ tool({id:'d8',name:'8D report',icon:'8D',group:'fs',
 
 /* ============ 4) AQL ============ */
 const LTR14=s=>'\u2066'+s+'\u2069'; /* direction isolation: keeps "0 / 1" reading left to right */
-/* helper for finding the sampling plan (normal inspection, single sampling) — follows the ISO 2859-1 / MIL-STD-105E tables. Not a copy of the Specification. */
-const Z14={AQLS:['0.65','1.0','1.5','2.5','4.0','6.5'],LETTERS:'ABCDEFGHJKLMNPQR',ROWS:{A:{n:2,a:["d","d","d","d","d",[0,1]]},B:{n:3,a:["d","d","d","d",[0,1],"u"]},C:{n:5,a:["d","d","d",[0,1],"u","d"]},D:{n:8,a:["d","d",[0,1],"u","d",[1,2]]},E:{n:13,a:["d",[0,1],"u","d",[1,2],[2,3]]},F:{n:20,a:[[0,1],"u","d",[1,2],[2,3],[3,4]]},G:{n:32,a:["u","d",[1,2],[2,3],[3,4],[5,6]]},H:{n:50,a:["d",[1,2],[2,3],[3,4],[5,6],[7,8]]},J:{n:80,a:[[1,2],[2,3],[3,4],[5,6],[7,8],[10,11]]},K:{n:125,a:[[2,3],[3,4],[5,6],[7,8],[10,11],[14,15]]},L:{n:200,a:[[3,4],[5,6],[7,8],[10,11],[14,15],[21,22]]},M:{n:315,a:[[5,6],[7,8],[10,11],[14,15],[21,22],"u"]},N:{n:500,a:[[7,8],[10,11],[14,15],[21,22],"u","u"]},P:{n:800,a:[[10,11],[14,15],[21,22],"u","u","u"]},Q:{n:1250,a:[[14,15],[21,22],"u","u","u","u"]},R:{n:2000,a:[[21,22],"u","u","u","u","u"]}}};
-tool({id:'aql',name:'AQL sampling plan',icon:'AQL',group:'fs',
- tag:'Find the sampling plan: sample size, acceptance and rejection numbers + OC curve',
- kw:'aql sampling acceptance lot inspection',
- clauses:[{s:'ISO 9001',r:'8.6',t:'Product release'},{s:'ISO 22000',r:'8.8.1',t:'Verification'},{s:'BRCGS 9',r:'5.6.1',t:'Product inspection programme'},{s:'NFSA',r:'n5-19',t:'Verification and documentation'}],
- why:'When you receive a raw material lot or inspect production, you need a decision based on a sample: how many units to inspect and how many defectives to accept. The tool gives you the sampling plan for the lot size and inspection level.',
+/* Sample inspection record: the numbers (sample size, Ac, Re) are entered by the user from their own controlled copy of the standard. The tool does not carry the standard's tables. */
+tool({id:'aql',name:'Sample inspection record',icon:'AQL',group:'fs',
+ tag:'Sample decision record: enter the sample size and Ac/Re from your own copy of the standard',
+ kw:'aql sampling accept lot inspection record',
+ clauses:[{s:'ISO 9001',r:'8.6',t:'Release of products'},{s:'ISO 22000',r:'8.8.1',t:'Verification'},{s:'BRCGS 9',r:'5.6.1',t:'Product inspection programme'},{s:'NFSA',r:'n5-19',t:'Verification and documentation'}],
+ why:'When you inspect a lot by sample you need the decision recorded properly. Enter the sample size, acceptance number and rejection number from your own controlled copy of the standard, and the tool works out the decision and prints a record.',
  fields:[{k:'company',l:'Company / site',t:'text',def:''},{k:'date',l:'Date',t:'date',def:todayISO()},{k:'ref',l:'Record number',t:'text',def:''},
-  {k:'lot',l:'Lot size (number of units)',t:'num',def:'1200',step:'1'},
-  {k:'level',l:'Inspection level',t:'select',def:'II',opts:['S-1','S-2','S-3','S-4','I','II','III'],h:'Normal II — Tightened III — Reduced I'},
-  {k:'aql',l:'Acceptance quality level AQL %',t:'select',def:'1.0',opts:['0.65','1.0','1.5','2.5','4.0','6.5']},
-  {k:'found',l:'Number of defectives found',t:'num',def:'0',step:'1'},
+  {k:'lot',l:'Lot size (units)',t:'num',def:'1200',step:'1'},
+  {k:'n',l:'Sample size n',t:'num',def:'80',step:'1',h:'from your own controlled copy of the standard'},
+  {k:'ac',l:'Acceptance number Ac',t:'num',def:'2',step:'1',h:'the highest number of defectives you accept'},
+  {k:'rej',l:'Rejection number Re',t:'num',def:'3',step:'1',h:'the lowest number of defectives that rejects the lot'},
+  {k:'found',l:'Defectives found',t:'num',def:'0',step:'1'},
   {k:'item',l:'Item / supplier',t:'text',def:''},{k:'crit',l:'Inspection characteristic',t:'text',def:'Net weight'}],
  compute(v){
-  const lot=Math.floor(N(v.lot));if(!(lot>1))throw new Error('Enter the lot size');
-  const ROWS=[[2,8,'AAAAAAB'],[9,15,'AAAAABC'],[16,25,'AABBB CD'.replace(/ /g,'')],[26,50,'ABBBCDE'],[51,90,'BBCCC EF'.replace(/ /g,'')],[91,150,'BBCDDFG'],[151,280,'BCDEEGH'],[281,500,'BCDEFHJ'],[501,1200,'CCEFGJK'],[1201,3200,'CDFGHKL'],[3201,10000,'CEGHJLM'],[10001,35000,'DEHJKMN'],[35001,150000,'DFJKLNP'],[150001,500000,'DGKLM PQ'.replace(/ /g,'')],[500001,Infinity,'DGKLNQR']];
-  const LI={'S-1':0,'S-2':1,'S-3':2,'S-4':3,'I':4,'II':5,'III':6};
-  const row=ROWS.find(r=>lot>=r[0]&&lot<=r[1]);const letter=row[2][LI[v.level]||5];
-  const aqlv=parseFloat(v.aql),ci=Z14.AQLS.indexOf(v.aql);
-  /* from the lot code to the actual plan: follow the arrows as the table shows */
-  let L=letter,cell=Z14.ROWS[L].a[ci],hops=0;
-  while(typeof cell==='string'){
-    const nx=Z14.LETTERS[Z14.LETTERS.indexOf(L)+(cell==='d'?1:-1)];
-    if(!nx)break;
-    L=nx;cell=Z14.ROWS[L].a[ci];hops++;
-  }
-  const inTable=typeof cell!=='string';
-  const n=Z14.ROWS[L].n;
-  const ac=inTable?cell[0]:null,rej=inTable?cell[1]:null;
+  const lot=Math.floor(N(v.lot)||0);
+  const n=Math.floor(N(v.n));if(!(n>0))throw new Error('Enter the sample size n from your own copy of the standard');
+  const ac=Math.floor(N(v.ac));if(!(ac>=0))throw new Error('Enter the acceptance number Ac from your own copy of the standard');
+  const rej=Math.floor(N(v.rej));if(!(rej>ac))throw new Error('The rejection number Re must be greater than the acceptance number Ac');
   const found=Math.max(0,Math.floor(N(v.found)||0));
-  const full=inTable&&n>=lot;
-  const ok=inTable&&!full&&found<=ac;
-  const lam=n*aqlv/100;
-  const pa=inTable?poissonCDF(ac,lam):0;
-  const xs=[],ys=[];const top=Math.min(12,aqlv*6);
-  if(inTable)for(let p=0;p<=top;p+=Math.max(.1,aqlv/6)){xs.push(p);ys.push(poissonCDF(ac,n*p/100)*100);}
-  const svg=inTable?lineChart(xs,ys,{h:230,ylab:'% probability of acceptance',xlab:'% defective in the lot',color:'#0E2A47'}):'';
-  const planTxt=hops?`Lot code ${letter} and the plan switched to ${L}`:`Code ${L}`;
-  const verdict=!inTable?{t:`No plan for this combination within the tool's range: lot code ${letter} with AQL ${v.aql}% — the plan falls outside the tool's range. Try another AQL or inspection level, or inspect 100%.`,tone:'warn'}
-   :full?{t:`The required sample size (${n}) is equal to or larger than the lot size (${lot}) — the rule says inspect the whole lot (100%). The ${L} plan itself is ${ac}/${rej}.`,tone:'warn'}
-   :ok?{t:`Accept the lot: ${planTxt} — sample of ${n} units, accept up to ${ac} defectives. Found ${found} → accept.`,tone:'ok'}
-   :{t:`Reject the lot: ${planTxt} — sample of ${n} units, reject from ${rej} defectives. Found ${found} → reject.`,tone:'bad'};
-  const fmt=c=>Array.isArray(c)?LTR14(`${c[0]} / ${c[1]}`):(c==='d'?'↓':'↑');
+  const full=lot>0&&n>=lot;
+  const ok=!full&&found<=ac;
+  const over=found>=rej;
+  const between=!full&&!ok&&!over;
+  const lam=n*0;
+  const xs=[],ys=[];const top=Math.min(20,Math.max(2,(ac+3)*100/n));
+  for(let p=0;p<=top;p+=Math.max(.05,top/60)){xs.push(p);ys.push(poissonCDF(ac,n*p/100)*100);}
+  const svg=lineChart(xs,ys,{h:230,ylab:'% probability of acceptance',xlab:'% defective in the lot',color:'#0E2A47'});
+  const planTxt=LTR14(`${ac} / ${rej}`);
+  const verdict=full?{t:`The sample size (${n}) is greater than or equal to the lot size (${lot}) — inspect the whole lot, 100%.`,tone:'warn'}
+   :ok?{t:`Accept: ${found} defective in ${n} inspected, within the acceptance number ${ac}.`,tone:'ok'}
+   :over?{t:`Reject: ${found} defective in ${n} inspected, which reaches the rejection number ${rej}.`,tone:'bad'}
+   :{t:`Between acceptance and rejection: ${found} found, between ${ac} and ${rej}. Single sampling does not cover this case — go back to your own copy of the standard.`,tone:'warn'};
+  const decision=full?'100% inspection':ok?'Accept':over?'Reject':'Between acceptance and rejection';
   return {verdict,
-   kpis:[{l:'Sample code from the lot',v:letter,tone:'info'},{l:'Plan code',v:hops?`${letter} → ${L}`:L,tone:hops?'warn':'info'},{l:'Sample size n',v:n,tone:'info'},{l:'Acceptance number / rejection number',v:inTable?LTR14(`${ac} / ${rej}`):'—',tone:inTable?'ok':'warn'},{l:'Probability of acceptance (approximate)',v:pct(pa),tone:pa>=.94?'ok':'warn'}],
+   kpis:[{l:'Sample size n',v:String(n),tone:'info'},{l:'Acceptance / rejection number',v:planTxt,tone:'info'},{l:'Defectives found',v:String(found),tone:ok?'ok':over?'bad':'warn'},{l:'Defective rate in the sample',v:pct(found/n),tone:'info'},{l:'Decision',v:decision,tone:ok?'ok':over?'bad':'warn'}],
    svg,
-   notes:['The sampling plans here follow the single sampling tables in ISO 2859-1 / MIL-STD-105E. This tool is a day-to-day aid, not a copy of the standard.','If the contract or the customer names a specific edition (ISO 2859-1 or ANSI/ASQ Z1.4), take the numbers from your controlled copy of the standard itself and check the tool\'s result against it.','When the switching rule sends you to another plan, the sample size differs from the lot code — record both in the report.','If the sample size comes out equal to or larger than the lot size → inspect the whole lot (100%).','Covered here: normal inspection, single sampling, AQL from 0.65% to 6.5%. Not covered: tightened or reduced inspection, double or multiple sampling, or AQL outside that range.','The OC curve below is calculated with the Poisson distribution for illustration only.','Always record: lot size, sample code, sample size, what you found, and the decision — that is what the auditor sees.'],
-   rec:[['Company',v.company||''],['Date',v.date],['Item / supplier',v.item||''],['Inspection characteristic',v.crit||''],['Lot size',String(lot)],['Inspection level',v.level],['AQL %',v.aql],['Sample code from the lot',letter],['Plan code',L],['Sample size',String(n)],['Acceptance / rejection number',inTable?LTR14(`${ac} / ${rej}`):'No plan within the tool\'s range'],['Defectives found',String(found)],['Decision',!inTable?'—':full?'100% inspection':ok?'Accept':'Reject'],['Plan reference','ISO 2859-1 / MIL-STD-105E — normal inspection, single sampling (aid)']]};
+   notes:['You enter the sample size and the acceptance and rejection numbers from your own controlled copy of the standard. The tool does not carry the standard tables and does not derive the plan.','Always record: lot size, sample size, Ac/Re, what you found, and the decision — that is what the auditor sees.','The OC curve below is calculated with the Poisson distribution on the numbers you entered, for illustration only.'],
+   rec:[['Company',v.company||''],['Date',v.date],['Item / supplier',v.item||''],['Inspection characteristic',v.crit||''],['Lot size',lot?String(lot):'—'],['Sample size',String(n)],['Acceptance / rejection number',planTxt],['Defectives found',String(found)],['Defective rate in the sample',pct(found/n)],['Decision',decision],['Plan values','From the user\'s controlled copy of the standard']]};
  }
 });
 
