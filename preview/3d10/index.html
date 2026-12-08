@@ -32,11 +32,11 @@
   #veil{
     position:fixed;inset:0;z-index:1;pointer-events:none;
     background:radial-gradient(120% 90% at 70% 40%,rgba(7,8,9,0) 0%,rgba(7,8,9,.55) 55%,rgba(7,8,9,.92) 100%);
-    opacity:.42;transition:opacity .3s linear;
+    opacity:.16;transition:opacity .3s linear;
   }
   #scrim{
     position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(to top,rgba(7,8,9,.97) 0%,rgba(7,8,9,.88) 22%,rgba(7,8,9,.42) 44%,rgba(7,8,9,0) 64%);
+    background:linear-gradient(to top,rgba(7,8,9,.9) 0%,rgba(7,8,9,.74) 22%,rgba(7,8,9,.28) 44%,rgba(7,8,9,0) 62%);
   }
   header{
     position:fixed;top:0;right:0;left:0;z-index:3;
@@ -166,14 +166,14 @@
   }
   .topveil{position:fixed;top:0;left:0;right:0;height:118px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(7,8,9,.95) 0%,rgba(7,8,9,.72) 46%,rgba(7,8,9,0) 100%)}
   header{z-index:4}
-  .marksband{position:relative;z-index:2;padding:0 clamp(18px,4vw,54px) calc(30px + env(safe-area-inset-bottom,0px))}
+  .marksband{display:none;position:relative;z-index:2;padding:0 clamp(18px,4vw,54px) calc(30px + env(safe-area-inset-bottom,0px))}
   .marksrow{
     display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,34px);
     border-top:1px solid var(--hair);padding-top:clamp(14px,2.4vh,22px);min-height:72px;
   }
   .marksrow .mk{display:block;height:clamp(20px,3.3vh,32px);flex:0 0 auto}
   .marksrow .mk img{display:block;height:100%;width:auto}
-  @media (min-width:861px){ .hero{min-height:calc(100dvh - 138px)} }
+  
   @media (max-width:860px){
     .marksband{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
     .marksrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;justify-items:center;min-height:0;padding-top:16px}
@@ -286,12 +286,12 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false
 renderer.setClearColor(0x0a0e12, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.04;
+renderer.toneMappingExposure = 1.62;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x141d24, 5.2, 25);
+scene.fog = new THREE.Fog(0x33444f, 7.5, 34);
 const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 120);
 
 /* ---------- texture helpers ---------- */
@@ -613,13 +613,13 @@ function paintPlate(p, mi) {
   if (p.mat.map) p.mat.map.dispose();
   p.mat.map = t; p.mat.emissiveMap = t; p.mat.needsUpdate = true;
 }
-const P_START = 2.4, P_READ = -1.6, P_END = -7.4, P_SPEED = 0.7, P_PAUSE = 2.5;
+const P_START = 3.4, P_READ = -1.6, P_END = -7.4, P_SPEED = 0.7, P_PAUSE = 2.5;
 function addProduct(i, z) {
   const g = new THREE.Group();
   g.position.set(0, 0, z);
   g.rotation.order = 'YXZ';
   g.rotation.y = CARD_YAW;
-  const mat = new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.95, metalness: 0.0, emissive: 0xfff4e4, emissiveIntensity: 0.76 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.95, metalness: 0.0, emissive: 0xfff4e4, emissiveIntensity: 0.76, fog: false });
   const rig = new THREE.Group();
   rig.position.set(0, BELT_TOP, 0);
   g.add(rig);
@@ -632,6 +632,9 @@ function addProduct(i, z) {
   face.position.set(0, 0, -CARD_T / 2 - 0.0015);
   face.rotation.y = Math.PI;
   cardGrp.add(face);
+  const face2 = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), mat);
+  face2.position.set(0, 0, CARD_T / 2 + 0.0015);
+  cardGrp.add(face2);
   const grip = new THREE.Mesh(new THREE.BoxGeometry(CARD_W + 0.015, FOOT_H, 0.052), matStand);
   grip.position.set(0, FOOT_H / 2, 0);
   rig.add(grip);
@@ -648,7 +651,7 @@ function addProduct(i, z) {
   paintPlate(p, p.mi);
   products.push(p);
 }
-[2.4, -0.8, -4.0, -7.0].forEach((z, i) => addProduct(i, z));
+(window.innerWidth >= 880 ? [3.2, -0.6, -3.6, -6.6] : [1.6, -1.6, -4.6]).forEach((z, i) => addProduct(i, z));
 
 
 /* inspection head */
@@ -947,7 +950,8 @@ const wallGrimeMat = new THREE.MeshBasicMaterial({ map: edgeTex, transparent: tr
 });
 
 /* ---------- lights ---------- */
-scene.add(new THREE.HemisphereLight(0x3c505c, 0x0d1114, 0.5));
+scene.add(new THREE.HemisphereLight(0x8fa8b8, 0x3a3f43, 1.9));
+scene.add(new THREE.AmbientLight(0x6a7480, 0.9));
 const nearBounce = new THREE.PointLight(0xffb070, 4.0, 11, 2.0);
 nearBounce.position.set(1.7, 1.5, 6.6); scene.add(nearBounce);
 const warmA = new THREE.DirectionalLight(0xffe3bd, 1.5); warmA.position.set(1.2, 5.0, 5); scene.add(warmA);
@@ -1191,8 +1195,8 @@ function layout() {
     camera.lookAt(-0.5, 1.04, -9);
   } else {
     camera.fov = 50;
-    camera.position.set(1.35, 1.92, 8.4);
-    camera.lookAt(-0.15, 0.82, -12);
+    camera.position.set(0.3, 1.92, 8.4);
+    camera.lookAt(-0.3, 0.82, -12);
   }
   window.__scene = scene; window.__cam = camera; window.__THREE = THREE;
 camera.updateProjectionMatrix();
@@ -1256,8 +1260,9 @@ function frame() {
   if (!running) return;
   updateScreens();
   {
-    const now = STILL ? T0 : (FREEZE ? T0 + Math.min(performance.now() - T0, FREEZE * 1000) : performance.now());
-    const d = Math.min(0.06, (now - (window.__prevT || now - 16)) / 1000);
+    const now = window.__sim ? window.__sim.t : (STILL ? T0 : (FREEZE ? T0 + Math.min(performance.now() - T0, FREEZE * 1000) : performance.now()));
+    let d = Math.min(0.06, (now - (window.__prevT || now - 16)) / 1000);
+    if (window.__sim) { d = window.__sim.dt; window.__sim.dt = 0; }
     window.__prevT = now;
     for (const p of products) {
       if (p.hold > now) continue;
@@ -1281,7 +1286,7 @@ function frame() {
 
   if (!reduce) {
     if (wide) { camBase.set(1.72, 1.86, 8.6); lookBase.set(-0.5, 1.04, -9); }
-    else { camBase.set(1.35, 1.92, 8.4); lookBase.set(-0.15, 0.82, -12); }
+    else { camBase.set(0.3, 1.92, 8.4); lookBase.set(-0.3, 0.82, -12); }
     // two-screen scroll: dolly from the hero viewpoint down the hall to the head of the line
     const raw = (window.scrollY || 0) / Math.max(1, window.innerHeight);
     const s1 = Math.max(0, Math.min(1, raw)), s2 = Math.max(0, Math.min(1, raw - 1));
