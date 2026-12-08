@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://akram-sabry.github.io/</loc></url>
   <url><loc>https://akram-sabry.github.io/services.html</loc></url>
   <url><loc>https://akram-sabry.github.io/food-safety-updates.html</loc></url>
   <url><loc>https://akram-sabry.github.io/nfsa-inspection-readiness.html</loc></url>
   <url><loc>https://akram-sabry.github.io/haccp-vs-iso-22000.html</loc></url>
-  <url><loc>https://akram-sabry.github.io/index-en.html</loc></url>
   <url><loc>https://akram-sabry.github.io/en/services.html</loc></url>
   <url><loc>https://akram-sabry.github.io/en/food-safety-updates.html</loc></url>
   <url><loc>https://akram-sabry.github.io/en/nfsa-inspection-readiness.html</loc></url>
@@ -58,6 +56,7 @@
   <url><loc>https://akram-sabry.github.io/standards/globalgap-ifa.html</loc></url>
   <url><loc>https://akram-sabry.github.io/standards/rainforest-alliance-2020.html</loc></url>
   <url><loc>https://akram-sabry.github.io/gap-review/</loc></url>
+  <url><loc>https://akram-sabry.github.io/certificate-verification/</loc></url>
   <url>
     <loc>https://akram-sabry.github.io/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/"/>
