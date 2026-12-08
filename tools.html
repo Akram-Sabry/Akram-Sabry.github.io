@@ -122,12 +122,19 @@ footer{color:rgba(23,37,43,.72)}
 .footlinks a{color:#17252b;text-decoration:none;border-bottom:1px solid rgba(23,37,43,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
 .footlinks a:visited{color:#5b6879}
 .footlinks a:hover,.footlinks a:focus-visible{color:#0b5d4f;border-bottom-color:#0b5d4f}
+/* tools group as an accordion in the mobile menu */
+.sheet .grp.acc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-top:1px solid rgba(244,241,234,.16);font:inherit;font-size:16.5px;font-weight:700;color:var(--gold);text-align:start;cursor:pointer;padding:14px 0 12px;margin:6px 0 0}
+.sheet .grp.acc .acc-ic{flex:0 0 auto;width:9px;height:9px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);transition:transform .22s ease;margin-inline-end:2px}
+.sheet .grp.acc[aria-expanded="true"] .acc-ic{transform:rotate(-135deg)}
+.sheet .accp[hidden]{display:none}
+.sheet .accp a.sub{padding-inline-start:26px;font-weight:500;color:rgba(244,241,234,.92)}
+.sheet .grp.acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="/">م. أكرم صبري<span>.</span></a>
-  <nav><a href="/">الرئيسية</a><a href="/consulting.html">استشارات المنشآت</a><a href="/portfolio.html">سابقة الأعمال</a><a href="/training.html">التدريب والامتحانات</a><div class="drop"><a href="/tools.html">أدوات<span class="car"></span></a><div class="panel"><a href="/tools.html">أدوات الجودة</a><a href="https://akram-sabry.github.io/standards/">أدلة المواصفات</a><a href="https://akram-sabry.github.io/certificate-verification/">التحقق من شهادة</a></div></div><a href="/experience.html">الخبرات</a><a href="/testimonials.html">آراء العملاء</a><a href="/contact.html">تواصل</a></nav>
+  <nav><a href="/">الرئيسية</a><a href="/consulting.html">استشارات المنشآت</a><a href="/portfolio.html">سابقة الأعمال</a><a href="/training.html">التدريب والامتحانات</a><div class="drop"><a href="/tools.html">أدوات<span class="car"></span></a><div class="panel" id="navpanel"><a href="/tools.html">أدوات الجودة</a><a href="https://akram-sabry.github.io/standards/">أدلة المواصفات</a><a href="https://akram-sabry.github.io/certificate-verification/">التحقق من شهادة</a><a href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener" aria-label="مولّد منظومة الإجراءات — موقع منفصل، يفتح في تبويب جديد">مولّد منظومة الإجراءات</a></div></div><a href="/experience.html">الخبرات</a><a href="/testimonials.html">آراء العملاء</a><a href="/contact.html">تواصل</a></nav>
   <div class="hdr-end">
     <div class="lang"><a data-l="ar" href="/tools.html" class="on">AR</a><a data-l="en" href="/en/tools.html" class="">EN</a></div>
     <button class="menubtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -135,8 +142,8 @@ footer{color:rgba(23,37,43,.72)}
 </header>
 <div class="sheet" id="sheet">
   <a href="/">الرئيسية</a><a href="/consulting.html">استشارات المنشآت</a><a href="/portfolio.html">سابقة الأعمال</a><a href="/training.html">التدريب والامتحانات</a><a href="/experience.html">الخبرات</a><a href="/testimonials.html">آراء العملاء</a><a href="/contact.html">تواصل</a>
-  <div class="grp">أدوات</div>
-  <a class="sub" href="/tools.html">أدوات الجودة</a><a class="sub" href="https://akram-sabry.github.io/standards/">أدلة المواصفات</a><a class="sub" href="https://akram-sabry.github.io/certificate-verification/">التحقق من شهادة</a>
+  <button class="grp acc" type="button" id="accbtn-tools" aria-expanded="false" aria-controls="acc-tools">أدوات<i class="acc-ic" aria-hidden="true"></i></button>
+  <div class="accp" id="acc-tools" hidden><a class="sub" href="/tools.html">أدوات الجودة</a><a class="sub" href="https://akram-sabry.github.io/standards/">أدلة المواصفات</a><a class="sub" href="https://akram-sabry.github.io/certificate-verification/">التحقق من شهادة</a><a class="sub" href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener" aria-label="مولّد منظومة الإجراءات — موقع منفصل، يفتح في تبويب جديد">مولّد منظومة الإجراءات</a></div>
 </div>
 <main style="padding:0;max-width:none">
   <section class="band">
@@ -148,7 +155,7 @@ footer{color:rgba(23,37,43,.72)}
     </div>
   </section>
   <div style="padding:clamp(32px,5vh,56px) clamp(18px,4vw,54px) clamp(44px,6vh,70px);max-width:1180px;margin:0 auto">
-<div class="grid"><article class="card"><div class="n">01</div><div class="tag">أدوات الجودة</div><h3>٢٨ أداة مجانية تعمل على جهازك</h3><p>CAPA، تحليل الأخطار HACCP، خطة العينات AQL، باريتو، عظم السمكة، 8D، رسوم التحكم SPC والقدرة، DPMO، OEE، COPQ، QFD، SWOT، SIPOC، خرائط التدفق، كانبان وغيرها.</p><a class="more" href="https://akram-sabry.github.io/standards/tools/" target="_blank" rel="noopener">افتح ↗</a></article><article class="card"><div class="n">02</div><div class="tag">أدلة المواصفات</div><h3>٢١ دليلًا تفاعليًا</h3><p>BRCGS، IFS Food، ISO 9001، ISO 22000، FSSC 22000، SQF، HACCP والكودكس، GMP/GHP، القائمة البيضاء، ISO 22002 و22005 و14001 و45001 و17025 و27001 و31000 و19011، GLOBALG.A.P.، Rainforest Alliance.</p><a class="more" href="https://akram-sabry.github.io/standards/" target="_blank" rel="noopener">افتح ↗</a></article><article class="card"><div class="n">03</div><div class="tag">التحقق من شهادة</div><h3>التحقق من شهادة تدريب</h3><p>أدخل بيانات الشهادة للتحقق منها.</p><a class="more" href="https://akram-sabry.github.io/certificate-verification/" target="_blank" rel="noopener">افتح ↗</a></article><article class="card"><div class="n">04</div><div class="tag">مولّد منظومة الإجراءات</div><h3>دخول خاص</h3><p>يفتح على صفحة دخول خاصة بحساب Google مصرّح له.</p><a class="more" href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener">افتح ↗</a></article></div><p class="note">الأدوات الحالية باللغة العربية، وتُفتح كما هي دون تغيير.</p>
+<div class="grid"><article class="card"><div class="n">01</div><div class="tag">أدوات الجودة</div><h3>٢٨ أداة مجانية تعمل على جهازك</h3><p>CAPA، تحليل الأخطار HACCP، خطة العينات AQL، باريتو، عظم السمكة، 8D، رسوم التحكم SPC والقدرة، DPMO، OEE، COPQ، QFD، SWOT، SIPOC، خرائط التدفق، كانبان وغيرها.</p><a class="more" href="https://akram-sabry.github.io/standards/tools/" target="_blank" rel="noopener">افتح ↗</a></article><article class="card"><div class="n">02</div><div class="tag">أدلة المواصفات</div><h3>٢١ دليلًا تفاعليًا</h3><p>BRCGS، IFS Food، ISO 9001، ISO 22000، FSSC 22000، SQF، HACCP والكودكس، GMP/GHP، القائمة البيضاء، ISO 22002 و22005 و14001 و45001 و17025 و27001 و31000 و19011، GLOBALG.A.P.، Rainforest Alliance.</p><a class="more" href="https://akram-sabry.github.io/standards/" target="_blank" rel="noopener">افتح ↗</a></article><article class="card"><div class="n">03</div><div class="tag">التحقق من شهادة</div><h3>التحقق من شهادة تدريب</h3><p>أدخل بيانات الشهادة للتحقق منها.</p><a class="more" href="https://akram-sabry.github.io/certificate-verification/" target="_blank" rel="noopener">افتح ↗</a></article><article class="card"><div class="n">04</div><div class="tag">مولّد منظومة الإجراءات</div><h3>دخول خاص</h3><p>يفتح على صفحة دخول خاصة بحساب Google مصرّح له.</p><a class="more" href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener">افتح ↗</a></article></div><p class="note">الأدوات متاحة بالعربية والإنجليزية، وكل نسخة تُفتح في لغتها.</p>
   </div>
   <div class="footlinks" style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:.86rem;padding:20px clamp(18px,4vw,54px) 0;margin-top:24px;border-top:1px solid var(--hair)"><a href="/services.html">الخدمات والاستشارات</a><a href="/courses/">الدورات التدريبية</a><a href="/food-safety-updates.html">مقالات سلامة الغذاء</a><a href="/standards/">أدلة المواصفات</a><a href="/standards/tools/">أدوات الجودة</a><a href="/certificate-verification/">التحقق من شهادة</a><a href="https://www.linkedin.com/company/khatwa-food-safety/" target="_blank" rel="noopener" aria-label="صفحة خطوة لسلامة الغذاء على لينكدإن (تفتح في تبويب جديد)">لينكدإن</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" target="_blank" rel="noopener" aria-label="جروب خطوة على واتساب (يفتح في تبويب جديد)">واتساب خطوة</a></div>
 <footer><span>م. أكرم صبري — استشاري سلامة الغذاء والجودة</span><span>akram-sabry.github.io · 01155780461</span></footer>
@@ -158,8 +165,11 @@ footer{color:rgba(23,37,43,.72)}
   var mb=document.getElementById('menubtn'),sheet=document.getElementById('sheet');
   if(mb&&sheet){mb.addEventListener('click',function(){var o=sheet.classList.toggle('open');mb.setAttribute('aria-expanded',o)})}
   var d=document.querySelector('.drop');
-  if(d){var t=d.querySelector('a');t.addEventListener('click',function(e){e.preventDefault();d.classList.toggle('open')});
-    document.addEventListener('click',function(e){if(!d.contains(e.target))d.classList.remove('open')});}
+  if(d){var t=d.querySelector('a');t.setAttribute('aria-expanded','false');t.setAttribute('aria-controls','navpanel');t.addEventListener('click',function(e){e.preventDefault();var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
+    document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');t.setAttribute('aria-expanded','false')}});}
+  var ab=document.getElementById('accbtn-tools'),ap=document.getElementById('acc-tools');
+  if(ab&&ap){ab.addEventListener('click',function(){var o=ab.getAttribute('aria-expanded')==='true';ab.setAttribute('aria-expanded',o?'false':'true');if(o){ap.setAttribute('hidden','')}else{ap.removeAttribute('hidden')}});}
+
 })();
 </script>
 </body></html>
