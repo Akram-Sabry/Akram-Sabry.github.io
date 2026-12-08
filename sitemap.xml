@@ -154,4 +154,64 @@
     <changefreq>monthly</changefreq>
   </url>
   <url><loc>https://akram-sabry.github.io/en/standards/tools/</loc></url>
+  <url>
+    <loc>https://akram-sabry.github.io/brcgs-readiness.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/brcgs-readiness.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/brcgs-readiness.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/brcgs-readiness.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/brcgs-readiness.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/brcgs-readiness.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/food-safety-certificates.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/food-safety-certificates.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/food-safety-certificates.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/food-safety-certificates.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/food-safety-certificates.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/food-safety-certificates.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/restaurants-food-safety.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/restaurants-food-safety.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/restaurants-food-safety.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/restaurants-food-safety.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/restaurants-food-safety.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/restaurants-food-safety.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/quality-engineering-programs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/quality-engineering-programs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/quality-engineering-programs.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/quality-engineering-programs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/quality-engineering-programs.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/quality-engineering-programs.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/about.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/courses/online.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/courses/online.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/courses/online.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/courses/online.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/courses/online.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/courses/online.html"/>
+  </url>
 </urlset>
