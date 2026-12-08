@@ -148,6 +148,19 @@ jobs:
             gh issue create --title "$TITLE" --body-file issue-body.txt
           fi
 
+      - name: Close the failure issue when checks pass
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE="Site check failing"
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number,title --jq '.[] | select(.title=="'"$TITLE"'") | .number' | head -n1)
+          if [ -n "${NUM:-}" ]; then
+            gh issue comment "$NUM" --body "Checks pass again as of $(date -u '+%Y-%m-%d %H:%M UTC'). Closing this issue."
+            gh issue close "$NUM"
+          fi
+
       - name: Submit sitemap URLs to IndexNow
         if: steps.check.outcome == 'success'
         run: |
