@@ -252,9 +252,9 @@ footer{color:rgba(244,241,234,.66)}
 .sheet .grp.acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 @media (min-width:861px){
-  .hero-copy{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,72px);width:min(1180px,100%);max-width:min(1180px,100%)}
-  .hero-copy>.copy{flex:1 1 auto;min-width:0}
-  .portrait{position:static;flex:0 0 auto;width:clamp(104px,9.5vw,148px);margin:clamp(6px,1.5vh,18px) 0 0;z-index:4}
+  .hero .hero-copy{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between;gap:clamp(24px,4vw,72px);align-self:stretch;width:auto;max-width:none}
+  .hero .hero-copy>.copy{flex:0 1 760px;min-width:0}
+  .hero .portrait{position:static;flex:0 0 auto;width:clamp(104px,9.5vw,148px);margin:clamp(6px,1.5vh,18px) 0 0;z-index:4}
 }
 </style>
 <style>
