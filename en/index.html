@@ -172,7 +172,7 @@
     padding:15px 0;border-bottom:1px solid var(--hair);
     font-size:clamp(16px,1.9vw,22px);font-weight:700;letter-spacing:-.01em;
   }
-  .row small{font-size:11px;font-weight:400;letter-spacing:.12em;color:rgba(244,241,234,.38);text-align:left}
+  .row small{font-size:12.5px;font-weight:400;letter-spacing:.1em;color:#b6b0a5;text-align:left}
   @media (max-width:700px){.rows{grid-template-columns:1fr}.row{padding:12px 0;font-size:16px}}
   footer{
     position:relative;z-index:2;background:#070809;
@@ -235,6 +235,14 @@
     .marksrow .mk{height:20px}
   }
   @media (prefers-reduced-motion:reduce){#veil{transition:none}}
+/* readability + footer links: WCAG AA on the dark lower block */
+.row small{color:#b6b0a5;font-size:12.5px;letter-spacing:.1em}
+.strip{color:rgba(244,241,234,.70)}
+footer{color:rgba(244,241,234,.66)}
+.standards{background:linear-gradient(to bottom,rgba(13,15,17,.90),#0d1012 18%)}
+.footlinks a{color:#c99a45;text-decoration:none;border-bottom:1px solid rgba(201,154,69,.45);padding-bottom:2px;transition:color .2s,border-color .2s}
+.footlinks a:visited{color:#e0c48f}
+.footlinks a:hover,.footlinks a:focus-visible{color:#f4f1ea;border-bottom-color:#f4f1ea}
 </style>
 <style>
   #veil{background:radial-gradient(130% 95% at 72% 38%,rgba(7,8,9,0) 0%,rgba(7,8,9,.5) 52%,rgba(7,8,9,.9) 100%)}
