@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://akram-sabry.github.io/</loc></url>
   <url><loc>https://akram-sabry.github.io/services.html</loc></url>
   <url><loc>https://akram-sabry.github.io/food-safety-updates.html</loc></url>
@@ -58,4 +58,100 @@
   <url><loc>https://akram-sabry.github.io/standards/globalgap-ifa.html</loc></url>
   <url><loc>https://akram-sabry.github.io/standards/rainforest-alliance-2020.html</loc></url>
   <url><loc>https://akram-sabry.github.io/gap-review/</loc></url>
+  <url>
+    <loc>https://akram-sabry.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/portfolio.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/portfolio.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/portfolio.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/portfolio.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/consulting.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/consulting.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/training.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/training.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/training.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/training.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/training.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/training.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/experience.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/experience.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/experience.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/experience.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/experience.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/experience.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/testimonials.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/testimonials.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/testimonials.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/testimonials.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/testimonials.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/testimonials.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/contact.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/contact.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/tools.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/tools.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
