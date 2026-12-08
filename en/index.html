@@ -59,10 +59,10 @@
   header{
     position:fixed;top:0;right:0;left:0;z-index:3;
     display:flex;align-items:center;justify-content:space-between;gap:18px;
-    padding:14px clamp(18px,4vw,54px);
-    background:linear-gradient(to bottom,rgba(8,11,13,.88),rgba(8,11,13,.62));
-    -webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);
-    border-bottom:1px solid rgba(244,241,234,.14);
+    padding:14px clamp(18px,4vw,54px) 22px;
+    background:linear-gradient(to bottom,rgba(8,11,13,.74) 0%,rgba(8,11,13,.44) 56%,rgba(8,11,13,0) 100%);
+    -webkit-backdrop-filter:blur(10px) saturate(1.08);backdrop-filter:blur(10px) saturate(1.08);
+    border-bottom:0;
   }
   .brand{font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap;color:#f8faf9;text-decoration:none}
   .brand span{color:var(--gold)}
@@ -219,7 +219,7 @@
   @media (min-width:1101px) and (max-width:1340px){
     .pill{display:none}
   }
-  .topveil{position:fixed;top:0;left:0;right:0;height:118px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(7,8,9,.95) 0%,rgba(7,8,9,.72) 46%,rgba(7,8,9,0) 100%)}
+  .topveil{position:fixed;top:0;left:0;right:0;height:170px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(7,8,9,.52) 0%,rgba(7,8,9,.26) 52%,rgba(7,8,9,0) 100%)}
   header{z-index:4}
   .marksband{display:none;position:relative;z-index:2;padding:0 clamp(18px,4vw,54px) calc(30px + env(safe-area-inset-bottom,0px))}
   .marksrow{
@@ -320,7 +320,7 @@ footer{color:rgba(244,241,234,.66)}
     </div>
   </div>
 
-  <section class="marksband" aria-label="نماذج من سابقة الأعمال">
+  <section class="marksband" aria-label="Selected work samples">
     <div class="marksrow" id="marksRow"></div>
   </section>
 
@@ -1198,8 +1198,8 @@ wallWash(HALF - 0.05, 2.0, 2.0, 10.0, 4.6, washWarm, 0.22, -Math.PI / 2);
 const screens = [];
 const screenGlowTex = radial([[0, 'rgba(224,238,244,.55)'], [.45, 'rgba(196,220,232,.18)'], [1, 'rgba(186,210,228,0)']]);
 const CASES = [
-  { n: '01', name: 'سان بيتر' },
-  { n: '02', name: 'القائمة البيضاء' },
+  { n: '01', name: 'Saint Peter' },
+  { n: '02', name: 'White List' },
   { n: '03', name: 'Royal Suite' },
   { n: '04', name: 'OSHA' }
 ];
@@ -1217,8 +1217,8 @@ function drawPlate(i) {
   // top small-caps label
   g.fillStyle = 'rgba(226,232,230,.55)';
   g.font = '500 26px "IBM Plex Sans Arabic", "Cairo", sans-serif';
-  g.direction = 'rtl'; g.textAlign = 'right';
-  g.fillText('سابقة الأعمال', 984, 74);
+  g.direction = 'ltr'; g.textAlign = 'right';
+  g.fillText('SELECTED WORK', 984, 74);
   // big number
   g.direction = 'ltr'; g.textAlign = 'left';
   g.fillStyle = 'rgba(240,242,238,.92)';
@@ -1263,7 +1263,7 @@ function addScreen(x, z, yaw, w) {
   pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.014, 0.55); g.add(pool);
   screens.push({ g, face, mat, slot: screens.length });
 }
-addScreen(-2.02, 1.7, 0.62, 1.85);
+addScreen(1.82, 1.0, -0.12, 1.55);
 addScreen(-1.62, -6.6, 0.26, 1.25);
 addScreen(-1.35, -13.2, 0.16, 1.05);
 let caseStep = 0;
