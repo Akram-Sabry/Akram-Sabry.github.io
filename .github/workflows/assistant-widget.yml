@@ -1,0 +1,35 @@
+name: Assistant widget
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/assistant-widget.yml
+permissions:
+  contents: write
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the script tag to every page
+        run: |
+          set -e
+          n=0
+          for f in $(find . -name '*.html' -not -path './.git/*' -not -path './preview/*' -not -name 'google*.html' -not -name 'index-en.html'); do
+            if grep -q 'assets/assistant/assistant.js' "$f"; then continue; fi
+            perl -0777 -pi -e 's{.*\K</body>}{<script src="/assets/assistant/assistant.js" defer></script>\n</body>}s' "$f"
+            n=$((n+1))
+          done
+          echo "pages updated: $n"
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "Akram Sabry"
+          git config user.email "akramsabry257@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Add the site assistant widget to every page"
+            git push
+          fi
