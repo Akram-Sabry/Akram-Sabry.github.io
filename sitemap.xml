@@ -27,11 +27,21 @@
   <url><loc>https://akram-sabry.github.io/what-is-haccp.html</loc></url>
   <url><loc>https://akram-sabry.github.io/food-safety-hazards.html</loc></url>
   <url><loc>https://akram-sabry.github.io/cross-contamination.html</loc></url>
-  <url><loc>https://akram-sabry.github.io/nfsa-whitelist-guide.html</loc></url>
+  <url>
+    <loc>https://akram-sabry.github.io/nfsa-whitelist-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/nfsa-whitelist-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/nfsa-whitelist-guide.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
   <url><loc>https://akram-sabry.github.io/haccp-small-factory.html</loc></url>
   <url><loc>https://akram-sabry.github.io/iso-22000-vs-fssc-22000-vs-brcgs.html</loc></url>
   <url><loc>https://akram-sabry.github.io/internal-inspection-checklist.html</loc></url>
-  <url><loc>https://akram-sabry.github.io/nfsa-facility-registration.html</loc></url>
+  <url>
+    <loc>https://akram-sabry.github.io/nfsa-facility-registration.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/nfsa-facility-registration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/nfsa-facility-registration.html"/>
+    <changefreq>monthly</changefreq>
+  </url>
   <url><loc>https://akram-sabry.github.io/standards/</loc></url>
   <url><loc>https://akram-sabry.github.io/standards/tools/</loc></url>
   <url><loc>https://akram-sabry.github.io/standards/nfsa-assessment.html</loc></url>
@@ -213,5 +223,20 @@
     <loc>https://akram-sabry.github.io/en/courses/online.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://akram-sabry.github.io/en/courses/online.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://akram-sabry.github.io/courses/online.html"/>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/nfsa-whitelist-guide.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/en/nfsa-facility-registration.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akram-sabry.github.io/questions.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
   </url>
 </urlset>
