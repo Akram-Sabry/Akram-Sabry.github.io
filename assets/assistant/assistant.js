@@ -31,7 +31,7 @@
       openInArabic: 'متاحة بالعربي',
       fromPage: 'من صفحة: ',
       found: 'لقيت إجابة قريبة من سؤالك:',
-      notFound: 'مفيش عندي إجابة جاهزة للسؤال ده في صفحات الموقع. أحسن حاجة تسأل المهندس أكرم مباشرة، وسؤالك هيتبعت زي ما هو.',
+      notFound: 'مفيش عندي إجابة جاهزة للسؤال ده في صفحات الموقع. أحسن حاجة تسأل المهندس أكرم مباشرة، وتقدر تكتب تفاصيل سؤالك في الرسالة.',
       ctaTitle: 'تحب تكمل مع المهندس أكرم؟',
       whatsapp: 'كلّم المهندس أكرم على واتساب',
       email: 'أو ابعت إيميل',
@@ -41,6 +41,7 @@
       waIntro: 'السلام عليكم يا بشمهندس أكرم، جاي من الموقع. الموضوع: ',
       waIntroPlain: 'السلام عليكم يا بشمهندس أكرم، جاي من الموقع وعندي سؤال.',
       mailSubject: 'سؤال من الموقع: ',
+      mailGeneric: 'سؤال من الموقع',
       topics: {
         consult: 'استشارة لمنشأتي',
         train: 'تدريب أو كورس',
@@ -109,7 +110,7 @@
       openInArabic: 'available in Arabic',
       fromPage: 'From the page: ',
       found: 'I found the closest answer to your question:',
-      notFound: 'I don\u2019t have a ready answer to that in the site pages. The best next step is to ask Eng. Akram directly, and your question goes with you.',
+      notFound: 'I don\u2019t have a ready answer to that in the site pages. The best next step is to ask Eng. Akram directly; you can add the details in the message.',
       ctaTitle: 'Want to take it to Eng. Akram?',
       whatsapp: 'Talk to Eng. Akram on WhatsApp',
       email: 'Or send an email',
@@ -119,6 +120,7 @@
       waIntro: 'Hello Eng. Akram, I came from your website. Topic: ',
       waIntroPlain: 'Hello Eng. Akram, I came from your website and I have a question.',
       mailSubject: 'Question from the website: ',
+      mailGeneric: 'Question from the site',
       topics: {
         consult: 'Consulting for my facility',
         train: 'Training or a course',
@@ -513,8 +515,8 @@
   }
 
   function mailLink(topic) {
-    var subject = t().mailSubject + (topic || t().topics.consult);
-    var body = t().waIntro + (topic || '');
+    var subject = topic ? (t().mailSubject + topic) : t().mailGeneric;
+    var body = topic ? (t().waIntro + topic + '.') : t().waIntroPlain;
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
@@ -698,13 +700,13 @@
       var entry = search(text);
       if (!entry) {
         bot(t().notFound);
-        return cta(text);
+        return cta(null);
       }
-      entryCard(entry, text);
+      entryCard(entry, null);
     }).catch(function () {
       thinking.remove();
       bot(t().notFound);
-      cta(text);
+      cta(null);
     });
   }
 
