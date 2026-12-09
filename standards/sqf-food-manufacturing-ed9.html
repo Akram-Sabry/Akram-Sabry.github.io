@@ -5157,5 +5157,6 @@ nodes.forEach(function(n){var p=h('div','play');p.innerHTML='<h4>🎮 تدرّب
  p.addEventListener('click',function(e){var t=e.target;if(t.dataset.r!=null&&t.dataset.r!==''){S.rate[n.id]=+t.dataset.r;save();paint();if(+t.dataset.r==1)confetti(25);return}var a=t.dataset.a;if(!a)return;var pin=$('.pin',p);pin.innerHTML='';pin.className='pin on';if(a==='q')runQuiz(pin,[n]);if(a==='c')cardsDeck(pin,[n]);if(a==='s')sim(pin,[n])})});
 dash()})();
 </script>
+<script src="/assets/assistant/assistant.js" defer></script>
 </body>
 </html>
