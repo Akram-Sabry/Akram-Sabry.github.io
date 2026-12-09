@@ -1,0 +1,3566 @@
+{
+"version": 1,
+"updated": "2026-12-08",
+"base": "https://akram-sabry.github.io/",
+"contact": {
+"phone": "+201155780461",
+"wa": "201155780461",
+"email": "akramsabry257@gmail.com"
+},
+"entries": [
+{
+"id": "p:about.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "م. أكرم صبري",
+"a": "نبذة عن م. أكرم صبري: خبرته في المصانع والجودة والتدريب.",
+"url": "https://akram-sabry.github.io/about.html",
+"kw": [
+"عن",
+"من هو",
+"خبرة",
+"about",
+"سيرة"
+],
+"title": "م. أكرم صبري"
+},
+{
+"id": "f:about.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه اللي بيعمله استشاري سلامة الغذاء فعلًا؟",
+"a": "يقيّم الوضع والمخاطر، ويبني أو يطوّر النظام والوثائق والسجلات، ويدرب الفريق، ويعمل مراجعة داخلية تحضيرية، ويتابع التصحيح. مش بيصدر شهادات، ومش بياخد قرار الجهة الرقابية أو المدقق.",
+"url": "https://akram-sabry.github.io/about.html",
+"kw": [
+"عن",
+"من هو",
+"خبرة",
+"about",
+"سيرة"
+],
+"title": "م. أكرم صبري"
+},
+{
+"id": "f:about.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إزاي بتبدأ الشغلانة؟",
+"a": "مكالمة قصيرة لفهم النشاط والهدف، وبعدها تقييم مبدئي أو زيارة للموقع، ثم نطاق مكتوب فيه المخرجات والمدة والمسؤوليات، وبعدها تنفيذ ومتابعة.",
+"url": "https://akram-sabry.github.io/about.html",
+"kw": [
+"عن",
+"من هو",
+"خبرة",
+"about",
+"سيرة"
+],
+"title": "م. أكرم صبري"
+},
+{
+"id": "f:about.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "التكلفة بتتحدد إزاي؟",
+"a": "بعد فهم النطاق: عدد المواقع وخطوط الإنتاج، وتنوع المنتجات، وحالة النظام الحالية، والمدة، والتنقل. مفيش سعر واحد يصلح لكل المصانع، وأي رقم قبل النطاق بيبقى تخمين.",
+"url": "https://akram-sabry.github.io/about.html",
+"kw": [
+"عن",
+"من هو",
+"خبرة",
+"about",
+"سيرة"
+],
+"title": "م. أكرم صبري"
+},
+{
+"id": "f:about.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "بتشتغل فين؟",
+"a": "مقر العمل الإسكندرية، والشغل مع منشآت غذائية في مصر، والزيارات الميدانية بتتحدد حسب النطاق.",
+"url": "https://akram-sabry.github.io/about.html",
+"kw": [
+"عن",
+"من هو",
+"خبرة",
+"about",
+"سيرة"
+],
+"title": "م. أكرم صبري"
+},
+{
+"id": "f:about.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه الشهادات المهنية اللي معاك؟",
+"a": "BRCGS Food Safety Issue 9 وISO 9001:2015 Lead Auditor، مع خبرة عملية في بناء الأنظمة وتأهيل المنشآت لتفتيش الهيئة القومية لسلامة الغذاء والشهادات التي يطلبها العملاء.",
+"url": "https://akram-sabry.github.io/about.html",
+"kw": [
+"عن",
+"من هو",
+"خبرة",
+"about",
+"سيرة"
+],
+"title": "م. أكرم صبري"
+},
+{
+"id": "p:brcgs-readiness.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق",
+"a": "الاستعداد لتدقيق BRCGS في المصانع: المتطلبات والنقاط اللي بتوقع المصانع.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "كم يستغرق التحضير لتدقيق BRCGS؟",
+"a": "بيعتمد على حالة النظام قبل البدء. مصنع عنده HACCP مطبق ووثائق منظمة بيكون أقرب بكتير من مصنع بيبدأ من الصفر، والتقدير الواقعي بيطلع بعد تقييم الفجوات مش قبله.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل شهادة BRCGS إلزامية في مصر؟",
+"a": "مش شرط قانوني عام تفرضه الجهات الرقابية المصرية. الطلب عليها تجاري، من عميل أو مشترٍ أو سلسلة تجزئة.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل التحضير يضمن اجتياز التدقيق؟",
+"a": "لا. التحضير بيقلل الفجوات وبيخلي الأدلة واضحة، لكن القرار للجهة المانحة والمدقق.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل أحتاج مدقق داخلي؟",
+"a": "المعيار بيعتمد على مراجعة داخلية فعّالة. ده معناه شخص مدرب ووقت مخصص، مش توقيع على تقرير.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه الفرق بين BRCGS وFSSC 22000؟",
+"a": "الاتنين معترف بيهم عند المشترين، لكن BRCGS أصله معيار تجزئة وبيغطي المنتج والعمليات والمبنى بتفصيل، وFSSC 22000 مبني على ISO 22000 مع برامج اشتراطية قطاعية وإضافات خاصة بالمخطط. الاختيار بييجي من العميل اللي بيطلب الشهادة، مش من التفضيل الشخصي.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:5",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "الدفاع عن الغذاء والغش الغذائي: إيه المطلوب؟",
+"a": "تقييم مخاطر للتلوث المتعمد والغش (زي الخلط أو استبدال مادة أرخص)، وتحديد نقاط الضعف في أمن المبنى والموارد البشرية وسلسلة التوريد، وضوابط موثقة، واختبارات أصالة عند اللزوم. الورق لوحده مش كفاية؛ لازم الضوابط تبان في الاستلام والتحقق والتخزين.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:6",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إزاي أبني ثقافة سلامة الغذاء بشكل ملموس؟",
+"a": "مش محاضرة مرة في السنة. قياس سلوك فعلي، تدريب موثق، قنوات إبلاغ مفتوحة، مؤشرات ثقافة، ومشاركة الإدارة العليا في جولات على الخط. المدقق بيسأل الفريق مش المدير بس، والفرق بين الورق والواقع بيبان من الإجابات.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:7",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إدارة مسببات الحساسية: إيه اللي لازم يكون موجود؟",
+"a": "مصفوفة مسببات لكل منتج وخط، وفصل زمني أو مكاني، وتنظيف متحقق منه بين المنتجات، ومراجعة بطاقات المنتج، وإقرارات من الموردين، وتدريب الفريق على التنبيه للعميل. التنظيف لازم يتحقق (مسحة أو تحليل) مش يتكتب بس.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:8",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "اعتماد الموردين وتقييم مخاطر المواد الخام: إزاي؟",
+"a": "تصنيف الموردين حسب المخاطر، واستبيان ووثائق وشهادات سارية، وعينات ونتائج تحليل عند اللزوم، وزيارة أو تدقيق للموردين عالي المخاطر، وقائمة موردين معتمدة بمراجعة دورية. المورد اللي شهادته منتهية في الملف مش مورد معتمد.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:9",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "التتبع والاستدعاء: إزاي أختبره؟",
+"a": "اختبر سحبًا وهميًا: اختار دفعة، واثبت الكميات الداخلة والخارجة والفاقد (موازنة كتلة)، وحدد وقتًا مستهدفًا للوصول للبيانات وقيسه. الاختبار بيكشف الثغرات قبل العميل، وتقرير بلا قياس وقت مش اختبار.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:10",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "المراجعة الداخلية والمراجعة الإدارية: مين بيعملها؟",
+"a": "المراجعة الداخلية بيعملها شخص مدرب ومستقل عن النشاط اللي بيراجعه، والمراجعة الإدارية بتعرض النتائج والقرارات والموارد. الاتنين محتاجين محاضر وقرارات متابعة بمسؤول وتاريخ، مش تقرير محفوظ في ملف.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "f:brcgs-readiness.html:11",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "المعايرة: إيه اللي يتعاير وإمتى؟",
+"a": "كل جهاز قياس بيأثر على مطابقة المنتج أو السلامة: حرارة، وزن، رطوبة، أجهزة تحليل. الدورية بتتحدد من توصية الصانع وأهمية القياس والمخاطر، وأي جهاز خرج عن المعايرة لازم يبقى له تقييم لأثر القراءات السابقة على المنتج.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [
+"brc",
+"brcgs",
+"تدقيق",
+"استعداد",
+"شهادة"
+],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "p:certificate-verification/index.html",
+"lang": "en",
+"kind": "page",
+"topic": "train",
+"q": "Training Certificate Verification",
+"a": "Training certificate verification by token.",
+"url": "https://akram-sabry.github.io/certificate-verification/index.html",
+"kw": [
+"تحقق",
+"شهادة",
+"رقم الشهادة",
+"verify",
+"token",
+"شهادات التدريب"
+],
+"title": "Training Certificate Verification"
+},
+{
+"id": "p:consulting.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش",
+"a": "الاستشارات: شغل على الأرض مع المصنع أو المطعم، من مراجعة الوضع الحالي لحد التقديم.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "f:consulting.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه اللي بيعمله استشاري سلامة الغذاء؟",
+"a": "بيبدأ بفهم النشاط والمنتجات والعمليات، ويقارن الوضع الحالي بالمتطلبات اللي بتنطبق على المنشأة: تشريعات هيئة سلامة الغذاء، أو متطلبات عميل، أو معيار زي ISO 22000 أو BRCGS. بعد كده بيحدد الفجوات والمخاطر، ويساعد في بناء النظام وتدريب الفريق والمراجعة قبل التفتيش أو التدقيق. الشغل مش مستندات بس: النظام لازم يتطبق على أرض الواقع ويتسجل.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "f:consulting.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إزاي بتتحدد تكلفة استشارات سلامة الغذاء؟",
+"a": "بتتحدد حسب حجم المنشأة وعدد المواقع، والنشاط (مصنع، مطعم، كاترينج، مخزن)، وحجم الفجوة بين الوضع الحالي والمطلوب، والمدة والهدف: تجهيز لتفتيش، شهادة، أو تحسين داخلي. مفيش سعر واحد ينفع لكل المنشآت؛ بعد التقييم الأولي بيبقى فيه نطاق عمل واضح وتكلفة واضحة قبل التنفيذ.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "f:consulting.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "المنشأة محتاجة تسجيل عند هيئة سلامة الغذاء؟ أبدأ منين؟",
+"a": "التسجيل والتفتيش بيتموا من هيئة سلامة الغذاء المصرية وفق اشتراطات النشاط. اللي بتحتاجه غالبًا: مستندات المنشأة والنشاط، مخطط التصنيع أو الخدمة، إجراءات النظافة والصيانة ومكافحة الحشرات، وسجلات درجات الحرارة والتتبع. راجع صفحة تسجيل المنشأة على الموقع، وتأكد من آخر المتطلبات من الهيئة نفسها لأنها بتتحدث.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "f:consulting.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه اللي المصنع محتاجه عشان يصدّر؟",
+"a": "متطلبات التصدير بتتحدد من دولة الاستيراد والعميل، ومش كلها واحدة: في أسواق بتطلب شهادة نظام من جهة معترف بها (زي BRCGS أو FSSC 22000)، وفي أسواق بتكتفي بمراجعة العميل أو اشتراطات صحية محددة. الأول تحدد السوق والعميل، وبعدين تبني المطلوب: تتبع، سجلات، تحليل مخاطر، واعتماد موردين.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "f:consulting.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "الاستشارة بتضمن اجتياز التفتيش أو الحصول على الشهادة؟",
+"a": "لا. الاستشارة والتدريب بيساعدوا على الفهم والتطبيق، لكن القرار في التفتيش أو التدقيق بيد الجهة المختصة أو الجهة المانحة، والمنشأة هي المسؤولة عن تطبيق النظام والالتزام بيه.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "f:consulting.html:5",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "بتشتغل مع أنشطة إيه؟",
+"a": "مصانع الأغذية، المطاعم والكافيهات، الكاترينج والمطابخ المركزية، المخازن والتوزيع، والمنشآت اللي بتجهز للتصدير. كل نشاط ليه اشتراطاته وطريقة تنفيذ مختلفة.",
+"url": "https://akram-sabry.github.io/consulting.html",
+"kw": [
+"استشارة",
+"استشارات",
+"consulting",
+"تاهيل",
+"مصنع"
+],
+"title": "استشاري سلامة غذاء: من تحليل الفجوات إلى الجاهزية للتفتيش"
+},
+{
+"id": "p:contact.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "تواصل مباشر",
+"a": "التواصل: واتساب على ٢٠١١٥٥٧٨٠٤٦١+ أو إيميل akramsabry257@gmail.com.",
+"url": "https://akram-sabry.github.io/contact.html",
+"kw": [
+"تواصل",
+"واتساب",
+"ايميل",
+"رقم",
+"contact",
+"whatsapp",
+"email"
+],
+"title": "تواصل مباشر"
+},
+{
+"id": "p:courses/good-documentation-practices.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "ممارسات التوثيق الجيد (GDP) للمنشآت الغذائية",
+"a": "كورس ممارسات التوثيق الجيد (GDP).",
+"url": "https://akram-sabry.github.io/courses/good-documentation-practices.html",
+"kw": [],
+"title": "ممارسات التوثيق الجيد (GDP) للمنشآت الغذائية"
+},
+{
+"id": "p:courses/haccp.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)",
+"a": "كورس HACCP: محاور البرنامج ومين يستفيد منه.",
+"url": "https://akram-sabry.github.io/courses/haccp.html",
+"kw": [],
+"title": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)"
+},
+{
+"id": "f:courses/haccp.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "خطة HACCP لازم تكون كام خطوة؟",
+"a": "المرجع الشائع (Codex) فيه 7 مبادئ و12 خطوة تطبيقية، وبتتكيف حسب المنشأة. الأهم إن الخطة تمشي من وصف المنتج ومخطط التدفق لتحليل المخاطر لحد المراقبة والتحقق والتوثيق.",
+"url": "https://akram-sabry.github.io/courses/haccp.html",
+"kw": [],
+"title": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)"
+},
+{
+"id": "f:courses/haccp.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "أبدأ بالـPRPs ولا بنقاط التحكم؟",
+"a": "بالـPRPs. لو المتطلبات الأساسية مش مظبوطة، نقاط التحكم بتتحول لتعويض عن مشكلة أساسية، والنظام بيبقى معرّض للفشل.",
+"url": "https://akram-sabry.github.io/courses/haccp.html",
+"kw": [],
+"title": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)"
+},
+{
+"id": "f:courses/haccp.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "هل السجلات جزء من البرنامج؟",
+"a": "أيوة. البرنامج بيتضمن أشكال السجلات، ومين بيسجل، وإمتى، وإزاي بتتراجع، لأن الخطة من غير سجلات مينفعش نتحقق منها.",
+"url": "https://akram-sabry.github.io/courses/haccp.html",
+"kw": [],
+"title": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)"
+},
+{
+"id": "f:courses/haccp.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "هل الدورة بتمنح شهادة للمنشأة؟",
+"a": "لا. التدريب بيساعد على فهم النظام، لكنه مش بيمنح المنشأة شهادة مطابقة، ومش بيضمن اجتياز التفتيش أو التدقيق.",
+"url": "https://akram-sabry.github.io/courses/haccp.html",
+"kw": [],
+"title": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)"
+},
+{
+"id": "p:courses/index.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "كورسات جودة وسلامة الغذاء",
+"a": "كل الكورسات: PRPs وHACCP وISO 9001 وISO 22000 والتدقيق الداخلي ومتطلبات NFSA.",
+"url": "https://akram-sabry.github.io/courses/index.html",
+"kw": [
+"كورسات",
+"دورات",
+"تدريب",
+"courses",
+"كورس"
+],
+"title": "كورسات جودة وسلامة الغذاء"
+},
+{
+"id": "f:courses/index.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "البرامج أونلاين ولا حضوري؟",
+"a": "التنفيذ بيتحدد حسب الاتفاق وعدد المشاركين ومكانهم، والاتنين متاحين.",
+"url": "https://akram-sabry.github.io/courses/index.html",
+"kw": [
+"كورسات",
+"دورات",
+"تدريب",
+"courses",
+"كورس"
+],
+"title": "كورسات جودة وسلامة الغذاء"
+},
+{
+"id": "f:courses/index.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "فيه شهادة بعد البرنامج؟",
+"a": "شهادة حضور من الجهة المنظمة للبرنامج، وهي شهادة تدريب مش شهادة نظام ولا مؤهل مدقق.",
+"url": "https://akram-sabry.github.io/courses/index.html",
+"kw": [
+"كورسات",
+"دورات",
+"تدريب",
+"courses",
+"كورس"
+],
+"title": "كورسات جودة وسلامة الغذاء"
+},
+{
+"id": "f:courses/index.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "إزاي أعرف المواعيد والأسعار؟",
+"a": "مفيش جدول أو أسعار منشورة على الموقع. ابعت اسم البرنامج على واتساب وترد عليك التفاصيل المتاحة.",
+"url": "https://akram-sabry.github.io/courses/index.html",
+"kw": [
+"كورسات",
+"دورات",
+"تدريب",
+"courses",
+"كورس"
+],
+"title": "كورسات جودة وسلامة الغذاء"
+},
+{
+"id": "p:courses/iso-19011-internal-auditor.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "تأهيل المراجع الداخلي وفق إرشادات ISO 19011",
+"a": "كورس المراجع الداخلي ISO 19011.",
+"url": "https://akram-sabry.github.io/courses/iso-19011-internal-auditor.html",
+"kw": [],
+"title": "تأهيل المراجع الداخلي وفق إرشادات ISO 19011"
+},
+{
+"id": "p:courses/iso-22000.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "نظام إدارة سلامة الغذاء ISO 22000",
+"a": "كورس ISO 22000: محاور البرنامج ومين يستفيد منه.",
+"url": "https://akram-sabry.github.io/courses/iso-22000.html",
+"kw": [],
+"title": "نظام إدارة سلامة الغذاء ISO 22000"
+},
+{
+"id": "p:courses/iso-9001.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "نظام إدارة الجودة وفق ISO 9001",
+"a": "كورس ISO 9001: محاور البرنامج ومين يستفيد منه.",
+"url": "https://akram-sabry.github.io/courses/iso-9001.html",
+"kw": [],
+"title": "نظام إدارة الجودة وفق ISO 9001"
+},
+{
+"id": "p:courses/nfsa-requirements.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "متطلبات الهيئة القومية لسلامة الغذاء المصرية (NFSA)",
+"a": "كورس متطلبات NFSA للمنشآت الغذائية.",
+"url": "https://akram-sabry.github.io/courses/nfsa-requirements.html",
+"kw": [],
+"title": "متطلبات الهيئة القومية لسلامة الغذاء المصرية (NFSA)"
+},
+{
+"id": "p:courses/online.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "الدورات الأونلاين في سلامة الغذاء والجودة",
+"a": "الدورات الأونلاين في سلامة الغذاء والجودة.",
+"url": "https://akram-sabry.github.io/courses/online.html",
+"kw": [
+"اونلاين",
+"online",
+"دورات",
+"كورسات",
+"عن بعد"
+],
+"title": "الدورات الأونلاين في سلامة الغذاء والجودة"
+},
+{
+"id": "f:courses/online.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "هل الدورة أونلاين ولا حضوري؟",
+"a": "التنفيذ بيتحدد حسب الاتفاق وعدد المشاركين ومكانهم، والاتنين متاحين.",
+"url": "https://akram-sabry.github.io/courses/online.html",
+"kw": [
+"اونلاين",
+"online",
+"دورات",
+"كورسات",
+"عن بعد"
+],
+"title": "الدورات الأونلاين في سلامة الغذاء والجودة"
+},
+{
+"id": "f:courses/online.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "إزاي أعرف المواعيد؟",
+"a": "مفيش جدول منشور على الموقع دلوقتي. ابعت اسم البرنامج على واتساب ونرد بالمواعيد المتاحة.",
+"url": "https://akram-sabry.github.io/courses/online.html",
+"kw": [
+"اونلاين",
+"online",
+"دورات",
+"كورسات",
+"عن بعد"
+],
+"title": "الدورات الأونلاين في سلامة الغذاء والجودة"
+},
+{
+"id": "f:courses/online.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "هل فيه شهادة؟",
+"a": "شهادة حضور من الجهة المنظمة للبرنامج، وهي شهادة تدريب مش شهادة نظام ولا مؤهل مدقق.",
+"url": "https://akram-sabry.github.io/courses/online.html",
+"kw": [
+"اونلاين",
+"online",
+"دورات",
+"كورسات",
+"عن بعد"
+],
+"title": "الدورات الأونلاين في سلامة الغذاء والجودة"
+},
+{
+"id": "f:courses/online.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "البرامج مناسبة لمين؟",
+"a": "طلبة وحديثو التخرج، وفرق المصانع، ومهندسو الجودة اللي عايزين أدوات قياس وتحسين.",
+"url": "https://akram-sabry.github.io/courses/online.html",
+"kw": [
+"اونلاين",
+"online",
+"دورات",
+"كورسات",
+"عن بعد"
+],
+"title": "الدورات الأونلاين في سلامة الغذاء والجودة"
+},
+{
+"id": "f:courses/online.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "train",
+"q": "هل فيه محتوى مسجل أشوفه في أي وقت؟",
+"a": "البرامج الحالية بتنفذ بتفاعل مباشر مع المدرب، ومفيش محتوى مسجل منشور على الموقع. لو ده مهم ليك، قوله لنا وقت الاستفسار.",
+"url": "https://akram-sabry.github.io/courses/online.html",
+"kw": [
+"اونلاين",
+"online",
+"دورات",
+"كورسات",
+"عن بعد"
+],
+"title": "الدورات الأونلاين في سلامة الغذاء والجودة"
+},
+{
+"id": "p:courses/prps.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "البرامج الاشتراطية الأولية (PRPs)",
+"a": "كورس PRPs: البرامج الاشتمالية الأولية.",
+"url": "https://akram-sabry.github.io/courses/prps.html",
+"kw": [],
+"title": "البرامج الاشتراطية الأولية (PRPs)"
+},
+{
+"id": "p:cross-contamination.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "التلوث الخلطي: الخطر اللي مبيبانش",
+"a": "التلوث الخلطي: الخطر اللي مبيبانش وإزاي تمنعه على الخط.",
+"url": "https://akram-sabry.github.io/cross-contamination.html",
+"kw": [
+"تلوث",
+"خلطي",
+"تقاطع",
+"cross"
+],
+"title": "التلوث الخلطي: الخطر اللي مبيبانش"
+},
+{
+"id": "f:cross-contamination.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "كيف يحدث التلوث الخلطي عمليًا؟",
+"a": "عندما ينتقل خطر من مصدر ملوث إلى منتج آمن: سكين أو لوح تقطيع استُخدم للني ثم للمطهي، أيدي لم تُغسل، أو تخزين خامات نيئة فوق منتجات جاهزة فتقطر عليها.",
+"url": "https://akram-sabry.github.io/cross-contamination.html",
+"kw": [
+"تلوث",
+"خلطي",
+"تقاطع",
+"cross"
+],
+"title": "التلوث الخلطي: الخطر اللي مبيبانش"
+},
+{
+"id": "f:cross-contamination.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "ما أسرع إجراء يقلل التلوث الخلطي؟",
+"a": "الفصل التام بين النيء والمطهي: أدوات وألواح وأماكن تخزين منفصلة، مع غسل الأيدي وتطهير الأسطح بين المرحلتين. هذا الإجراء وحده يقطع أشهر طرق انتقال الخطر.",
+"url": "https://akram-sabry.github.io/cross-contamination.html",
+"kw": [
+"تلوث",
+"خلطي",
+"تقاطع",
+"cross"
+],
+"title": "التلوث الخلطي: الخطر اللي مبيبانش"
+},
+{
+"id": "f:cross-contamination.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل الفصل بين النيء والمطهي يكفي وحده؟",
+"a": "لا، لأن التلوث ينتقل أيضًا عبر الأيدي والملابس والمعدات المشتركة والتخزين الخاطئ؛ لذلك يحتاج الفصل نظافة شخصية وتطهير أسطح وتنظيم تدفق العمل داخل المنشأة.",
+"url": "https://akram-sabry.github.io/cross-contamination.html",
+"kw": [
+"تلوث",
+"خلطي",
+"تقاطع",
+"cross"
+],
+"title": "التلوث الخلطي: الخطر اللي مبيبانش"
+},
+{
+"id": "p:en/about.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Akram Sabry",
+"a": "About Eng. Akram Sabry: factory, quality and training background.",
+"url": "https://akram-sabry.github.io/en/about.html",
+"kw": [],
+"title": "Akram Sabry"
+},
+{
+"id": "f:en/about.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What does a food safety consultant actually do?",
+"a": "Assess the operation and its risks, build or develop the system, documents and records, train the team, run a preparatory internal audit, and follow up corrections. A consultant does not issue certificates and does not decide the outcome for a regulator or an auditor.",
+"url": "https://akram-sabry.github.io/en/about.html",
+"kw": [],
+"title": "Akram Sabry"
+},
+{
+"id": "f:en/about.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How does an engagement start?",
+"a": "A short call to understand the business and the goal, then an initial assessment or a site visit, then a written scope with deliverables, duration and responsibilities, followed by delivery and follow-up.",
+"url": "https://akram-sabry.github.io/en/about.html",
+"kw": [],
+"title": "Akram Sabry"
+},
+{
+"id": "f:en/about.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How is the cost set?",
+"a": "After the scope is understood: number of sites and lines, product range, the current state of the system, duration and travel. There is no single price that fits every factory, and any number before the scope is a guess.",
+"url": "https://akram-sabry.github.io/en/about.html",
+"kw": [],
+"title": "Akram Sabry"
+},
+{
+"id": "f:en/about.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Where do you work?",
+"a": "Based in Alexandria, working with food businesses across Egypt, with site visits set by the scope.",
+"url": "https://akram-sabry.github.io/en/about.html",
+"kw": [],
+"title": "Akram Sabry"
+},
+{
+"id": "f:en/about.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Which professional certificates do you hold?",
+"a": "BRCGS Food Safety Issue 9 and ISO 9001:2015 Lead Auditor, alongside hands-on work building systems and preparing facilities for NFSA inspections and customer-required certification.",
+"url": "https://akram-sabry.github.io/en/about.html",
+"kw": [],
+"title": "Akram Sabry"
+},
+{
+"id": "p:en/brcgs-readiness.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Preparing for a BRCGS audit: where to start and what the auditor looks",
+"a": "A practical guide to preparing a food factory for a BRCGS Food Safety audit in Egypt: what the auditor looks for, the mistakes that repeat, and the order of work.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How long does preparation take?",
+"a": "It depends on the state of the system you start from. A factory with HACCP already running and organised records is much closer than one starting from nothing. A realistic estimate comes after the gap assessment, not before it.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is BRCGS certification mandatory in Egypt?",
+"a": "It is not a general legal requirement from the Egyptian regulators. The demand is commercial, from a customer, buyer or retailer.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does preparation guarantee passing?",
+"a": "No. Preparation closes gaps and makes the evidence clear, but the decision belongs to the certification body and its auditor.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Do I need an internal auditor?",
+"a": "The standard relies on an effective internal audit. That means a trained person with dedicated time, not a signature on a report.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What is the difference between BRCGS and FSSC 22000?",
+"a": "Both are recognised by buyers. BRCGS started as a retail standard and sets out product, process and site requirements in detail; FSSC 22000 is built on ISO 22000 with sector-specific prerequisite programmes and scheme additions. The choice comes from the customer requiring certification, not from personal preference.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:5",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What does food defence and food fraud require?",
+"a": "A threat assessment covering deliberate contamination and adulteration such as substitution with a cheaper material, weak points in site security, people and the supply chain, documented controls, and authenticity testing where it is warranted. Paper alone is not enough: the controls have to show at receiving, verification and storage.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:6",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How do I build food safety culture in a way that shows?",
+"a": "Not one lecture a year. Measure actual behaviour, document training, keep reporting channels open, track culture indicators, and have senior management walk the line. An auditor asks the team, not only the manager, and the gap between paper and practice shows in the answers.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:7",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What is required for allergen management?",
+"a": "An allergen matrix per product and line, separation in time or space, verified cleaning between products, label review, supplier declarations, and a team trained to answer customer questions. Cleaning must be verified by swab or analysis, not just recorded.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:8",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How should supplier approval and raw material risk be handled?",
+"a": "Classify suppliers by risk, collect questionnaires, documents and valid certificates, take samples and test results where needed, visit or audit high-risk suppliers, and keep an approved list reviewed on a schedule. A supplier with an expired certificate in the file is not an approved supplier.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:9",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How do I test traceability and recall?",
+"a": "Run a mock recall: pick a batch, prove the quantities in, out and lost as a mass balance, set a target time to retrieve the data, and measure it. The test finds the gaps before a customer does, and a report without a measured time is not a test.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:10",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Who carries out the internal audit and the management review?",
+"a": "The internal audit is done by a trained person independent of the activity being audited. The management review presents results, decisions and resources. Both need minutes and follow-up actions with an owner and a date, not a report filed away.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "f:en/brcgs-readiness.html:11",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What gets calibrated, and how often?",
+"a": "Every measuring device that affects product conformity or safety: temperature, weight, moisture, analytical instruments. The interval follows the manufacturer recommendation, the importance of the measurement and risk, and any device found out of calibration needs an assessment of the effect on product already released.",
+"url": "https://akram-sabry.github.io/en/brcgs-readiness.html",
+"kw": [],
+"title": "Preparing for a BRCGS audit: where to start and what the auditor looks"
+},
+{
+"id": "p:en/consulting.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Food safety consultant: from gap analysis to inspection readiness",
+"a": "Consulting: hands-on work with the factory or restaurant, from gap review to submission.",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "f:en/consulting.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What does a food safety consultant actually do?",
+"a": "Start with the operation: products, processes and what the site already has. Then compare it with what applies to it, whether that is Egyptian NFSA requirements, a customer standard, or a scheme such as ISO 22000 or BRCGS. From there: gap analysis, risk ranking, building the system, training the team, and reviewing before the inspection or audit. It is not a documentation exercise; the system has to run on the…",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "f:en/consulting.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How is the cost of food safety consulting worked out?",
+"a": "By site size and number of sites, the activity (factory, restaurant, catering, warehouse), the size of the gap between where you are and what is required, and the goal and timeline: inspection readiness, certification, or internal improvement. No single price fits every site; after an initial assessment you get a defined scope and a clear cost before work starts.",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "f:en/consulting.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does my facility need NFSA registration, and where do I start?",
+"a": "Registration and inspection are handled by the Egyptian Food Safety Authority (NFSA) under the requirements for your activity. Typically you need facility and activity documents, a process or service flow, cleaning, maintenance and pest control procedures, and temperature and traceability records. See the facility registration page on this site, and confirm the latest requirements with NFSA itself, as they are…",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "f:en/consulting.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What does a factory need in order to export?",
+"a": "Export requirements come from the importing country and the customer, and they are not the same everywhere: some markets ask for a system certificate from a recognised certification body (BRCGS or FSSC 22000, for example), others accept a customer audit or specific health requirements. Fix the market and customer first, then build what they ask for: traceability, records, hazard analysis and supplier approval.",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "f:en/consulting.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does consulting guarantee passing the inspection or getting the certificate?",
+"a": "No. Consulting and training help you understand and apply the requirements, but the decision in an inspection or audit belongs to the competent authority or the certification body, and the site remains responsible for applying the system and complying.",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "f:en/consulting.html:5",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Which businesses do you work with?",
+"a": "Food factories, restaurants and cafes, catering and central kitchens, storage and distribution, and operations preparing to export. Each activity has its own requirements and a different way of implementing them.",
+"url": "https://akram-sabry.github.io/en/consulting.html",
+"kw": [],
+"title": "Food safety consultant: from gap analysis to inspection readiness"
+},
+{
+"id": "p:en/contact.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Get in touch",
+"a": "Contact: WhatsApp +20 115 578 0461 or akramsabry257@gmail.com.",
+"url": "https://akram-sabry.github.io/en/contact.html",
+"kw": [],
+"title": "Get in touch"
+},
+{
+"id": "p:en/courses/good-documentation-practices.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Good Documentation Practices (GDP) for Food Businesses",
+"a": "Good documentation for food businesses.",
+"url": "https://akram-sabry.github.io/en/courses/good-documentation-practices.html",
+"kw": [],
+"title": "Good Documentation Practices (GDP) for Food Businesses"
+},
+{
+"id": "p:en/courses/haccp.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Hazard Analysis and Critical Control Point (HACCP)",
+"a": "HACCP training programme.",
+"url": "https://akram-sabry.github.io/en/courses/haccp.html",
+"kw": [],
+"title": "Hazard Analysis and Critical Control Point (HACCP)"
+},
+{
+"id": "f:en/courses/haccp.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How many steps does a HACCP plan have?",
+"a": "The widely used Codex reference has 7 principles and 12 application steps, adapted to the site. What matters is that the plan runs from product description and flow diagram through hazard analysis, monitoring, verification and documentation.",
+"url": "https://akram-sabry.github.io/en/courses/haccp.html",
+"kw": [],
+"title": "Hazard Analysis and Critical Control Point (HACCP)"
+},
+{
+"id": "f:en/courses/haccp.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Do I start with PRPs or with control points?",
+"a": "With PRPs. If the basics are not in place, CCPs become a workaround for a basic problem and the system is exposed to failure.",
+"url": "https://akram-sabry.github.io/en/courses/haccp.html",
+"kw": [],
+"title": "Hazard Analysis and Critical Control Point (HACCP)"
+},
+{
+"id": "f:en/courses/haccp.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Are records part of the program?",
+"a": "Yes. The program covers record formats, who records, when, and how they are reviewed, because a plan without records cannot be verified.",
+"url": "https://akram-sabry.github.io/en/courses/haccp.html",
+"kw": [],
+"title": "Hazard Analysis and Critical Control Point (HACCP)"
+},
+{
+"id": "f:en/courses/haccp.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does the course give the site a certificate?",
+"a": "No. Training helps the team understand the system, but it does not certify the site and does not guarantee passing an inspection or audit.",
+"url": "https://akram-sabry.github.io/en/courses/haccp.html",
+"kw": [],
+"title": "Hazard Analysis and Critical Control Point (HACCP)"
+},
+{
+"id": "p:en/courses/index.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Quality and Food Safety Courses",
+"a": "All courses: PRPs, HACCP, ISO 9001, ISO 22000, internal auditing, NFSA requirements.",
+"url": "https://akram-sabry.github.io/en/courses/index.html",
+"kw": [],
+"title": "Quality and Food Safety Courses"
+},
+{
+"id": "f:en/courses/index.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Are the programs online or in person?",
+"a": "Delivery depends on the agreement, the number of participants and where they are. Both are possible.",
+"url": "https://akram-sabry.github.io/en/courses/index.html",
+"kw": [],
+"title": "Quality and Food Safety Courses"
+},
+{
+"id": "f:en/courses/index.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is there a certificate after the program?",
+"a": "An attendance certificate from the organising body: a training certificate, not a system certificate or an auditor qualification.",
+"url": "https://akram-sabry.github.io/en/courses/index.html",
+"kw": [],
+"title": "Quality and Food Safety Courses"
+},
+{
+"id": "f:en/courses/index.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How do I find dates and prices?",
+"a": "No schedule or prices are published on the site. Send the program name on WhatsApp and you get the details available.",
+"url": "https://akram-sabry.github.io/en/courses/index.html",
+"kw": [],
+"title": "Quality and Food Safety Courses"
+},
+{
+"id": "p:en/courses/iso-19011-internal-auditor.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Internal Auditor Training: ISO 19011 Guidelines",
+"a": "ISO 19011 internal auditor training.",
+"url": "https://akram-sabry.github.io/en/courses/iso-19011-internal-auditor.html",
+"kw": [],
+"title": "Internal Auditor Training: ISO 19011 Guidelines"
+},
+{
+"id": "p:en/courses/iso-22000.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "ISO 22000 Food Safety Management Systems",
+"a": "ISO 22000 food safety management training.",
+"url": "https://akram-sabry.github.io/en/courses/iso-22000.html",
+"kw": [],
+"title": "ISO 22000 Food Safety Management Systems"
+},
+{
+"id": "p:en/courses/iso-9001.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Quality Management Systems according to ISO 9001",
+"a": "ISO 9001 quality management training.",
+"url": "https://akram-sabry.github.io/en/courses/iso-9001.html",
+"kw": [],
+"title": "Quality Management Systems according to ISO 9001"
+},
+{
+"id": "p:en/courses/nfsa-requirements.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Egyptian National Food Safety Authority (NFSA) Requirements",
+"a": "Egyptian NFSA requirements training.",
+"url": "https://akram-sabry.github.io/en/courses/nfsa-requirements.html",
+"kw": [],
+"title": "Egyptian National Food Safety Authority (NFSA) Requirements"
+},
+{
+"id": "p:en/courses/online.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Online food safety and quality courses",
+"a": "Online courses in food safety and quality: HACCP, ISO 22000, ISO 9001, prerequisite programs and NFSA requirements, plus quality engineering programs. Content here; dates on request.",
+"url": "https://akram-sabry.github.io/en/courses/online.html",
+"kw": [],
+"title": "Online food safety and quality courses"
+},
+{
+"id": "f:en/courses/online.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is the course online or in person?",
+"a": "Delivery depends on the agreement, the number of participants and where they are. Both are possible.",
+"url": "https://akram-sabry.github.io/en/courses/online.html",
+"kw": [],
+"title": "Online food safety and quality courses"
+},
+{
+"id": "f:en/courses/online.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How do I find the dates?",
+"a": "No schedule is published on the site right now. Send the program name on WhatsApp and you get the available dates.",
+"url": "https://akram-sabry.github.io/en/courses/online.html",
+"kw": [],
+"title": "Online food safety and quality courses"
+},
+{
+"id": "f:en/courses/online.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is there a certificate?",
+"a": "An attendance certificate from the organising body: a training certificate, not a system certificate or an auditor qualification.",
+"url": "https://akram-sabry.github.io/en/courses/online.html",
+"kw": [],
+"title": "Online food safety and quality courses"
+},
+{
+"id": "f:en/courses/online.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Who are the programs for?",
+"a": "Students and recent graduates, factory teams, and quality engineers who want measurement and improvement tools.",
+"url": "https://akram-sabry.github.io/en/courses/online.html",
+"kw": [],
+"title": "Online food safety and quality courses"
+},
+{
+"id": "f:en/courses/online.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is there recorded content I can watch any time?",
+"a": "Current programs run live with the trainer, and no recorded content is published on the site. If that matters to you, say so when you ask about a program.",
+"url": "https://akram-sabry.github.io/en/courses/online.html",
+"kw": [],
+"title": "Online food safety and quality courses"
+},
+{
+"id": "p:en/courses/prps.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Prerequisite Programmes (PRPs)",
+"a": "Prerequisite programmes (PRPs) training.",
+"url": "https://akram-sabry.github.io/en/courses/prps.html",
+"kw": [],
+"title": "Prerequisite Programmes (PRPs)"
+},
+{
+"id": "p:en/experience.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Professional experience",
+"a": "Experience in quality and food safety systems, auditing and training.",
+"url": "https://akram-sabry.github.io/en/experience.html",
+"kw": [],
+"title": "Professional experience"
+},
+{
+"id": "p:en/food-safety-certificates.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Food safety certificates: which one do you actually need?",
+"a": "Training certificate, personal qualification, ISO 22000 or BRCGS system certificate, NFSA registration: what each food safety certificate in Egypt proves and who issues it.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is a HACCP certificate legally required in Egypt?",
+"a": "The legal obligation is to register the site and comply with the requirements, and NFSA requires a food safety system based on hazard analysis principles. That is an obligation about the system itself, with the official texts as the reference, not a certificate from a certification body.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is ISO 22000 mandatory?",
+"a": "Not a general legal requirement. It is asked for by a customer, a buyer, or an export market.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How long is a certificate valid?",
+"a": "Each certification body sets its validity period and audit cycle. A certificate stays valid subject to surveillance audits; if the audit lapses, it stops being valid.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Are online certificates accepted?",
+"a": "It depends on the issuing body and whether it is recognised in your field. A certificate from an unrecognised body will not help you with a customer or a regulator, however official it looks.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What is the difference between a HACCP certificate and ISO 22000?",
+"a": "HACCP is a method for identifying and controlling hazards, and its certificate is usually a training attendance certificate for a person. ISO 22000 is a full food safety management system, and its certificate is issued to a site by a certification body after an audit. Different issuer, different scope.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:5",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does a training certificate expire?",
+"a": "An attendance certificate records an event on a date, and there is no single validity rule across bodies. Some customers or authorities ask for periodic refresher training. Ask the party that will receive the certificate about their requirement rather than assuming a general rule.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:6",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does a certificate replace a consultant?",
+"a": "No. A certificate records; a consultant helps you build the system and show it works. Plenty of sites hold a certificate and still struggle in an audit because the system is not applied on the line.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "f:en/food-safety-certificates.html:7",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How do I know a certification body is recognised?",
+"a": "Check whether it is recognised in your field by your customers and in the market you export to, ask for the certificate number and verify it on the body own website, and read the scope and dates. If the body is unknown in your field, ask your customer before you pay.",
+"url": "https://akram-sabry.github.io/en/food-safety-certificates.html",
+"kw": [],
+"title": "Food safety certificates: which one do you actually need?"
+},
+{
+"id": "p:en/food-safety-updates.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Modern terms. Clearer standards.",
+"a": "Modern food safety terms and standards.",
+"url": "https://akram-sabry.github.io/en/food-safety-updates.html",
+"kw": [],
+"title": "Modern terms. Clearer standards."
+},
+{
+"id": "p:en/haccp-vs-iso-22000.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "HACCP vs ISO 22000",
+"a": "HACCP vs ISO 22000, explained for food businesses.",
+"url": "https://akram-sabry.github.io/en/haccp-vs-iso-22000.html",
+"kw": [],
+"title": "HACCP vs ISO 22000"
+},
+{
+"id": "p:en/index.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Build audit readiness and confidence into your food business",
+"a": "Home: food safety and quality consultant in Egypt.",
+"url": "https://akram-sabry.github.io/en/",
+"kw": [],
+"title": "Build audit readiness and confidence into your food business"
+},
+{
+"id": "p:en/nfsa-inspection-readiness.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "NFSA Inspection Readiness",
+"a": "NFSA inspection readiness: what the inspector looks at and how to prepare the file.",
+"url": "https://akram-sabry.github.io/en/nfsa-inspection-readiness.html",
+"kw": [],
+"title": "NFSA Inspection Readiness"
+},
+{
+"id": "p:en/portfolio.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Portfolio",
+"a": "Portfolio of consulting and training projects.",
+"url": "https://akram-sabry.github.io/en/portfolio.html",
+"kw": [],
+"title": "Portfolio"
+},
+{
+"id": "p:en/quality-engineering-programs.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Quality engineering programs: tools that work on the line",
+"a": "Training for quality engineers and managers in food factories: Six Sigma, KPIs, Lean, SPC, root cause analysis, and the cost of poor quality, with food industry examples.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Is the certificate accredited?",
+"a": "It is an attendance certificate from the organising body, not a management system certificate or an auditor qualification. Where an auditor qualification is needed, there are dedicated programs for that.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Online or in person?",
+"a": "Both are possible, depending on the agreement, the number of participants and where they are.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Do I need experience first?",
+"a": "Basic knowledge of food safety or quality helps. Each program is adapted to the group level.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How many data points do I need before drawing a control chart?",
+"a": "Limits are built from enough data from a stable process, and there is no magic number. With too few points, or a process that is not stable, the chart misleads instead of warning you.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How often should instruments be calibrated?",
+"a": "It follows the manufacturer recommendation, how important the measurement is, and how often the device is used. Any device that affects an accept or reject decision belongs in a calibration plan with dates and an owner.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:5",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How many KPIs should I present to management?",
+"a": "A few that are understood beat twenty. Pick indicators tied to risk, customers and cost, give each a target, a direction and an owner, and present them so a decision can be made rather than for display.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "f:en/quality-engineering-programs.html:6",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What goes into the management review?",
+"a": "Audit results, complaints, nonconformities, the status of actions, performance indicators and resources. The output that matters is the decisions, not the slides.",
+"url": "https://akram-sabry.github.io/en/quality-engineering-programs.html",
+"kw": [],
+"title": "Quality engineering programs: tools that work on the line"
+},
+{
+"id": "p:en/restaurants-food-safety.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Food safety for restaurants: requirements and getting ready for inspec",
+"a": "A practical guide for restaurants, cafés and kitchens in Egypt: NFSA requirements by area, the records inspectors ask for, and the mistakes that repeat.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:0",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Must a restaurant apply HACCP?",
+"a": "A food safety system based on hazard analysis principles is required, sized to a restaurant rather than copied from a factory plan. The details and official texts are with NFSA.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:1",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Are the requirements the same for every business?",
+"a": "No. A restaurant, a café, a store and a factory differ in detail, and some requirements change with the product and how it is handled.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:2",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does the assessment tool on the site replace an inspection?",
+"a": "No. It helps you review yourself and produce a correction list, but it is not an official inspection and it issues no certificate.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:3",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Where do I start with little time?",
+"a": "With the things that repeat daily: receiving, temperatures, cleaning, and separating raw from cooked. They are asked about most and fixed fastest.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:4",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Which temperatures must be recorded?",
+"a": "Receiving, chilled and frozen storage, cooking, rapid cooling, reheating, and hot and cold holding. A log with no action when a reading leaves the limit is not a record, it is paper.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:5",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "What matters most in personal hygiene?",
+"a": "Handwashing at the right moments and done properly, clean clothing and hair coverings, a clear rule for illness or an open wound, and a valid health certificate for each person. Simple, and asked about at every inspection.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:6",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How do I know cleaning and sanitation is working?",
+"a": "A written plan per area and piece of equipment, the right chemical concentration and contact time, then verification: visual checks and periodic swabs. Without verification the result is a guess, and an auditor asks about verification rather than how the kitchen looks.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:7",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Pest control: a contractor or an in-house plan?",
+"a": "A documented contract with a specialist company plus monthly monitoring and a correction plan is the stronger option. What matters is that certificates, monitoring notes and the chemicals used are in the file, and that the team has a way to report sightings.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:8",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "How should a restaurant handle allergens?",
+"a": "A list of allergens for each dish, a team trained to answer questions, no cross-contact in preparation, and a clear disclosure to the customer. A special request is not a courtesy, it is part of the responsibility.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "f:en/restaurants-food-safety.html:9",
+"lang": "en",
+"kind": "faq",
+"topic": "cert",
+"q": "Does a restaurant need a full HACCP plan?",
+"a": "It needs a system based on hazard analysis principles, sized to the operation and the menu. It does not have to look like a factory plan, but it has to be written, applied and verified rather than filed.",
+"url": "https://akram-sabry.github.io/en/restaurants-food-safety.html",
+"kw": [],
+"title": "Food safety for restaurants: requirements and getting ready for inspec"
+},
+{
+"id": "p:en/services.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Food Safety Consultant and Quality Management Support",
+"a": "Services: system readiness, inspection preparation, review and training.",
+"url": "https://akram-sabry.github.io/en/services.html",
+"kw": [],
+"title": "Food Safety Consultant and Quality Management Support"
+},
+{
+"id": "p:en/standards/tools/index.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Quality tools",
+"a": "Free quality tools.",
+"url": "https://akram-sabry.github.io/en/standards/tools/index.html",
+"kw": [],
+"title": "Quality tools"
+},
+{
+"id": "p:en/testimonials.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Feedback from training and consulting engagements",
+"a": "Client and trainee feedback.",
+"url": "https://akram-sabry.github.io/en/testimonials.html",
+"kw": [],
+"title": "Feedback from training and consulting engagements"
+},
+{
+"id": "p:en/tools.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Tools that run on your device",
+"a": "28 free food safety and quality tools that run on your device.",
+"url": "https://akram-sabry.github.io/en/tools.html",
+"kw": [],
+"title": "Tools that run on your device"
+},
+{
+"id": "p:en/training.html",
+"lang": "en",
+"kind": "page",
+"topic": "cert",
+"q": "Practical food safety and quality programs",
+"a": "Training: HACCP, ISO and quality courses and exams for factories, companies and individuals.",
+"url": "https://akram-sabry.github.io/en/training.html",
+"kw": [],
+"title": "Practical food safety and quality programs"
+},
+{
+"id": "p:experience.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "خبرات مؤسسية ومهنية",
+"a": "الخبرات: أنظمة الجودة وسلامة الغذاء والتدقيق والتدريب.",
+"url": "https://akram-sabry.github.io/experience.html",
+"kw": [
+"خبرات",
+"experience",
+"شغل"
+],
+"title": "خبرات مؤسسية ومهنية"
+},
+{
+"id": "p:food-safety-certificates.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟",
+"a": "شهادات سلامة الغذاء في مصر: أنواعها، والفرق بينها، ومين بيطلب كل واحدة.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل شهادة HACCP مطلوبة قانونًا في مصر؟",
+"a": "الالتزام القانوني هو تسجيل المنشأة والالتزام بالاشتراطات، والهيئة القومية لسلامة الغذاء بتشترط وجود نظام سلامة غذاء قائم على مبادئ تحليل المخاطر. ده التزام بالنظام نفسه، والنصوص الرسمية عند الهيئة هي المرجع، مش شهادة من جهة مانحة.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل شهادة ISO 22000 إلزامية؟",
+"a": "مش شرط قانوني عام. اللي بيطلبها عادة عميل أو مشترٍ أو سوق تصدير.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "الشهادة بتخلص إمتى؟",
+"a": "كل جهة مانحة ليها مدة صلاحية ودورة تدقيق. الشهادة بتبقى سارية بشرط التدقيق الدوري، ولو اتأجل التدقيق بتتوقف.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل الشهادات الأونلاين معتمدة؟",
+"a": "بيعتمد على الجهة المانحة وهل هي معترف بها في مجالك. شهادة من جهة غير معترف بها مش هتفيدك عند عميل أو جهة رقابية، حتى لو شكلها رسمي.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه الفرق بين شهادة HACCP وشهادة ISO 22000؟",
+"a": "HACCP منهج لتحليل المخاطر والتحكم فيها، وشهادته في الغالب شهادة حضور تدريب لشخص. ISO 22000 نظام إدارة كامل لسلامة الغذاء، وشهادته شهادة منشأة من جهة مانحة بعد تدقيق. الاتنين مختلفين في المُصدر والنطاق والاستخدام.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:5",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "شهادة التدريب بتنتهي؟",
+"a": "شهادة الحضور بتوثق حدثًا في تاريخ، ومفيش صلاحية موحدة لكل الجهات. بعض العملاء أو الجهات بيطلبوا تحديثًا دوريًا. المهم تسأل الجهة اللي هتستلم الشهادة عن شرطها هي، مش عن قاعدة عامة.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:6",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل الشهادة بتغني عن الاستشاري؟",
+"a": "لأ. الشهادة بتوثق، والاستشاري بيساعدك تبني النظام وتثبت إنه شغال. في منشآت كتير بتاخد شهادة وبعدها بتتعثر في التدقيق لأن النظام مش مطبق على الخط.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "f:food-safety-certificates.html:7",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إزاي أعرف إن جهة مانحة معترف بها؟",
+"a": "شوف هل الجهة معترف بها في مجالها عند عملائك وفي السوق اللي بتصدّر له، واطلب رقم الشهادة وراجعها على موقع الجهة، وراجع النطاق والتواريخ. لو الجهة مش معروفة في مجالك، اسأل عميلك قبل ما تدفع.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [
+"شهادة",
+"شهادات",
+"انواع",
+"ايزو",
+"هاسب",
+"حلال",
+"اعتماد"
+],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "p:food-safety-hazards.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي",
+"a": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي.",
+"url": "https://akram-sabry.github.io/food-safety-hazards.html",
+"kw": [
+"مخاطر",
+"انواع",
+"بيولوجي",
+"كيميائي",
+"فيزيائي",
+"hazards"
+],
+"title": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي"
+},
+{
+"id": "f:food-safety-hazards.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "ما أكثر نوع خطر شائع في المنشآت الغذائية؟",
+"a": "المخاطر البيولوجية مثل البكتيريا هي الأكثر تسببًا في حالات التسمم الغذائي، لكن المخاطر الفيزيائية والكيميائية لا تقل أهمية لأن اكتشافها بعد وصول المنتج للعميل أصعب.",
+"url": "https://akram-sabry.github.io/food-safety-hazards.html",
+"kw": [
+"مخاطر",
+"انواع",
+"بيولوجي",
+"كيميائي",
+"فيزيائي",
+"hazards"
+],
+"title": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي"
+},
+{
+"id": "f:food-safety-hazards.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "كيف أحدد المخاطر الموجودة في منشأتي؟",
+"a": "بالسير على خطوات العمل خطوة خطوة من استلام الخامات حتى التسليم، وتسجيل ما يمكن أن يدخل أو يحدث في كل خطوة، وهذا بالضبط ما يقوم عليه تحليل المخاطر في نظام الهاسب.",
+"url": "https://akram-sabry.github.io/food-safety-hazards.html",
+"kw": [
+"مخاطر",
+"انواع",
+"بيولوجي",
+"كيميائي",
+"فيزيائي",
+"hazards"
+],
+"title": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي"
+},
+{
+"id": "f:food-safety-hazards.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "ما مصادر المخاطر الكيميائية داخل المصنع؟",
+"a": "أشهرها بقايا المنظفات والمطهرات عند الشطف غير الكافي، والمبيدات، والزيوت والشحوم، ومواد التغليف غير الملائمة، وأي مادة كيميائية تُخزن قرب الخامات أو المنتج.",
+"url": "https://akram-sabry.github.io/food-safety-hazards.html",
+"kw": [
+"مخاطر",
+"انواع",
+"بيولوجي",
+"كيميائي",
+"فيزيائي",
+"hazards"
+],
+"title": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي"
+},
+{
+"id": "p:food-safety-updates.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "مصطلحات حديثة، ومعايير أوضح",
+"a": "مصطلحات سلامة الغذاء والمعايير الحديثة، محدّثة.",
+"url": "https://akram-sabry.github.io/food-safety-updates.html",
+"kw": [],
+"title": "مصطلحات حديثة، ومعايير أوضح"
+},
+{
+"id": "p:haccp-small-factory.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "بناء نظام HACCP لمصنع صغير من الصفر",
+"a": "بناء نظام HACCP لمصنع صغير من الصفر، بالخطوات والملفات.",
+"url": "https://akram-sabry.github.io/haccp-small-factory.html",
+"kw": [
+"هاسب",
+"مصنع صغير",
+"خطوات",
+"ملفات",
+"haccp",
+"بناء نظام"
+],
+"title": "بناء نظام HACCP لمصنع صغير من الصفر"
+},
+{
+"id": "f:haccp-small-factory.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "كام نقطة حرجة المفروض تكون عندي؟",
+"a": "مفيش رقم ثابت. العدد بيطلع من تحليل المخاطر لمنتجك، وكتير منها بيتدار في البرامج التمهيدية.",
+"url": "https://akram-sabry.github.io/haccp-small-factory.html",
+"kw": [
+"هاسب",
+"مصنع صغير",
+"خطوات",
+"ملفات",
+"haccp",
+"بناء نظام"
+],
+"title": "بناء نظام HACCP لمصنع صغير من الصفر"
+},
+{
+"id": "f:haccp-small-factory.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "النظام بياخد وقت قد إيه؟",
+"a": "بيعتمد على حجم المنشأة وجاهزية الفريق. الأهم إنه يتطبق فعليًا مش يخلص بسرعة.",
+"url": "https://akram-sabry.github.io/haccp-small-factory.html",
+"kw": [
+"هاسب",
+"مصنع صغير",
+"خطوات",
+"ملفات",
+"haccp",
+"بناء نظام"
+],
+"title": "بناء نظام HACCP لمصنع صغير من الصفر"
+},
+{
+"id": "f:haccp-small-factory.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "أقدر أبدأ لوحدي؟",
+"a": "ممكن، لكن تحليل المخاطر والنقاط الحرجة يستاهل مراجعة خبير قبل ما تثبته.",
+"url": "https://akram-sabry.github.io/haccp-small-factory.html",
+"kw": [
+"هاسب",
+"مصنع صغير",
+"خطوات",
+"ملفات",
+"haccp",
+"بناء نظام"
+],
+"title": "بناء نظام HACCP لمصنع صغير من الصفر"
+},
+{
+"id": "p:haccp-vs-iso-22000.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "الفرق بين HACCP وISO 22000",
+"a": "الفرق بين HACCP وISO 22000 بشرح عملي، وإمتى تحتاج كل واحد.",
+"url": "https://akram-sabry.github.io/haccp-vs-iso-22000.html",
+"kw": [
+"هاسب",
+"haccp",
+"ايزو",
+"فرق",
+"مقارنة"
+],
+"title": "الفرق بين HACCP وISO 22000"
+},
+{
+"id": "p:index.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "نحو منشأة غذائية أكثر جاهزية وثقة",
+"a": "الصفحة الرئيسية: استشاري سلامة الغذاء والجودة للمنشآت الغذائية في مصر، وده ملخص الخدمات والشهادات والكورسات.",
+"url": "https://akram-sabry.github.io/",
+"kw": [],
+"title": "نحو منشأة غذائية أكثر جاهزية وثقة"
+},
+{
+"id": "p:internal-inspection-checklist.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "Checklist التفتيش الداخلي على سلامة الغذاء قبل أي تفتيش رسمي",
+"a": "Checklist جاهزة للتفتيش الداخلي على سلامة الغذاء.",
+"url": "https://akram-sabry.github.io/internal-inspection-checklist.html",
+"kw": [
+"تفتيش داخلي",
+"checklist",
+"شيك ليست",
+"مراجعة داخلية"
+],
+"title": "Checklist التفتيش الداخلي على سلامة الغذاء قبل أي تفتيش رسمي"
+},
+{
+"id": "f:internal-inspection-checklist.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "كل قد إيه أعمل تفتيش داخلي؟",
+"a": "بيعتمد على المخاطر وحجم المنشأة. كتير من المنشآت بتعمله دوريًا وبتزود التكرار في المناطق الأعلى خطورة.",
+"url": "https://akram-sabry.github.io/internal-inspection-checklist.html",
+"kw": [
+"تفتيش داخلي",
+"checklist",
+"شيك ليست",
+"مراجعة داخلية"
+],
+"title": "Checklist التفتيش الداخلي على سلامة الغذاء قبل أي تفتيش رسمي"
+},
+{
+"id": "f:internal-inspection-checklist.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "مين المفروض يعمل التفتيش؟",
+"a": "شخص فاهم العملية ومش مسؤول مباشرة عن المنطقة اللي بيفتشها، لو أمكن.",
+"url": "https://akram-sabry.github.io/internal-inspection-checklist.html",
+"kw": [
+"تفتيش داخلي",
+"checklist",
+"شيك ليست",
+"مراجعة داخلية"
+],
+"title": "Checklist التفتيش الداخلي على سلامة الغذاء قبل أي تفتيش رسمي"
+},
+{
+"id": "f:internal-inspection-checklist.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "أعمل إيه في الملاحظات؟",
+"a": "سجلها، حدد سبب وإجراء تصحيحي ومسؤول وموعد، وتأكد من فعالية الإصلاح.",
+"url": "https://akram-sabry.github.io/internal-inspection-checklist.html",
+"kw": [
+"تفتيش داخلي",
+"checklist",
+"شيك ليست",
+"مراجعة داخلية"
+],
+"title": "Checklist التفتيش الداخلي على سلامة الغذاء قبل أي تفتيش رسمي"
+},
+{
+"id": "p:iso-22000-vs-fssc-22000-vs-brcgs.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS: أنهي شهادة تناسب مصنعك؟",
+"a": "مقارنة بين ISO 22000 وFSSC 22000 وBRCGS: الفرق، مين بيطلب كل واحدة، وإزاي تختار.",
+"url": "https://akram-sabry.github.io/iso-22000-vs-fssc-22000-vs-brcgs.html",
+"kw": [
+"ايزو",
+"ايزو 22000",
+"iso",
+"fssc",
+"brc",
+"brcgs",
+"فرق",
+"مقارنة",
+"شهادة",
+"اختار"
+],
+"title": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS: أنهي شهادة تناسب مصنعك؟"
+},
+{
+"id": "f:iso-22000-vs-fssc-22000-vs-brcgs.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "أبدأ بـ ISO 22000 وبعدين FSSC؟",
+"a": "ينفع في كتير من الحالات لأن FSSC مبني عليه، لكن راجع المتطلبات الإضافية الحالية قبل ما تقرر.",
+"url": "https://akram-sabry.github.io/iso-22000-vs-fssc-22000-vs-brcgs.html",
+"kw": [
+"ايزو",
+"ايزو 22000",
+"iso",
+"fssc",
+"brc",
+"brcgs",
+"فرق",
+"مقارنة",
+"شهادة",
+"اختار"
+],
+"title": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS: أنهي شهادة تناسب مصنعك؟"
+},
+{
+"id": "f:iso-22000-vs-fssc-22000-vs-brcgs.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "عميلي طلب BRCGS، ينفع ISO 22000؟",
+"a": "لو طالب BRCGS تحديدًا، لازم تطبق المعيار ده. اسأل العميل عن المطلوب بالظبط.",
+"url": "https://akram-sabry.github.io/iso-22000-vs-fssc-22000-vs-brcgs.html",
+"kw": [
+"ايزو",
+"ايزو 22000",
+"iso",
+"fssc",
+"brc",
+"brcgs",
+"فرق",
+"مقارنة",
+"شهادة",
+"اختار"
+],
+"title": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS: أنهي شهادة تناسب مصنعك؟"
+},
+{
+"id": "f:iso-22000-vs-fssc-22000-vs-brcgs.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "الشهادة بتضمن إن المنتج آمن؟",
+"a": "الشهادة دليل على نظام مدقق، لكن الأمان بييجي من التطبيق اليومي.",
+"url": "https://akram-sabry.github.io/iso-22000-vs-fssc-22000-vs-brcgs.html",
+"kw": [
+"ايزو",
+"ايزو 22000",
+"iso",
+"fssc",
+"brc",
+"brcgs",
+"فرق",
+"مقارنة",
+"شهادة",
+"اختار"
+],
+"title": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS: أنهي شهادة تناسب مصنعك؟"
+},
+{
+"id": "p:nfsa-facility-registration.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة",
+"a": "تسجيل المنشآت الغذائية في NFSA: الأوراق المطلوبة والأخطاء الشائعة قبل التقديم.",
+"url": "https://akram-sabry.github.io/nfsa-facility-registration.html",
+"kw": [
+"تسجيل",
+"منشأة",
+"اوراق",
+"تقديم",
+"ترخيص",
+"nfsa",
+"registration",
+"license"
+],
+"title": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة"
+},
+{
+"id": "f:nfsa-facility-registration.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "لازم أسجل قبل ما أبدأ التطبيق؟",
+"a": "بيعتمد على نشاطك ومتطلبات الجهة الحالية، فتأكد من المصدر الرسمي.",
+"url": "https://akram-sabry.github.io/nfsa-facility-registration.html",
+"kw": [
+"تسجيل",
+"منشأة",
+"اوراق",
+"تقديم",
+"ترخيص",
+"nfsa",
+"registration",
+"license"
+],
+"title": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة"
+},
+{
+"id": "f:nfsa-facility-registration.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "ممكن حد يقدّم الملف بدالي؟",
+"a": "ممكن بتفويض مناسب حسب إجراءات الجهة، لكن المسؤولية عن صحة البيانات تفضل عليك.",
+"url": "https://akram-sabry.github.io/nfsa-facility-registration.html",
+"kw": [
+"تسجيل",
+"منشأة",
+"اوراق",
+"تقديم",
+"ترخيص",
+"nfsa",
+"registration",
+"license"
+],
+"title": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة"
+},
+{
+"id": "f:nfsa-facility-registration.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "الملف اتأخر، أعمل إيه؟",
+"a": "تابع الطلب رسميًا، وراجع إن كل المستندات مكتملة ومتطابقة.",
+"url": "https://akram-sabry.github.io/nfsa-facility-registration.html",
+"kw": [
+"تسجيل",
+"منشأة",
+"اوراق",
+"تقديم",
+"ترخيص",
+"nfsa",
+"registration",
+"license"
+],
+"title": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة"
+},
+{
+"id": "p:nfsa-inspection-readiness.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "كيف تستعد لتفتيش NFSA؟",
+"a": "الاستعداد لتفتيش NFSA: إيه اللي المفتش بيبص عليه وإزاي تجهز الملف والسجلات.",
+"url": "https://akram-sabry.github.io/nfsa-inspection-readiness.html",
+"kw": [
+"تفتيش",
+"مفتش",
+"استعداد",
+"زيارة",
+"inspection",
+"nfsa",
+"تفتيش مفاجئ"
+],
+"title": "كيف تستعد لتفتيش NFSA؟"
+},
+{
+"id": "p:nfsa-whitelist-guide.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "القائمة البيضاء لهيئة سلامة الغذاء (NFSA): إزاي تستعد خطوة بخطوة",
+"a": "القائمة البيضاء خطوة بخطوة: نظام موثق، سجلات، تدريب، وتفتيش داخلي قبل ما تقدّم.",
+"url": "https://akram-sabry.github.io/nfsa-whitelist-guide.html",
+"kw": [
+"قائمة بيضا",
+"القائمة البيضاء",
+"تاهيل",
+"اعتماد",
+"whitelist",
+"nfsa"
+],
+"title": "القائمة البيضاء لهيئة سلامة الغذاء (NFSA): إزاي تستعد خطوة بخطوة"
+},
+{
+"id": "f:nfsa-whitelist-guide.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل دخول القائمة البيضاء مضمون لو نفذت الخطوات؟",
+"a": "لا. القرار للجهة المختصة. الخطوات دي بترفع جاهزيتك، لكن مفيش استشاري يقدر يضمن نتيجة.",
+"url": "https://akram-sabry.github.io/nfsa-whitelist-guide.html",
+"kw": [
+"قائمة بيضا",
+"القائمة البيضاء",
+"تاهيل",
+"اعتماد",
+"whitelist",
+"nfsa"
+],
+"title": "القائمة البيضاء لهيئة سلامة الغذاء (NFSA): إزاي تستعد خطوة بخطوة"
+},
+{
+"id": "f:nfsa-whitelist-guide.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "أبدأ منين لو منشأتي لسه من غير نظام؟",
+"a": "من تحليل الفجوات والبرامج التمهيدية الأساسية، وبعدها HACCP. الترتيب ده بيوفر وقت وفلوس.",
+"url": "https://akram-sabry.github.io/nfsa-whitelist-guide.html",
+"kw": [
+"قائمة بيضا",
+"القائمة البيضاء",
+"تاهيل",
+"اعتماد",
+"whitelist",
+"nfsa"
+],
+"title": "القائمة البيضاء لهيئة سلامة الغذاء (NFSA): إزاي تستعد خطوة بخطوة"
+},
+{
+"id": "f:nfsa-whitelist-guide.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "ينفع أجهز لوحدي؟",
+"a": "ينفع لو عندك فريق جودة فاهم. لو لأ، مراجعة من خبير بتوفر عليك دورة تصحيح كاملة.",
+"url": "https://akram-sabry.github.io/nfsa-whitelist-guide.html",
+"kw": [
+"قائمة بيضا",
+"القائمة البيضاء",
+"تاهيل",
+"اعتماد",
+"whitelist",
+"nfsa"
+],
+"title": "القائمة البيضاء لهيئة سلامة الغذاء (NFSA): إزاي تستعد خطوة بخطوة"
+},
+{
+"id": "p:portfolio.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "نماذج من سابقة الأعمال",
+"a": "سابقة الأعمال: مشروعات تأهيل وتدريب في مصانع ومطاعم.",
+"url": "https://akram-sabry.github.io/portfolio.html",
+"kw": [
+"سابقة اعمال",
+"مشروعات",
+"portfolio"
+],
+"title": "نماذج من سابقة الأعمال"
+},
+{
+"id": "p:quality-engineering-programs.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "برامج مهندسي الجودة: أدوات على خط الإنتاج",
+"a": "برامج مهندسي الجودة في مصانع الغذاء: Six Sigma وKPIs وSPC.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل فيه شهادة معتمدة؟",
+"a": "شهادة حضور من الجهة المنظمة. مش شهادة نظام إدارة ولا مؤهل مدقق، ولو محتاج مؤهل مدقق فيه برامج مخصصة لذلك.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "البرامج أونلاين ولا حضوري؟",
+"a": "الاتنين ممكنين حسب الاتفاق وعدد المشاركين ومكانهم.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل محتاج خبرة قبل البرنامج؟",
+"a": "يفضل معرفة أساسية بسلامة الغذاء أو الجودة، والبرامج بتتكيف حسب مستوى المجموعة.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "SPC: محتاج كام نقطة قبل ما أرسم لوحة التحكم؟",
+"a": "الحدود بتتبني على بيانات كافية من عملية مستقرة، ومفيش رقم سحري. لو البيانات قليلة أو العملية مش مستقرة، اللوحة هتضللك بدل ما تنبهك.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "المعايرة: إمتى أعاير؟",
+"a": "حسب توصية الصانع، وأهمية القياس، ومعدل استخدام الجهاز. أي جهاز بيأثر على قرار قبول أو رفض لازم يبقى في خطة معايرة بمواعيد ومسؤول.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:5",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "مؤشرات الأداء: كام مؤشر أعرض على الإدارة؟",
+"a": "قليل ومفهوم أفضل من عشرين. الأفضل مؤشرات مرتبطة بالمخاطر والعملاء والتكلفة، ولكل واحد هدف واتجاه ومسؤول، وتُعرض بشكل يتخذ منه قرار لا للعرض فقط.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "f:quality-engineering-programs.html:6",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "المراجعة الإدارية: إيه اللي يتعرض؟",
+"a": "نتائج المراجعات والشكاوى وعدم المطابقة وحالة الإجراءات ومؤشرات الأداء والموارد. المخرج المهم هو القرارات، مش العرض.",
+"url": "https://akram-sabry.github.io/quality-engineering-programs.html",
+"kw": [
+"six sigma",
+"kpi",
+"spc",
+"جودة",
+"احصاء"
+],
+"title": "برامج مهندسي الجودة: أدوات على خط الإنتاج"
+},
+{
+"id": "p:restaurants-food-safety.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش",
+"a": "سلامة الغذاء للمطاعم في مصر: الاشتراطات والاستعداد للتفتيش.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل المطعم ملزم بتطبيق HACCP؟",
+"a": "المطلوب نظام سلامة غذاء قائم على مبادئ تحليل المخاطر بما يناسب نشاط المطعم، وده غير خطة مصنع منقولة. التفاصيل والنصوص الرسمية عند الهيئة القومية لسلامة الغذاء.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل الاشتراطات واحدة لكل الأنشطة؟",
+"a": "لأ. المطعم والكافيه والمخزن والمصنع بيختلفوا في التفاصيل، وبعض الاشتراطات بتتغير حسب نوع المنتج وطريقة التداول.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل أداة التقييم على الموقع تغني عن التفتيش؟",
+"a": "لا. الأداة بتساعدك تراجع نفسك وتطلع قائمة تصحيح، لكنها مش تفتيش رسمي ومش بتصدر أي نتيجة معتمدة.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:3",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "أبدأ منين لو وقتي ضيق؟",
+"a": "من السجلات والممارسات اللي بتتكرر كل يوم: استلام، درجات حرارة، نظافة، وفصل النيء عن المطهو. دي أكتر حاجة بتتسأل عنها وأسرع حاجة تتصلح.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:4",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "ضبط درجات الحرارة: إيه اللي لازم يتسجل؟",
+"a": "الاستلام، والتخزين المبرد والمجمد، والطهي، والتبريد السريع، وإعادة التسخين، والتقديم الساخن والبارد. وسجل بلا إجراء لما القياس يخرج عن الحد مش سجل، ده ورقة.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:5",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "النظافة الشخصية: أهم الحاجات؟",
+"a": "غسل الأيدي في الأوقات الصح وبالطريقة الصحيحة، ملابس وأغطية نظيفة، منع العمل مع مرض أو جرح مكشوف بدون إجراء واضح، وشهادة صحية سارية لكل فرد. الحاجات دي بسيطة وبتتسأل عنها كل تفتيش.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:6",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "التنظيف والتطهير: إزاي أتأكد إنه شغال؟",
+"a": "خطة مكتوبة لكل منطقة ومعدة، وتركيز المادة وزمن التلامس صح، وبعدها تحقق: فحص بصري ومسحات دورية. من غير تحقق النتيجة تخمين، والمدقق بيسأل عن التحقق مش عن شكل المطبخ.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:7",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "مكافحة الحشرات: عقد مع شركة ولا خطة داخلية؟",
+"a": "الأفضل عقد موثق مع شركة متخصصة مع متابعة شهرية وخطة تصحيح، والمهم إن الشهادات والملاحظات والمواد المستخدمة في الملف، وإن الفريق عنده طريقة يبلّغ بيها. الخطة الداخلية لوحدها نادرًا ما تكون كافية.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:8",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "مسببات الحساسية في المطعم: إزاي أتعامل؟",
+"a": "قائمة بمسببات كل طبق، وتدريب الفريق على الأسئلة، ومنع التلوث الخلطي في التحضير، وإفصاح واضح للعميل. طلب العميل الخاص مش رفاهية، ده جزء من المسئولية.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "f:restaurants-food-safety.html:9",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل المطعم محتاج خطة HACCP كاملة؟",
+"a": "محتاج نظام مبني على مبادئ تحليل المخاطر بما يناسب حجم النشاط وقائمة الطعام. مش لازم نفس شكل خطة المصنع، لكن لازم يكون مكتوب ومطبق ومتحقق منه، ومش مجرد ملف على الرف.",
+"url": "https://akram-sabry.github.io/restaurants-food-safety.html",
+"kw": [
+"مطعم",
+"مطاعم",
+"كافيه",
+"restaurant",
+"تفتيش"
+],
+"title": "سلامة الغذاء للمطاعم: الاشتراطات والاستعداد للتفتيش"
+},
+{
+"id": "p:services.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "استشاري سلامة الغذاء والجودة",
+"a": "الخدمات: تأهيل الأنظمة، الاستعداد للتفتيش، المراجعة، والتدريب.",
+"url": "https://akram-sabry.github.io/services.html",
+"kw": [
+"خدمات",
+"اسعار",
+"services",
+"تكلفة"
+],
+"title": "استشاري سلامة الغذاء والجودة"
+},
+{
+"id": "p:standards/fssc-22000-v7.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل FSSC 22000 (V7) التفاعلي (النسخة الكاملة)",
+"a": "مخطط FSSC 22000 الإصدار 7 (مايو 2026) — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/fssc-22000-v7.html",
+"kw": [],
+"title": "دليل FSSC 22000 (V7) التفاعلي (النسخة الكاملة)"
+},
+{
+"id": "p:standards/globalgap-ifa.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل أكرم التفاعلي لـ GLOBALG.A.P. IFA",
+"a": "الضمان المتكامل للمزارع — الفاكهة والخضار — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/globalgap-ifa.html",
+"kw": [],
+"title": "دليل أكرم التفاعلي لـ GLOBALG.A.P. IFA"
+},
+{
+"id": "p:standards/gmp-ghp.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل أكرم التفاعلي لـ GMP وGHP",
+"a": "الممارسات الجيدة للتصنيع والنظافة (برامج المتطلبات الأولية) — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/gmp-ghp.html",
+"kw": [],
+"title": "دليل أكرم التفاعلي لـ GMP وGHP"
+},
+{
+"id": "p:standards/haccp-codex.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل أكرم التفاعلي لـ HACCP والكودكس",
+"a": "المبادئ العامة لنظافة الغذاء ونظام HACCP — الكودكس — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/haccp-codex.html",
+"kw": [],
+"title": "دليل أكرم التفاعلي لـ HACCP والكودكس"
+},
+{
+"id": "p:standards/ifs-food-v8-full.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل IFS Food (الإصدار 8) التفاعلي",
+"a": "IFS Food الإصدار 8 — معيار تدقيق سلامة وجودة المنتج والعملية — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/ifs-food-v8-full.html",
+"kw": [],
+"title": "دليل IFS Food (الإصدار 8) التفاعلي"
+},
+{
+"id": "p:standards/index.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "أدلة المواصفات التفاعلية",
+"a": "أدلة تفاعلية لكل معيار: ISO 22000 وFSSC وBRCGS وHACCP وNFSA وGLOBALG.A.P وغيرها.",
+"url": "https://akram-sabry.github.io/standards/index.html",
+"kw": [
+"معايير",
+"مواصفات",
+"ادلة",
+"standards"
+],
+"title": "أدلة المواصفات التفاعلية"
+},
+{
+"id": "p:standards/iso-14001-2026.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 14001:2026 التفاعلي (نظام الإدارة البيئية)",
+"a": "ISO 14001:2026 — نظم الإدارة البيئية: المتطلبات مع إرشادات الاستخدام — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-14001-2026.html",
+"kw": [],
+"title": "دليل ISO 14001:2026 التفاعلي (نظام الإدارة البيئية)"
+},
+{
+"id": "p:standards/iso-17025-2017.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO/IEC 17025:2017 التفاعلي (اعتماد المختبرات)",
+"a": "ISO/IEC 17025:2017 — المتطلبات العامة لكفاءة مختبرات الاختبار والمعايرة — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-17025-2017.html",
+"kw": [],
+"title": "دليل ISO/IEC 17025:2017 التفاعلي (اعتماد المختبرات)"
+},
+{
+"id": "p:standards/iso-19011-2026.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 19011:2026 التفاعلي",
+"a": "ISO 19011:2026 — إرشادات تدقيق أنظمة الإدارة — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-19011-2026.html",
+"kw": [],
+"title": "دليل ISO 19011:2026 التفاعلي"
+},
+{
+"id": "p:standards/iso-22000-2018.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 22000:2018 التفاعلي (النسخة الكاملة)",
+"a": "ISO 22000:2018 أنظمة إدارة سلامة الغذاء: متطلبات أي منظمة في سلسلة الغذاء — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-22000-2018.html",
+"kw": [],
+"title": "دليل ISO 22000:2018 التفاعلي (النسخة الكاملة)"
+},
+{
+"id": "p:standards/iso-22002-1-2025.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 22002-1:2025 التفاعلي (برامج المتطلبات الأولية لتصنيع الغذاء)",
+"a": "ISO 22002-1:2025 — برامج المتطلبات الأولية لتصنيع الغذاء (الجزء 1، يُستخدم مع الجزء 100) — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-22002-1-2025.html",
+"kw": [],
+"title": "دليل ISO 22002-1:2025 التفاعلي (برامج المتطلبات الأولية لتصنيع الغذاء)"
+},
+{
+"id": "p:standards/iso-22002-4.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 22002-4 التفاعلي (تغليف الأغذية)",
+"a": "البرامج الأساسية لتصنيع تغليف الأغذية — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-22002-4.html",
+"kw": [],
+"title": "دليل ISO 22002-4 التفاعلي (تغليف الأغذية)"
+},
+{
+"id": "p:standards/iso-22005.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 22005 التفاعلي (التتبع)",
+"a": "دليل ISO 22005 التفاعلي: التتبع في سلسلة الغذاء.",
+"url": "https://akram-sabry.github.io/standards/iso-22005.html",
+"kw": [
+"تتبع",
+"استدعاء",
+"traceability",
+"recall",
+"22005"
+],
+"title": "دليل ISO 22005 التفاعلي (التتبع)"
+},
+{
+"id": "p:standards/iso-27001-2022.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO/IEC 27001:2022 التفاعلي",
+"a": "ISO/IEC 27001:2022 مع التعديل 1:2024 — أنظمة إدارة أمن المعلومات — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-27001-2022.html",
+"kw": [],
+"title": "دليل ISO/IEC 27001:2022 التفاعلي"
+},
+{
+"id": "p:standards/iso-31000-2018.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 31000:2018 التفاعلي لإدارة المخاطر",
+"a": "ISO 31000:2018 — إدارة المخاطر: إرشادات — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-31000-2018.html",
+"kw": [],
+"title": "دليل ISO 31000:2018 التفاعلي لإدارة المخاطر"
+},
+{
+"id": "p:standards/iso-45001-2018.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 45001:2018 التفاعلي (الصحة والسلامة المهنية)",
+"a": "ISO 45001:2018 مع التعديل 1:2024 — نظم إدارة الصحة والسلامة المهنية — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-45001-2018.html",
+"kw": [],
+"title": "دليل ISO 45001:2018 التفاعلي (الصحة والسلامة المهنية)"
+},
+{
+"id": "p:standards/iso-9001-2026.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل ISO 9001:2026 التفاعلي (النسخة الكاملة)",
+"a": "ISO 9001:2026 أنظمة إدارة الجودة: المتطلبات — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/iso-9001-2026.html",
+"kw": [],
+"title": "دليل ISO 9001:2026 التفاعلي (النسخة الكاملة)"
+},
+{
+"id": "p:standards/nfsa-assessment.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "قوائم فحص الهيئة القومية لسلامة الغذاء",
+"a": "تقييم هيئة سلامة الغذاء، دليل تفاعلي.",
+"url": "https://akram-sabry.github.io/standards/nfsa-assessment.html",
+"kw": [],
+"title": "قوائم فحص الهيئة القومية لسلامة الغذاء"
+},
+{
+"id": "p:standards/nfsa-white-list.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل القائمة البيضاء لمصانع الأغذية (NFSA) التفاعلي (النسخة الكاملة)",
+"a": "دليل القائمة البيضاء لمصانع الأغذية (NFSA) التفاعلي.",
+"url": "https://akram-sabry.github.io/standards/nfsa-white-list.html",
+"kw": [],
+"title": "دليل القائمة البيضاء لمصانع الأغذية (NFSA) التفاعلي (النسخة الكاملة)"
+},
+{
+"id": "p:standards/rainforest-alliance-2020.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل أكرم التفاعلي لمعيار Rainforest Alliance 2020",
+"a": "معيار الزراعة المستدامة 2020 — متطلبات المزارع — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/rainforest-alliance-2020.html",
+"kw": [],
+"title": "دليل أكرم التفاعلي لمعيار Rainforest Alliance 2020"
+},
+{
+"id": "p:standards/sqf-food-manufacturing-ed10.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل أكرم التفاعلي لكود SQF للتصنيع (الإصدار 10)",
+"a": "كود SQF لسلامة الغذاء: التصنيع، الإصدار 10 — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/sqf-food-manufacturing-ed10.html",
+"kw": [],
+"title": "دليل أكرم التفاعلي لكود SQF للتصنيع (الإصدار 10)"
+},
+{
+"id": "p:standards/sqf-food-manufacturing-ed9.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "دليل أكرم التفاعلي لكود SQF للتصنيع (الإصدار 9)",
+"a": "كود SQF لسلامة الغذاء: التصنيع، الإصدار 9 — دليل تفاعلي عملي من إعداد م. أكرم صبري",
+"url": "https://akram-sabry.github.io/standards/sqf-food-manufacturing-ed9.html",
+"kw": [],
+"title": "دليل أكرم التفاعلي لكود SQF للتصنيع (الإصدار 9)"
+},
+{
+"id": "p:standards/tools/index.html",
+"lang": "ar",
+"kind": "page",
+"topic": "std",
+"q": "أدوات الجودة",
+"a": "أدوات الجودة المجانية.",
+"url": "https://akram-sabry.github.io/standards/tools/index.html",
+"kw": [],
+"title": "أدوات الجودة"
+},
+{
+"id": "p:testimonials.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "انطباعات من التدريب والتعاون المهني",
+"a": "آراء عملاء ومتدربين في التدريب والاستشارات.",
+"url": "https://akram-sabry.github.io/testimonials.html",
+"kw": [
+"اراء",
+"تقييمات",
+"testimonials"
+],
+"title": "انطباعات من التدريب والتعاون المهني"
+},
+{
+"id": "p:tools.html",
+"lang": "ar",
+"kind": "page",
+"topic": "tool",
+"q": "أدوات تعمل على جهازك",
+"a": "٢٨ أداة مجانية لسلامة الغذاء والجودة تعمل على جهازك من غير تحميل.",
+"url": "https://akram-sabry.github.io/tools.html",
+"kw": [
+"ادوات",
+"حاسبة",
+"tools",
+"capa",
+"باريتو",
+"مجاني"
+],
+"title": "أدوات تعمل على جهازك"
+},
+{
+"id": "p:training.html",
+"lang": "ar",
+"kind": "page",
+"topic": "train",
+"q": "برامج عملية في الجودة وسلامة الغذاء",
+"a": "التدريب: كورسات وامتحانات في HACCP وISO والجودة، لمصانع وشركات وأفراد.",
+"url": "https://akram-sabry.github.io/training.html",
+"kw": [
+"تدريب",
+"كورس",
+"دورة",
+"امتحان",
+"training",
+"course"
+],
+"title": "برامج عملية في الجودة وسلامة الغذاء"
+},
+{
+"id": "p:what-is-haccp.html",
+"lang": "ar",
+"kind": "page",
+"topic": "cert",
+"q": "إيه هو نظام الهاسب (HACCP)؟",
+"a": "الهاسب ببساطة: ٧ مبادئ ونقاط التحكم الحرجة، لأي حد شغال في الأكل.",
+"url": "https://akram-sabry.github.io/what-is-haccp.html",
+"kw": [
+"هاسب",
+"haccp",
+"مبادئ",
+"نقاط تحكم",
+"ccp",
+"تحليل مخاطر"
+],
+"title": "إيه هو نظام الهاسب (HACCP)؟"
+},
+{
+"id": "f:what-is-haccp.html:0",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل الهاسب مطلوب في مصر؟",
+"a": "أي منشأة غذائية تستهدف التصدير أو الانضمام للقائمة البيضاء لهيئة سلامة الغذاء تحتاج نظام سلامة موثق، والهاسب هو الإطار الأشهر عالميًا لذلك. والأهم من الورق أن النظام يكون مطبق فعلًا على الخط.",
+"url": "https://akram-sabry.github.io/what-is-haccp.html",
+"kw": [
+"هاسب",
+"haccp",
+"مبادئ",
+"نقاط تحكم",
+"ccp",
+"تحليل مخاطر"
+],
+"title": "إيه هو نظام الهاسب (HACCP)؟"
+},
+{
+"id": "f:what-is-haccp.html:1",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "إيه الفرق بين نقطة تحكم عادية ونقطة حرجة CCP؟",
+"a": "نقطة التحكم الحرجة هي الخطوة التي لو خرجت عن السيطرة يصل الخطر للمستهلك مباشرة، مثل المعاملة الحرارية. غيرها نقاط مهمة لكن ليست حرجة، ولذلك تُدار ضمن البرامج التمهيدية.",
+"url": "https://akram-sabry.github.io/what-is-haccp.html",
+"kw": [
+"هاسب",
+"haccp",
+"مبادئ",
+"نقاط تحكم",
+"ccp",
+"تحليل مخاطر"
+],
+"title": "إيه هو نظام الهاسب (HACCP)؟"
+},
+{
+"id": "f:what-is-haccp.html:2",
+"lang": "ar",
+"kind": "faq",
+"topic": "cert",
+"q": "هل ينفع أطبق الهاسب من غير استشاري؟",
+"a": "ممكن تبدأ بنفسك لو فهمت المبادئ السبعة، لكن تحليل المخاطر وتحديد النقاط الحرجة والحدود الحرجة يحتاج خبرة عملية؛ خطأ في نقطة حرجة واحدة يجعل النظام كله بلا قيمة.",
+"url": "https://akram-sabry.github.io/what-is-haccp.html",
+"kw": [
+"هاسب",
+"haccp",
+"مبادئ",
+"نقاط تحكم",
+"ccp",
+"تحليل مخاطر"
+],
+"title": "إيه هو نظام الهاسب (HACCP)؟"
+},
+{
+"id": "v:verify-ar",
+"lang": "ar",
+"kind": "page",
+"topic": "verify",
+"q": "التحقق من شهادة تدريب برقم الشهادة",
+"a": "شهادات خطوة التدريبية بتتحقق من صفحة التحقق برقم الشهادة.",
+"url": "https://akram-sabry.github.io/certificate-verification/index.html",
+"kw": [
+"تحقق",
+"شهادة",
+"رقم الشهادة",
+"verify"
+],
+"title": "التحقق من شهادة تدريب"
+},
+{
+"id": "v:verify-en",
+"lang": "en",
+"kind": "page",
+"topic": "verify",
+"q": "verify a training certificate by its number",
+"a": "Khatwa training certificates are verified on the verification page with the certificate number.",
+"url": "https://akram-sabry.github.io/certificate-verification/index.html",
+"kw": [
+"verify",
+"certificate",
+"certificate number",
+"training"
+],
+"title": "Verify a training certificate"
+},
+{
+"id": "m:1",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "اشتراطات هيئة سلامة الغذاء للمصانع والمطاعم والمخازن",
+"a": "المتطلبات نفسها بتختلف حسب نوع المنشأة، فالأضمن ترجع للنص الرسمي. اللي عندي دلوقتي دليل الاستعداد للتفتيش وده بيغطي أهم النقاط اللي المفتش بيبص عليها.",
+"url": "https://akram-sabry.github.io/nfsa-inspection-readiness.html",
+"kw": [],
+"title": "كيف تستعد لتفتيش NFSA؟"
+},
+{
+"id": "m:2",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "كم تكلفة شهادة ISO 22000 أو شهادة الأيزو في مصر",
+"a": "التكلفة بتتحدد من جهة المنح المعتمدة وحجم المنشأة، مش رقم ثابت. مفيش صفحة في الموقع فيها تسعيرة، وأحسن حاجة تسأل المهندس أكرم مباشرة.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:3",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS",
+"a": "في صفحة مقارنة كاملة بين التلاتة: الفرق، مين بيطلب كل واحدة، وإزاي تختار.",
+"url": "https://akram-sabry.github.io/iso-22000-vs-fssc-22000-vs-brcgs.html",
+"kw": [],
+"title": "الفرق بين ISO 22000 وFSSC 22000 وBRCGS: أنهي شهادة تناسب مصنعك؟"
+},
+{
+"id": "m:4",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إزاي أسجل منشأة أو أقدم في هيئة سلامة الغذاء",
+"a": "خطوات التسجيل والأوراق والأخطاء الشائعة موجودة في الصفحة دي.",
+"url": "https://akram-sabry.github.io/nfsa-facility-registration.html",
+"kw": [],
+"title": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة"
+},
+{
+"id": "m:5",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إزاي أدخل القائمة البيضاء",
+"a": "الدليل خطوة بخطوة موجود: النظام الموثق، السجلات، التدريب، والتفتيش الداخلي قبل التقديم.",
+"url": "https://akram-sabry.github.io/nfsa-whitelist-guide.html",
+"kw": [],
+"title": "القائمة البيضاء لهيئة سلامة الغذاء (NFSA): إزاي تستعد خطوة بخطوة"
+},
+{
+"id": "m:6",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إزاي أستعد لتفتيش NFSA",
+"a": "دليل الاستعداد للتفتيش بيشرح المفتش بيبص على إيه وإزاي تجهز الملف.",
+"url": "https://akram-sabry.github.io/nfsa-inspection-readiness.html",
+"kw": [],
+"title": "كيف تستعد لتفتيش NFSA؟"
+},
+{
+"id": "m:7",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "شروط ترخيص مصنع غذائي والأوراق المطلوبة",
+"a": "صفحة التسجيل بتغطي جزء من الأوراق. الشروط الرسمية للترخيص بترجع لهيئة سلامة الغذاء، والأفضل تسأل المهندس أكرم عن حالتك.",
+"url": "https://akram-sabry.github.io/nfsa-facility-registration.html",
+"kw": [],
+"title": "تسجيل المنشآت الغذائية في NFSA: الأوراق والأخطاء الشائعة"
+},
+{
+"id": "m:8",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "هل تسجيل NFSA أو الشهادة إلزامي",
+"a": "في صفحة الشهادات بتشرح مين بيطلب كل شهادة. الإلزام نفسه بيرجع للنص الرسمي، فالأفضل تسأل المهندس أكرم.",
+"url": "https://akram-sabry.github.io/food-safety-certificates.html",
+"kw": [],
+"title": "شهادة سلامة الغذاء: أي شهادة تحتاجها فعلًا؟"
+},
+{
+"id": "m:9",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إزاي أحصل على شهادة HACCP أو شهادة سلامة الغذاء لنفسي",
+"a": "لو تقصد شهادة تدريب شخصية، صفحة كورس HACCP فيها المحاور والمواعيد.",
+"url": "https://akram-sabry.github.io/courses/haccp.html",
+"kw": [],
+"title": "نظام تحليل المخاطر ونقاط التحكم الحرجة (HACCP)"
+},
+{
+"id": "m:10",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "الشهادة أو تطبيق النظام بياخد وقت قد إيه",
+"a": "المدة بتختلف حسب حجم المنشأة ونظامها الحالي. مفيش رقم ثابت في الموقع، وأحسن حاجة تسأل المهندس أكرم عن حالتك.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:11",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "شروط تصدير المواد الغذائية وشهادة الصلاحية",
+"a": "مفيش صفحة في الموقع لشروط التصدير لحد الآن. دي أسئلة بترجع لهيئة سلامة الغذاء، والمهندس أكرم بيجاوب عليها مباشرة.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:12",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "هل BRCGS إلزامية للتصدير لأوروبا",
+"a": "صفحة الاستعداد لـ BRCGS بتشرح المتطلبات. أما الإلزام حسب السوق المستورد فبترجع لجهة الاستيراد، والأفضل تسأل المهندس أكرم.",
+"url": "https://akram-sabry.github.io/brcgs-readiness.html",
+"kw": [],
+"title": "الاستعداد لتدقيق BRCGS: من أين تبدأ وما الذي يطلبه المدقق"
+},
+{
+"id": "m:13",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "شروط شهادة الحلال وخطوات استخراجها",
+"a": "مفيش صفحة عن الحلال لحد الآن. الشروط بترجع لجهة منح علامة حلال، والمهندس أكرم بيشتغل في ده وبيقدر يوجهك.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:14",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إزاي أتأكد إن جهة الشهادة معتمدة فعلًا",
+"a": "مفيش صفحة مخصصة للتحقق من الجهات المانحة. التحقق بيتم من سجلات المجلس الوطني للاعتماد، والمهندس أكرم بيقدر يقولك الجهة معتمدة ولا لأ.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:15",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "الفرق بين HACCP وISO 22000",
+"a": "في صفحة شرح عملي للفرق بين الاتنين وإمتى تحتاج كل واحد.",
+"url": "https://akram-sabry.github.io/haccp-vs-iso-22000.html",
+"kw": [],
+"title": "الفرق بين HACCP وISO 22000"
+},
+{
+"id": "m:16",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "مبادئ HACCP السبعة",
+"a": "الصفحة دي بتشرح المبادئ السبعة ببساطة.",
+"url": "https://akram-sabry.github.io/what-is-haccp.html",
+"kw": [],
+"title": "إيه هو نظام الهاسب (HACCP)؟"
+},
+{
+"id": "m:17",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "أنواع المخاطر في سلامة الغذاء",
+"a": "بيولوجي وكيميائي وفيزيائي، بتفصيل في الصفحة دي.",
+"url": "https://akram-sabry.github.io/food-safety-hazards.html",
+"kw": [],
+"title": "أنواع المخاطر في سلامة الغذاء: بيولوجي وكيميائي وفيزيائي"
+},
+{
+"id": "m:18",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "كام نقطة تحكم حرجة المفروض تكون عندي",
+"a": "عدد النقاط الحرجة بيتحدد من تحليل المخاطر مش من رقم ثابت، والصفحة دي بتشرح إزاي تطلعها.",
+"url": "https://akram-sabry.github.io/haccp-small-factory.html",
+"kw": [],
+"title": "بناء نظام HACCP لمصنع صغير من الصفر"
+},
+{
+"id": "m:19",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إيه الفرق بين التتبع والاستدعاء",
+"a": "دليل ISO 22005 التفاعلي بيشرح التتبع. الاستدعاء إجراء بيتبني على التتبع، والأفضل تسأل المهندس أكرم لو محتاج تطبيقه في مصنعك.",
+"url": "https://akram-sabry.github.io/standards/iso-22005.html",
+"kw": [],
+"title": "دليل ISO 22005 التفاعلي (التتبع)"
+},
+{
+"id": "m:20",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إيه اللي لازم يتكتب عن مسببات الحساسية",
+"a": "مفيش صفحة عن مسببات الحساسية لحد الآن. المتطلبات بترجع للنص الرسمي، والمهندس أكرم بيجاوب عليها مباشرة.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:21",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "هل التنظيف والتطهير نفس الحاجة",
+"a": "مفيش صفحة مخصصة لسه، بس الفرق بين التنظيف والتطهير بييجي في كورس PRPs. تسأل المهندس أكرم لو محتاج تفصيل لمنشأتك.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:22",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "إزاي أدخل مجال الجودة وسلامة الغذاء كخريج",
+"a": "مفيش مقال مخصص للخريجين لسه. الكورسات بتاعة PRPs وHACCP هي أسرع بداية، والمهندس أكرم بيوجه الخريجين في ده.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:23",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "التخصص له مستقبل؟ والرواتب؟",
+"a": "مفيش صفحة عن الرواتب والمستقبل. المهندس أكرم بيرد على الأسئلة دي مباشرة من خبرته.",
+"url": null,
+"kw": [],
+"title": ""
+},
+{
+"id": "m:24",
+"lang": "ar",
+"kind": "market",
+"topic": "cert",
+"q": "فين ألاقي دورات سلامة الغذاء في مصر",
+"a": "صفحة الكورسات فيها البرامج والمواعيد، وفي كورسات أونلاين كمان.",
+"url": "https://akram-sabry.github.io/courses/index.html",
+"kw": [],
+"title": "كورسات جودة وسلامة الغذاء"
+},
+{
+"id": "v:price-ar",
+"lang": "ar",
+"kind": "market",
+"topic": "consult",
+"q": "سعر أو تكلفة الاستشارة والخدمات",
+"a": "مفيش أسعار معلنة على الموقع. التكلفة بتتحدد حسب حجم المنشأة ونطاق الشغل، والمهندس أكرم بيرد على السؤال ده مباشرة.",
+"url": null,
+"kw": [
+"سعر",
+"تكلفة",
+"اسعار",
+"فلوس",
+"consulting",
+"price"
+],
+"title": ""
+},
+{
+"id": "v:price-en",
+"lang": "en",
+"kind": "market",
+"topic": "consult",
+"q": "price or cost of consulting and services",
+"a": "No prices are published on the site. Cost depends on the size of the facility and the scope of work, and Eng. Akram answers that question directly.",
+"url": null,
+"kw": [
+"price",
+"cost",
+"fees",
+"consulting"
+],
+"title": ""
+}
+]
+}
