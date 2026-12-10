@@ -727,6 +727,23 @@
         lift = Math.max(lift, Math.round(window.innerHeight - r.top) + 10);
       }
     } catch (e) {}
+    // Pages can mark a block in the bottom corner with data-sa-lift (the home
+    // hero's button row). On a phone the launcher and the teaser take that
+    // corner, so lift both of them clear of it instead of sitting on the buttons.
+    try {
+      if (window.matchMedia && window.matchMedia('(max-width:560px)').matches) {
+        var marked = document.querySelectorAll('[data-sa-lift]');
+        for (var j = 0; j < marked.length; j++) {
+          var m = marked[j];
+          if (m.closest && m.closest('.sa-panel, .sa-teaser, .sa-btn')) continue;
+          var mr = m.getBoundingClientRect();
+          if (!mr.width || !mr.height) continue;
+          if (mr.top < 0 || mr.bottom > window.innerHeight) continue;
+          if (mr.bottom < window.innerHeight - 200) continue;
+          lift = Math.max(lift, Math.round(window.innerHeight - mr.top) - 6);
+        }
+      }
+    } catch (e) {}
     document.documentElement.style.setProperty('--sa-lift', lift + 'px');
   }
 
@@ -768,3 +785,4 @@
 
 /* visitor measurement: counter.dev, no cookies */
 try{if(!document.querySelector('script[data-counter]')){var _c=document.createElement('script');_c.src='https://cdn.counter.dev/script.js';_c.async=true;_c.setAttribute('data-counter','1');_c.setAttribute('data-id','1782c809-aca2-46c3-b290-da460298846b');_c.setAttribute('data-utcoffset','2');document.head.appendChild(_c);}}catch(e){}
+
