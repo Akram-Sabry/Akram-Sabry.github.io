@@ -130,7 +130,28 @@ footer{color:rgba(23,37,43,.72)}
 .sheet .accp a.sub{padding-inline-start:26px;font-weight:500;color:rgba(244,241,234,.92)}
 .sheet .grp.acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
-<style>.form-card{margin-top:26px;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:clamp(20px,2.6vw,30px)}.form-card h2{margin:0 0 6px;font-size:clamp(17px,1.5vw,21px)}.form-card form{display:grid;gap:14px;margin-top:14px}.form-card label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#17252b}.form-card input,.form-card select,.form-card textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--hair);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:#17252b}.form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:2px solid rgba(11,93,79,.35);outline-offset:1px}.form-card .btn{justify-self:start;cursor:pointer;border:0}</style></head>
+<style>.form-card{margin-top:26px;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:clamp(20px,2.6vw,30px)}.form-card h2{margin:0 0 6px;font-size:clamp(17px,1.5vw,21px)}.form-card form{display:grid;gap:14px;margin-top:14px}.form-card label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#17252b}.form-card input,.form-card select,.form-card textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--hair);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:#17252b}.form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:2px solid rgba(11,93,79,.35);outline-offset:1px}.form-card input,.form-card select,.form-card textarea{font-size:16px}
+.form-card .row{display:flex;flex-wrap:wrap;gap:10px}
+.form-card .btn{justify-self:start;cursor:pointer;border:0}
+.form-card .btn-alt{background:transparent;color:#17252b;border:1px solid rgba(23,37,43,.28)}
+.form-card .hint{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6879}
+.khform{margin-top:26px;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:clamp(20px,2.6vw,30px)}
+.khform h2{margin:0 0 6px;font-size:clamp(17px,1.5vw,21px)}
+.khform p.note{margin:0 0 14px;font-size:13px;line-height:1.7;color:#5b6879}
+.khform form{display:grid;gap:14px;margin-top:14px}
+.khform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#17252b}
+.khform input,.khform select,.khform textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--hair);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#17252b}
+.khform input:focus,.khform select:focus,.khform textarea:focus{outline:2px solid rgba(11,93,79,.35);outline-offset:1px}
+.khform .row{display:flex;flex-wrap:wrap;gap:10px}
+.khform .btn{justify-self:start;cursor:pointer;border:0}
+.khform .btn-alt{background:transparent;color:#17252b;border:1px solid rgba(23,37,43,.28)}
+.khform .hint{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6879}
+
+.lang a,.lang button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px}
+</style><link rel="stylesheet" href="/assets/site-nav.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "تواصل", "url": "https://akram-sabry.github.io/contact.html", "inLanguage": "ar", "mainEntity": {"@id": "https://akram-sabry.github.io/#person"}, "isPartOf": {"@type": "WebSite", "name": "أكرم صبري", "url": "https://akram-sabry.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://akram-sabry.github.io/"}, {"@type": "ListItem", "position": 2, "name": "تواصل", "item": "https://akram-sabry.github.io/contact.html"}]}</script>
+</head>
 <body>
 <header>
   <a class="brand" href="/">م. أكرم صبري<span>.</span></a>
@@ -167,8 +188,8 @@ footer{color:rgba(23,37,43,.72)}
 <label>نوع النشاط<select name="نوع النشاط" required><option value="">اختر</option><option>مصنع أغذية</option><option>مطعم أو كافيه</option><option>تدريب وامتحانات</option><option>أخرى</option></select></label>
 <label>المحافظة أو المدينة<input type="text" name="المحافظة"></label>
 <label>تفاصيل الطلب<textarea name="التفاصيل" rows="5" required></textarea></label>
-<button class="btn" type="submit">إرسال الطلب</button>
-<p class="note">بياناتك تُستخدم لمراجعة طلبك فقط، ومش بتظهر على الموقع. ولو الإرسال ما اشتغلش، كلّمني على واتساب.</p>
+<div class="row"><button class="btn" type="submit" value="wa">إرسال على واتساب</button><button class="btn btn-alt" type="submit" value="email">إرسال على الإيميل</button></div>
+<p class="hint">بياناتك تُستخدم لمراجعة طلبك فقط، ومش بتظهر على الموقع. لو إنت على جهاز مفيهوش واتساب، اختار «إرسال على الإيميل» وهيتبعت من بريدك.</p>
 </form>
 <script>
 (function(){var f=document.getElementById('wa-request');if(!f)return;
@@ -177,14 +198,17 @@ var names=['الاسم','رقم التواصل','نوع النشاط','المح�
 var labels={'الاسم':'الاسم','رقم التواصل':'رقم الموبايل أو واتساب','نوع النشاط':'نوع النشاط','المحافظة':'المحافظة أو المدينة','التفاصيل':'تفاصيل الطلب'};
 var lines=['طلب من الموقع'];
 for(var i=0;i<names.length;i++){var el=f.elements[names[i]];var v=(el&&el.value||'').trim();if(v)lines.push(labels[names[i]]+': '+v);}
+var how=(e.submitter&&e.submitter.value)||'wa';
+if(how==='email'){
+var body=lines.slice(1).join('\n');
+window.location.href='mailto:akramsabry257@gmail.com?subject='+encodeURIComponent('طلب من الموقع')+'&body='+encodeURIComponent(body);
+return;}
 var url='https://wa.me/201155780461?text='+encodeURIComponent(lines.join('\n'));
 var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(e){}}else{window.location.href=url;}});
 })();
 </script></section><div class="cta-band"><p>للاستفسار عن استشارة أو دورة، أرسل نبذة عن النشاط أو البرنامج المطلوب.</p><a class="btn" href="https://wa.me/201155780461">ابدأ المحادثة</a></div>
   </div>
-  <div class="footlinks" style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:.86rem;padding:20px clamp(18px,4vw,54px) 0;margin-top:24px;border-top:1px solid var(--hair)"><a href="/services.html">الخدمات والاستشارات</a><a href="/courses/">الدورات التدريبية</a><a href="/food-safety-updates.html">مقالات سلامة الغذاء</a><a href="/questions.html">أسئلة المصانع والمطاعم</a><a href="/standards/">أدلة المواصفات</a><a href="/standards/tools/">أدوات الجودة</a><a href="/certificate-verification/">التحقق من شهادة</a><a href="https://www.linkedin.com/company/khatwa-food-safety/" target="_blank" rel="noopener" aria-label="صفحة خطوة لسلامة الغذاء على لينكدإن (تفتح في تبويب جديد)">لينكدإن</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" target="_blank" rel="noopener" aria-label="جروب خطوة على واتساب (يفتح في تبويب جديد)">واتساب خطوة</a></div>
-<footer><span>م. أكرم صبري — استشاري سلامة الغذاء والجودة</span><span>akram-sabry.github.io · 01155780461</span></footer>
-</main>
+  </main>
 <script>
 (function(){
   var mb=document.getElementById('menubtn'),sheet=document.getElementById('sheet');
@@ -198,4 +222,11 @@ var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(e){}}else{window.
 })();
 </script>
 <script src="/assets/assistant/assistant.js" defer></script>
+<footer class="khfoot"><div class="khfoot-in">
+<p class="khfoot-brand">م. أكرم صبري <span>&middot;</span> استشاري سلامة الغذاء والجودة</p>
+<nav class="khfoot-links" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/consulting.html">استشارات المنشآت</a><a href="/portfolio.html">سابقة الأعمال</a><a href="/training.html">التدريب والامتحانات</a><a href="/experience.html">الخبرات</a><a href="/testimonials.html">آراء العملاء</a><a href="/tools.html">أدوات الجودة</a><a href="/standards/">أدلة المواصفات</a><a href="/food-safety-updates.html">مقالات سلامة الغذاء</a><a href="/questions.html">أسئلة المصانع والمطاعم</a><a href="/certificate-verification/">التحقق من شهادة</a><a href="/contact.html">تواصل</a></nav>
+<div class="khfoot-meta"><a href="tel:+201155780461">+20 115 578 0461</a><a href="mailto:akramsabry257@gmail.com">akramsabry257@gmail.com</a><a href="https://www.linkedin.com/in/eng-akram-sabry-a543a3239/" target="_blank" rel="noopener">LinkedIn</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" target="_blank" rel="noopener">واتساب خطوة</a></div>
+<p class="khfoot-c">&copy; م. أكرم صبري &mdash; استشاري سلامة الغذاء والجودة</p>
+</div></footer>
+<script src="/assets/site-nav.js" defer></script>
 </body></html>

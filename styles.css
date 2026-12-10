@@ -571,3 +571,5 @@ body.drawer-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .site-header .nav-links, .drawer-backdrop { transition: none; } }
 @media (max-width: 480px) { html[lang="en"] .site-header .brand span { display: none; } html[lang="en"] .site-header .nav-cta { font-size: 12px; padding-inline: 12px; } }
 .site-header { z-index: 1003; }
+.course-facts{display:block;margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--cream);font-size:.95em;line-height:1.8}
+.course-facts strong{color:#0E2A47}

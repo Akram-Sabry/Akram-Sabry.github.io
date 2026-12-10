@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Get in touch about food safety consulting, HACCP training and exams: phone, WhatsApp, email and LinkedIn.">
 <meta name="twitter:image" content="https://akram-sabry.github.io/assets/social/akram-social.jpg">
 <meta name="theme-color" content="#0b1416">
-<title>Contact | Food safety consulting, training and exams — Akram Sabry</title>
+<title>Contact | Food safety consulting and training — Akram Sabry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -75,6 +75,22 @@ h2.sec{margin:0 0 8px;font-size:clamp(20px,2vw,27px);line-height:1.3;font-weight
 p.lead{margin:0 0 26px;max-width:60ch;font-size:clamp(13.5px,1.05vw,15px);line-height:1.85;color:rgba(23,37,43,.7)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,22px)}
 .grid.three{grid-template-columns:repeat(3,1fr)}
+.form-card input,.form-card select,.form-card textarea{font-size:16px}
+.form-card .row{display:flex;flex-wrap:wrap;gap:10px}
+.form-card .btn{justify-self:start;cursor:pointer;border:0}
+.form-card .btn-alt{background:transparent;color:#17252b;border:1px solid rgba(23,37,43,.28)}
+.form-card .hint{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6879}
+.khform{margin-top:26px;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:clamp(20px,2.6vw,30px)}
+.khform h2{margin:0 0 6px;font-size:clamp(17px,1.5vw,21px)}
+.khform p.note{margin:0 0 14px;font-size:13px;line-height:1.7;color:#5b6879}
+.khform form{display:grid;gap:14px;margin-top:14px}
+.khform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#17252b}
+.khform input,.khform select,.khform textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--hair);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#17252b}
+.khform input:focus,.khform select:focus,.khform textarea:focus{outline:2px solid rgba(11,93,79,.35);outline-offset:1px}
+.khform .row{display:flex;flex-wrap:wrap;gap:10px}
+.khform .btn{justify-self:start;cursor:pointer;border:0}
+.khform .btn-alt{background:transparent;color:#17252b;border:1px solid rgba(23,37,43,.28)}
+.khform .hint{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6879}
 .card{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(18px,2vw,26px);
   box-shadow:0 1px 0 rgba(23,37,43,.04),0 18px 40px -28px rgba(23,37,43,.45);transition:transform .45s cubic-bezier(.2,.7,.3,1),box-shadow .45s}
 .card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(23,37,43,.05),0 26px 60px -30px rgba(23,37,43,.5)}
@@ -129,7 +145,10 @@ footer{color:rgba(23,37,43,.72)}
 .sheet .accp[hidden]{display:none}
 .sheet .accp a.sub{padding-inline-start:26px;font-weight:500;color:rgba(244,241,234,.92)}
 .sheet .grp.acc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.lang a,.lang button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px}
 </style>
+<link rel="stylesheet" href="/assets/site-nav.css">
 </head>
 <body>
 <header>
@@ -160,11 +179,31 @@ footer{color:rgba(23,37,43,.72)}
 <article class="card"><div class="tag">WhatsApp</div><h3><a href="https://wa.me/201155780461" style="text-decoration:none">Message on WhatsApp</a></h3><p>Send the details of your operation or the program you need.</p></article>
 <article class="card"><div class="tag">Email</div><h3><a href="mailto:akramsabry257@gmail.com" style="text-decoration:none">akramsabry257@gmail.com</a></h3><p>For written enquiries and quote requests.</p></article>
 <article class="card"><div class="tag">LinkedIn</div><h3><a href="https://www.linkedin.com/in/eng-akram-sabry-a543a3239/" target="_blank" rel="noopener" style="text-decoration:none">Eng. Akram Sabry</a></h3><p>Professional profile and experience.</p></article><article class="card"><div class="tag">Khatwa page</div><h3><a href="https://www.linkedin.com/company/khatwa-food-safety/" target="_blank" rel="noopener" style="text-decoration:none">Khatwa Food Safety</a></h3><p>The company page: updates and posts.</p></article><article class="card"><div class="tag">WhatsApp group</div><h3><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" target="_blank" rel="noopener" style="text-decoration:none">Khatwa on WhatsApp</a></h3><p>The Khatwa group on WhatsApp: updates and questions.</p></article>
-</div><div class="cta-band"><p>For a consulting or training enquiry, send a short note about your operation or the program you need.</p><a class="btn" href="https://wa.me/201155780461">Start the conversation</a></div>
+</div><section class="khform" id="request"><h2>Or send your request from here</h2><p class="note">A short note about your operation or the program you need is enough. I reply as soon as I can.</p>
+<form id="kh-request">
+<label>Name<input type="text" name="name" autocomplete="name" required></label>
+<label>Mobile or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+<label>Type of business<select name="kind" required><option value="">Select</option><option>Food factory</option><option>Restaurant or cafe</option><option>Training and exams</option><option>Other</option></select></label>
+<label>Governorate or city<input type="text" name="place"></label>
+<label>Request details<textarea name="details" rows="5" required></textarea></label>
+<div class="row"><button class="btn" type="submit" value="wa">Send on WhatsApp</button><button class="btn btn-alt" type="submit" value="email">Send by email</button></div>
+<p class="hint">Your details are used only to review your request and are not published. On a computer without WhatsApp, choose "Send by email".</p>
+</form></section>
+<script>
+(function(){var f=document.getElementById('kh-request');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var map=[['name','Name'],['phone','Mobile or WhatsApp'],['kind','Type of business'],['place','Governorate or city'],['details','Request details']];
+var lines=['Website enquiry'];
+for(var i=0;i<map.length;i++){var el=f.elements[map[i][0]];var v=(el&&el.value||'').trim();if(v)lines.push(map[i][1]+': '+v);}
+var how=(e.submitter&&e.submitter.value)||'wa';
+if(how==='email'){window.location.href='mailto:akramsabry257@gmail.com?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(lines.slice(1).join('\n'));return;}
+var url='https://wa.me/201155780461?text='+encodeURIComponent(lines.join('\n'));
+var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(e){}}else{window.location.href=url;}});
+})();
+</script>
+<div class="cta-band"><p>For a consulting or training enquiry, send a short note about your operation or the program you need.</p><a class="btn" href="https://wa.me/201155780461">Start the conversation</a></div>
   </div>
-  <div class="footlinks" style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:.86rem;padding:20px clamp(18px,4vw,54px) 0;margin-top:24px;border-top:1px solid var(--hair)"><a href="/en/services.html">Services</a><a href="/en/courses/">Courses</a><a href="/en/food-safety-updates.html">Food safety articles</a><a href="/questions.html">Questions from plants and restaurants</a><a href="/standards/">Standards guides</a><a href="/standards/tools/">Quality tools</a><a href="/certificate-verification/">Verify a certificate</a><a href="https://www.linkedin.com/company/khatwa-food-safety/" target="_blank" rel="noopener" aria-label="Khatwa Food Safety on LinkedIn (opens in a new tab)">LinkedIn</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" target="_blank" rel="noopener" aria-label="Khatwa group on WhatsApp (opens in a new tab)">Khatwa on WhatsApp</a></div>
-<footer><span>Akram Sabry — Food Safety & Quality Consultant</span><span>akram-sabry.github.io · 01155780461</span></footer>
-</main>
+  </main>
 <script>
 (function(){
   var mb=document.getElementById('menubtn'),sheet=document.getElementById('sheet');
@@ -178,4 +217,11 @@ footer{color:rgba(23,37,43,.72)}
 })();
 </script>
 <script src="/assets/assistant/assistant.js" defer></script>
+<footer class="khfoot"><div class="khfoot-in">
+<p class="khfoot-brand">Akram Sabry <span>&middot;</span> Food safety &amp; quality consultant</p>
+<nav class="khfoot-links" aria-label="Site links"><a href="/en/">Home</a><a href="/en/consulting.html">Consulting</a><a href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training &amp; exams</a><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/tools.html">Quality tools</a><a href="/standards/">Standards guides</a><a href="/en/food-safety-updates.html">Articles</a><a href="/questions.html">Plant &amp; restaurant questions</a><a href="/certificate-verification/">Certificate check</a><a href="/en/contact.html">Contact</a></nav>
+<div class="khfoot-meta"><a href="tel:+201155780461">+20 115 578 0461</a><a href="mailto:akramsabry257@gmail.com">akramsabry257@gmail.com</a><a href="https://www.linkedin.com/in/eng-akram-sabry-a543a3239/" target="_blank" rel="noopener">LinkedIn</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" target="_blank" rel="noopener">Khatwa on WhatsApp</a></div>
+<p class="khfoot-c">&copy; Akram Sabry &mdash; Food safety &amp; quality consultant</p>
+</div></footer>
+<script src="/assets/site-nav.js" defer></script>
 </body></html>
