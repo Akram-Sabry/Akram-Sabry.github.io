@@ -382,13 +382,17 @@ if (K.lite) {
 } else if (document.hidden) {
   import('/assets/3d/scene.js').catch(function(){ K.downgrade(); });
 } else {
-  /* measured frame-rate check before paying for the 3D scene */
+  /* measured frame-rate check before paying for the 3D scene.
+     Fail open: only a positively slow measured frame rate sends the visitor to the light path. */
   const ok = await new Promise(function(res){
     var n = 0, t0 = 0, last = 0, worst = 0;
     function f(t){ if (!t0) { t0 = t; last = t; } n++; var d = t - last; last = t; if (d > worst) worst = d;
-      if (t - t0 < 450) requestAnimationFrame(f); else res(n >= 18 && worst < 90); }
+      if (t - t0 < 500) { requestAnimationFrame(f); return; }
+      var avg = (t - t0) / (n - 1 || 1);
+      if (n < 12) { res(true); return; }          // clock throttled: no evidence either way
+      res(avg <= 24 && worst <= 90); }
     requestAnimationFrame(f);
-    setTimeout(function(){ res(document.hidden ? true : false); }, 1400);
+    setTimeout(function(){ res(true); }, 1600);
   });
   if (!ok) { K.downgrade(); }
   else { import('/assets/3d/scene.js').catch(function(){ K.downgrade(); }); }
