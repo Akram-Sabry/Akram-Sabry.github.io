@@ -921,7 +921,7 @@ let wide = true;
 function layout() {
   const w = window.innerWidth, h = window.innerHeight;
   wide = w >= 880;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, wide ? 2 : 1.35));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h, false);
   if (composer) composer.setSize(w, h);
   if (bloomPass) bloomPass.strength = wide ? 0.24 : 0.12;
