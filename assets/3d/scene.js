@@ -10,12 +10,6 @@ try { ({ RenderPass } = await import('three/addons/postprocessing/RenderPass.js'
 try { ({ UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js')); } catch (e) {}
 try { ({ OutputPass } = await import('three/addons/postprocessing/OutputPass.js')); } catch (e) {}
 
-let __T0 = performance.now(), __TL = __T0;
-const __mc = new MessageChannel();
-let __res = null;
-__mc.port1.onmessage = () => { const r = __res; __res = null; if (r) r(); };
-const Y = (label) => { const n = performance.now(); (window.__PH = window.__PH || []).push([label, Math.round(n - __TL)]); __TL = n; return new Promise(r => { __res = r; __mc.port2.postMessage(0); }); };
-(async function(){
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.setClearColor(0x0a0e12, 1);
@@ -29,7 +23,6 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x33444f, 7.5, 34);
 const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 120);
 
-await Y('texture helpers');
 /* ---------- texture helpers ---------- */
 function canvasTex(size, draw, repeat) {
   const cv = document.createElement('canvas'); cv.width = cv.height = size;
@@ -46,7 +39,6 @@ function radial(stops) {
     ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
   });
 }
-await Y('texture:grain');
 const grain = canvasTex(256, (ctx, s) => {
   ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
   for (let i = 0; i < 5200; i++) {
@@ -58,7 +50,6 @@ const grain = canvasTex(256, (ctx, s) => {
 }, [3, 1]);
 grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
 
-await Y('texture:wallTex');
 const wallTex = canvasTex(512, (ctx, s) => {
   ctx.fillStyle = '#2a3238'; ctx.fillRect(0, 0, s, s);
   const g = ctx.createLinearGradient(0, 0, 0, s);
@@ -82,7 +73,6 @@ const wallTex = canvasTex(512, (ctx, s) => {
   ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, s * 0.955, s, s * 0.045);
 }, [18, 1]);
 
-await Y('texture:floorTex');
 const floorTex = canvasTex(1024, (ctx, s) => {
   ctx.fillStyle = '#1b2024'; ctx.fillRect(0, 0, s, s);
   // broad tonal patches in the concrete
@@ -137,7 +127,6 @@ const floorTex = canvasTex(1024, (ctx, s) => {
 }, [3, 9]);
 
 // floor roughness: worn, patchy polish
-await Y('texture:floorRough');
 const floorRough = canvasTex(512, (ctx, s) => {
   ctx.fillStyle = '#6e6e6e'; ctx.fillRect(0, 0, s, s);
   for (let i = 0; i < 260; i++) {
@@ -151,7 +140,6 @@ const floorRough = canvasTex(512, (ctx, s) => {
 }, [3, 9]);
 
 // steel roughness: brushed streaks, polish patches, dull spots
-await Y('texture:steelRough');
 const steelRough = canvasTex(256, (ctx, s) => {
   ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 0, s, s);
   for (let i = 0; i < 900; i++) {
@@ -170,7 +158,6 @@ const steelRough = canvasTex(256, (ctx, s) => {
   }
 }, [2, 1]);
 
-await Y('environment');
 /* ---------- environment ---------- */
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envScene = new THREE.Scene();
@@ -190,7 +177,6 @@ envPanel(0.6, 3, 0xc99a45, 2.4, [1.9, 1.4, 3.2], [0, -0.7, 0]);
 const envRT = pmrem.fromScene(envScene, 0.01);
 scene.environment = envRT.texture;
 
-await Y('materials');
 /* ---------- materials ---------- */
 const matSteel = new THREE.MeshStandardMaterial({ color: 0x9ea8b0, metalness: 0.95, roughness: 0.34, roughnessMap: steelRough, envMapIntensity: 1.65, bumpMap: grain, bumpScale: 0.0012 });
 const matSteelDull = new THREE.MeshStandardMaterial({ color: 0x939ca4, metalness: 0.85, roughness: 0.48, roughnessMap: steelRough, envMapIntensity: 1.2 });
@@ -206,7 +192,6 @@ const matStrip = new THREE.MeshBasicMaterial({ color: 0xf7e4cb, fog: true });
 const matCool = new THREE.MeshBasicMaterial({ color: 0xe6f1f8, fog: false });
 const matCarton = new THREE.MeshStandardMaterial({ color: 0x6d685c, metalness: 0.05, roughness: 0.88 });
 
-await Y('helpers');
 /* ---------- helpers ---------- */
 const unit = new THREE.BoxGeometry(1, 1, 1);
 const cylGeo = new THREE.CylinderGeometry(1, 1, 1, 16);
@@ -235,7 +220,6 @@ function instanced(mat, items) {
   scene.add(im); return im;
 }
 
-await Y('hall shell');
 /* ---------- hall shell ---------- */
 const Z1 = -30, HALF = 5.2, CEIL = 5.6;
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 46), matFloor);
@@ -291,7 +275,6 @@ box(0.12, OPEN_T + 0.1, 0.2, matFrame, OPEN_L, OPEN_T / 2, PZ + 0.05);
 box(0.12, OPEN_T + 0.1, 0.2, matFrame, OPEN_R, OPEN_T / 2, PZ + 0.05);
 box(OPEN_R - OPEN_L, 0.12, 0.2, matFrame, (OPEN_L + OPEN_R) / 2, OPEN_T, PZ + 0.05);
 
-await Y('the line');
 /* ---------- the line ---------- */
 const LINE_Z0 = 6.4, LINE_Z1 = -24;
 const BELT_Y = 0.92, BELT_W = 0.95;
@@ -313,7 +296,6 @@ instanced(matSteelDull, rollers);
 
 const cartons = new THREE.Group(); scene.add(cartons);
 
-await Y('client marks riding the line as flat labels');
 /* ---------- client marks riding the line as flat labels ---------- */
 const MARKS = [
   { c:0, r:0, nw:215, nh:190, a:1.1316 },
@@ -545,7 +527,6 @@ for (let i = 0; i < 3; i++) {
   box(0.9, 0.02, 0.02, matGold, 0, 0.24 + i * 0.18 + 0.07, 0.5, PL);
 }
 
-await Y('used equipment: seams, bolts, vents, plinths, grime');
 /* ---------- used equipment: seams, bolts, vents, plinths, grime ---------- */
 const seamItems = [], boltItems = [], ventItems = [], hingeItems = [];
 function bolt(x, y, z) { boltItems.push([x, y, z, 0.022, 0.022, 0.022]); }
@@ -618,7 +599,6 @@ for (let z = 1; z > -20; z -= 4.2) {
 }
 
 /* grime creeping up from the machine bases, worn polish on the floor */
-await Y('texture:edgeTex');
 const edgeTex = canvasTex(64, (ctx, s) => {
   const g = ctx.createLinearGradient(0, 0, 0, s);
   g.addColorStop(0, 'rgba(0,0,0,0)');
@@ -648,7 +628,6 @@ sheen(2.9, -6, 1.2, 20, 0.06);
 sheen(1.2, 5.2, 3.0, 4.5, 0.07);
 
 /* the aisle floor: a worn walking path, and oil and water with real shapes */
-await Y('texture:pathTex');
 const pathTex = canvasTex(256, (ctx, s) => {
   for (let i = 0; i < 1400; i++) {
     const y = Math.random() * s;
@@ -665,7 +644,6 @@ const pathMat = new THREE.MeshBasicMaterial({ map: pathTex, transparent: true, b
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), pathMat);
   m.rotation.x = -Math.PI / 2; m.position.set(x, 0.0066, z); scene.add(m);
 });
-await Y('texture:stainTex');
 const stainTex = canvasTex(256, (ctx, s) => {
   for (let i = 0; i < 30; i++) {
     const x = s / 2 + (Math.random() - 0.5) * s * 0.55, y = s / 2 + (Math.random() - 0.5) * s * 0.55;
@@ -708,7 +686,6 @@ const wallGrimeMat = new THREE.MeshBasicMaterial({ map: edgeTex, transparent: tr
   scene.add(g);
 });
 
-await Y('lights');
 /* ---------- lights ---------- */
 scene.add(new THREE.HemisphereLight(0x8fa8b8, 0x3a3f43, 1.9));
 scene.add(new THREE.AmbientLight(0x6a7480, 0.9));
@@ -772,7 +749,6 @@ const spill = new THREE.Sprite(new THREE.SpriteMaterial({ map: spillTex, transpa
 spill.position.set(0.5, 1.6, -19.8); spill.scale.set(6.5, 4.5, 1); scene.add(spill);
 
 /* floor streaks */
-await Y('texture:reflTex');
 const reflTex = canvasTex(256, (ctx, s) => {
   const g = ctx.createLinearGradient(0, 0, s, 0);
   g.addColorStop(0, 'rgba(255,226,190,0)'); g.addColorStop(0.5, 'rgba(255,226,190,0.9)'); g.addColorStop(1, 'rgba(255,226,190,0)');
@@ -803,7 +779,6 @@ scene.traverse(o => {
 floor.receiveShadow = true;
 floor.castShadow = false;
 
-await Y('cinematic grade: coloured light in his palette');
 /* ---------- cinematic grade: coloured light in his palette ---------- */
 const amberKey = new THREE.SpotLight(0xffa860, 36, 17, 1.1, 0.72, 1.6);
 amberKey.position.set(3.4, 3.1, 2.2); amberKey.target.position.set(-0.2, 1.0, -6.0);
@@ -816,7 +791,6 @@ farGlow.position.set(0, 2.6, -19.5); scene.add(farGlow);
 const floorSpill = new THREE.PointLight(0xffb877, 3.4, 7.5, 2.0);
 floorSpill.position.set(0.4, 0.9, -2.2); scene.add(floorSpill);
 
-await Y('grade: light spill on the floor and in the air');
 /* ---------- grade: light spill on the floor and in the air ---------- */
 const spillWarm = radial([[0, 'rgba(255,176,104,.55)'], [.45, 'rgba(255,160,90,.18)'], [1, 'rgba(255,150,80,0)']]);
 const spillCool = radial([[0, 'rgba(126,178,214,.45)'], [.45, 'rgba(110,165,205,.15)'], [1, 'rgba(100,160,200,0)']]);
@@ -833,7 +807,6 @@ const airMat = new THREE.SpriteMaterial({ map: airTex, transparent: true, blendi
   const sp = new THREE.Sprite(airMat.clone()); sp.position.set(x, y, z); sp.scale.set(sc, sc, 1); scene.add(sp);
 });
 
-await Y('bloom');
 /* ---------- bloom ---------- */
 let composer = null, bloomPass = null;
 if (EffectComposer && RenderPass && UnrealBloomPass) {
@@ -845,7 +818,6 @@ if (EffectComposer && RenderPass && UnrealBloomPass) {
   window.__stats = Object.assign(window.__stats || {}, { bloom: true });
 }
 
-await Y('wall and steel spill');
 /* ---------- wall and steel spill ---------- */
 const washWarm = radial([[0, 'rgba(255,196,130,.8)'], [.5, 'rgba(255,182,110,.24)'], [1, 'rgba(255,170,100,0)']]);
 const washCool = radial([[0, 'rgba(120,178,214,.8)'], [.5, 'rgba(100,160,200,.25)'], [1, 'rgba(90,150,190,0)']]);
@@ -859,7 +831,6 @@ wallWash(-HALF + 0.05, 2.4, -14.0, 9.0, 4.2, washCool, 0.26, Math.PI / 2);
 wallWash(HALF - 0.05, 2.0, 2.0, 10.0, 4.6, washWarm, 0.22, -Math.PI / 2);
 
 
-await Y('variant A: case screens standing on the line');
 /* ---------- variant A: case screens standing on the line ---------- */
 const screens = [];
 const screenGlowTex = radial([[0, 'rgba(224,238,244,.55)'], [.45, 'rgba(196,220,232,.18)'], [1, 'rgba(186,210,228,0)']]);
@@ -945,7 +916,6 @@ function updateScreens() {
 }
 window.addEventListener('scroll', updateScreens, { passive: true });
 
-await Y('layout');
 /* ---------- layout ---------- */
 let wide = true;
 function layout() {
@@ -982,7 +952,6 @@ function fadeHero() {
 window.addEventListener('scroll', fadeHero, { passive: true });
 fadeHero();
 
-await Y('slow dolly drift');
 /* ---------- slow dolly drift ---------- */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clock = new THREE.Clock();
@@ -996,7 +965,6 @@ const ST_PW = new THREE.Vector3(0.25, 1.66, -1.4), ST_PL = new THREE.Vector3(-0.
 const ST3_W = new THREE.Vector3(0.68, 1.47, -3.69), ST3_L = new THREE.Vector3(0.0, 1.19, -1.60);
 const ST3_PW = new THREE.Vector3(0.91, 1.44, -4.41), ST3_PL = new THREE.Vector3(0.0, 1.17, -1.60);
 
-await Y('client marks band on the first screen');
 /* ---------- client marks band on the first screen ---------- */
 function buildMarksRow() {
   const row = document.getElementById('marksRow');
@@ -1071,9 +1039,7 @@ function frame() {
     camera.position.set(camBase.x + Math.sin(t * 0.055) * 0.14 * dr, camBase.y + Math.sin(t * 0.043 + 1.1) * 0.03, camBase.z + Math.sin(t * 0.05) * 0.34 * dr);
     camera.lookAt(lookBase.x + Math.sin(t * 0.037) * 0.1 * dr, lookBase.y, lookBase.z);
   }
-  { const __t = performance.now();
   if (composer) composer.render(); else renderer.render(scene, camera);
-  if (!window.__FR) { window.__FR = 1; (window.__PH = window.__PH || []).push(['FIRST-RENDER', Math.round(performance.now() - __t)]); } }
 
   frames++;
   const nowMs = performance.now();
@@ -1089,22 +1055,6 @@ function frame() {
     frames = 0; fpsT = nowMs;
   }
 }
-/* progressive warm-up: shader programs compile as objects appear, in slices,
-   so no single frame freezes the page */
-try {
-  updateScreens();
-  const __warm = scene.children.slice();
-  __warm.forEach(o => { o.visible = false; });
-  let __wt = performance.now();
-  for (let i = 0; i < __warm.length; i++) {
-    __warm[i].visible = true;
-    try { renderer.render(scene, camera); } catch (e) {}
-    if (performance.now() - __wt > 180) { await Y('warm:' + i + '/' + __warm.length); __wt = performance.now(); }
-  }
-  __warm.forEach(o => { o.visible = true; });
-  if (composer) { try { composer.render(); } catch (e) {} await Y('warm:composer'); }
-} catch (e) {}
-(window.__PH = window.__PH || []).push(['loop-start', Math.round(performance.now() - __T0)]);
 frame();
 
 if (new URLSearchParams(location.search).has('fps')) {
@@ -1114,5 +1064,3 @@ if (new URLSearchParams(location.search).has('fps')) {
   setInterval(() => { const s = window.__stats || {}; badge.textContent = (s.fps || 0) + ' fps / ' + (s.calls || 0) + ' draws / ' + ((s.tris || 0) / 1000).toFixed(1) + 'k tris'; }, 400);
 }
 
-
-})();
