@@ -33,7 +33,7 @@ var c=navigator.connection||{},m=navigator.deviceMemory,co=navigator.hardwareCon
 rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
 slow=c.saveData===true||/^(slow-2g|2g|3g)$/.test(c.effectiveType||''),
 lite=f?f==='lite':(slow||(m&&m<=2)||(co&&co<=2)||rm);
-K.lite=lite;if(lite)d.classList.add('lite');}catch(e){}})();
+K.lite=lite;K.weak=!!(slow||(m&&m<=4)||(co&&co<=4));if(lite)d.classList.add('lite');}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -377,10 +377,11 @@ footer{color:rgba(244,241,234,.66)}
 const K = window.__KHATWA = window.__KHATWA || {};
 function loadMarks(){ if (K.marks) return; K.marks = 1; import('/assets/3d/marks.js').catch(function(){}); }
 K.downgrade = function(){ document.documentElement.classList.add('lite'); var c = document.getElementById('gl'); if (c) c.style.display = 'none'; loadMarks(); };
+function loadScene(){ import('/assets/3d/scene.js').catch(function(){ K.downgrade(); }); }
 if (K.lite) {
   loadMarks();
-} else if (document.hidden) {
-  import('/assets/3d/scene.js').catch(function(){ K.downgrade(); });
+} else if (K.forced === 'full' || document.hidden) {
+  loadScene();
 } else {
   /* measured frame-rate check before paying for the 3D scene.
      Fail open: only a positively slow measured frame rate sends the visitor to the light path. */
@@ -394,8 +395,7 @@ if (K.lite) {
     requestAnimationFrame(f);
     setTimeout(function(){ res(true); }, 1600);
   });
-  if (!ok) { K.downgrade(); }
-  else { import('/assets/3d/scene.js').catch(function(){ K.downgrade(); }); }
+  if (!ok && K.weak) { K.downgrade(); } else { loadScene(); }
 }
 </script><div id="contact"></div>
 <script src="/assets/assistant/assistant.js" defer></script>
