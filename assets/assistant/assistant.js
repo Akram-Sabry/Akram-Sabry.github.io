@@ -765,3 +765,6 @@
     init();
   }
 })();
+
+/* visitor measurement: counter.dev, no cookies */
+try{if(!document.querySelector('script[data-counter]')){var _c=document.createElement('script');_c.src='https://cdn.counter.dev/script.js';_c.async=true;_c.setAttribute('data-counter','1');_c.setAttribute('data-id','1782c809-aca2-46c3-b290-da460298846b');_c.setAttribute('data-utcoffset','2');document.head.appendChild(_c);}}catch(e){}
