@@ -178,7 +178,7 @@ var labels={'الاسم':'الاسم','رقم التواصل':'رقم الموب
 var lines=['طلب من الموقع'];
 for(var i=0;i<names.length;i++){var el=f.elements[names[i]];var v=(el&&el.value||'').trim();if(v)lines.push(labels[names[i]]+': '+v);}
 var url='https://wa.me/201155780461?text='+encodeURIComponent(lines.join('\n'));
-window.open(url,'_blank','noopener')||(window.location.href=url);});
+var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(e){}}else{window.location.href=url;}});
 })();
 </script></section><div class="cta-band"><p>للاستفسار عن استشارة أو دورة، أرسل نبذة عن النشاط أو البرنامج المطلوب.</p><a class="btn" href="https://wa.me/201155780461">ابدأ المحادثة</a></div>
   </div>
