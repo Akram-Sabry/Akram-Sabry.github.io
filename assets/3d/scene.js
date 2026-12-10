@@ -1047,7 +1047,7 @@ function frame() {
     window.__stats.fps = Math.round(frames * 1000 / (nowMs - fpsT));
     window.__stats.calls = renderer.info.render.calls;
     window.__stats.tris = renderer.info.render.triangles;
-    lowWin = (window.__stats.fps && window.__stats.fps < 24) ? lowWin + 1 : 0;
+    lowWin = (frames >= 4 && window.__stats.fps && window.__stats.fps < 24) ? lowWin + 1 : 0;
     if (lowWin >= 4 && !(window.__KHATWA && window.__KHATWA.forced)) {
       lowWin = 0; running = false;
       if (window.__KHATWA && window.__KHATWA.downgrade) window.__KHATWA.downgrade();
