@@ -740,7 +740,7 @@
           if (!mr.width || !mr.height) continue;
           if (mr.top < 0 || mr.bottom > window.innerHeight) continue;
           if (mr.bottom < window.innerHeight - 200) continue;
-          lift = Math.max(lift, Math.round(window.innerHeight - mr.top) - 6);
+          lift = Math.max(lift, Math.round(mr.height) + 12);
         }
       }
     } catch (e) {}
