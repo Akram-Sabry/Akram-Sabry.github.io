@@ -1733,12 +1733,12 @@ body{padding-bottom:84px}
     a.download = name;
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-    toast("تم تنزيل " + name);
+    toast("Downloaded " + name);
   }
-  var STATUS = { "2": "مطبق", "1": "جزئي", "0": "غير مطبق", na: "لا ينطبق" };
+  var STATUS = { "2": "Applied", "1": "Partial", "0": "Not applied", na: "Not applicable" };
 
   $("#asCsv").addEventListener("click", function () {
-    var rows = [["البند", "المتطلب", "الحالة", "الملاحظة"]];
+    var rows = [["Item", "Requirement", "Status", "Note"]];
     $$("#assessList .ablock").forEach(function (blk) {
       var gname = $("h3", blk).textContent.replace(/\s*\d+%$/, "").trim();
       $$(".agroup", blk).forEach(function (ag) {
@@ -1933,7 +1933,7 @@ body{padding-bottom:84px}
         '<p class="gtext">' + r.txt + '</p>' +
         '<div class="gfields">' +
         '<label>Suggested action<input data-f=«act» value=«' + (p.act || r.sug).replace(/"/g, "&quot;") + '"></label>' +
-        '<label>المالك<input data-f="owner" value="' + (p.owner || "").replace(/"/g, "&quot;") + '"></label>' +
+        '<label>Owner<input data-f="owner" value="' + (p.owner || "").replace(/"/g, "&quot;") + '"></label>' +
         '<label>Due date<input data-f=«due» type=«date» value=«' + (p.due || "") + '"></label>' +
         '</div></div>';
     }).join("") || '<div class=«note-box»>No gaps recorded yet. Start from the self-assessment page.</div>';
