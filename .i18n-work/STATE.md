@@ -41,3 +41,36 @@ GMP/GHP (1399). The five giants (BRCGS 9, SQF ed10, IFS, GLOBALG.A.P., Rainfores
 Akram's decision about splitting them into multi-page guides.
 Translation memory carries over, so later guides start with more coverage: expect roughly
 10-20% of a page's strings already known, more for the shared labels.
+
+## Batch 09 detail (the 101 strings still to translate)
+Indices 1800-1799+... i.e. lines 1800-1901 of `batch_09.txt`:
+- 1800-1845: short table cells (recall drill log, calibration log, supplier evaluation,
+  training matrix, nonconformity log). Plain one-to-one translations.
+- 1846-1852: the source list (ISO, DIN, IFSQN, ASC, AFNOR, TC34/SC17, Gallium).
+- 1853-1857: the JSON-LD description and the playbar counters.
+- 1858-1901: multi-line JS template fragments. Do NOT translate these as whole literals;
+  add a phrase-map pass to build_en.py that runs over script text after the literal pass.
+
+Phrase map for the playbar/quiz/cards/simulation UI (source -> English):
+  الإجراء المقترح -> Proposed action;  المالك -> Owner;  الاستحقاق -> Due
+  لا توجد فجوات مسجلة. ابدأ من صفحة التقييم الذاتي. -> No gaps recorded yet. Start from the self-assessment page.
+  جاهزيتك -> Your readiness;  متوسط تقييمك للبنود -> the average of your ratings;  اختبار شامل -> Full test
+  بطاقات -> Cards;  محاكاة المدقق -> Auditor simulation;  قيّمت -> You rated;  بند -> clause
+  نتيجتك: -> Your score:;  ممتاز يا بشمهندس! -> Excellent, engineer!
+  كويس، راجع البنود اللي غلطت فيها. -> Good; review the clauses you got wrong.
+  محتاج مراجعة، افتح البنود وحاول تاني. -> Needs revision; open the clauses and try again.
+  اختبار جديد -> New test;  سؤال -> Question;  صح! -> Correct!;  لأ. -> No.;  التالي ← -> Next ←
+  النتيجة -> Result;  لا توجد بيانات كافية لاختبار. -> Not enough data for a test.;  لا بطاقات. -> No cards.
+  بطاقة -> Card;  اضغط للقلب 👆 -> Tap to flip 👆;  سؤال المدقق -> Auditor question
+  الجواب: -> Answer:;  أدلة: -> Evidence:;  لسه -> Not yet;  تمام -> Fine
+  محاكاة تدقيق · سؤال -> Audit simulation · question
+  اختار الأدلة اللي هتطلعها للمدقق: -> Choose the evidence you would show the auditor:
+  قدّم الأدلة ✔ -> Submit the evidence ✔;  المدقق راضي. -> The auditor is satisfied.
+  ناقص أو زيادة. -> Missing or extra.;  المدقق مش مقتنع. -> The auditor is not convinced.
+  قدمت -> You submitted;  مطلوبين -> required;  مش مرتبطين -> not related
+  المطلوب: -> Required:;  الغلطة الشائعة: -> Common mistake:;  سؤال تاني ← -> Another question ←
+  مسح كل تقدمك المحفوظ؟ -> Clear all your saved progress?
+  تدرّب على البند -> Practise this clause;  📝 اختبار -> 📝 Test;  🃏 بطاقة -> 🃏 Card;  🎤 محاكاة -> 🎤 Simulation
+  قيّم جاهزيتك: -> Rate your readiness:;  ✅ جاهز -> ✅ Ready;  🟡 جزئي -> 🟡 Partial;  🔴 مش جاهز -> 🔴 Not ready
+  آخر اختبار: -> Last test:
+  (The footer and nav strings need no translation: the builder splices the English header and footer in.)
