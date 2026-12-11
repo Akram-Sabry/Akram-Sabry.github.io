@@ -1,0 +1,162 @@
+1800	الدفعة
+1801	الاتجاه (أمامي/خلفي)
+1802	الزمن (دقيقة)
+1803	نسبة الكمية المرصودة
+1804	خلفي
+1805	ناجح
+1806	سجل تمرين السحب
+1807	المنتج
+1808	الكمية المشحونة
+1809	الزمن لتحديد العملاء
+1810	الزمن لإخطارهم
+1811	الدروس
+1812	بسكويت
+1813	تحديث أرقام الاتصال
+1814	سجل المعايرة
+1815	الاستخدام
+1816	الانحراف
+1817	التالي
+1818	مقياس حرارة
+1819	CCP بسترة
+1820	مرجعي معتمد
+1821	سجل عدم المطابقة والتصحيح
+1822	المنتج المتأثر
+1823	انحراف حرارة
+1824	دفعة 2231
+1825	حجز وتقييم
+1826	عطل مجس
+1827	استبدال المجس
+1828	تحقق بعد شهر
+1829	تقييم المورد
+1830	المراجعة القادمة
+1831	مورد كاكاو
+1832	كاكاو
+1833	مصفوفة التدريب
+1834	التدريب المطلوب
+1835	مشغل CCP
+1836	HACCP أساسي
+1837	التعبئة
+1838	سجل CCP ناقص توقيع
+1839	سجل 12/10
+1840	مشرف التعبئة
+1841	السهولة
+1842	زيت زيتون
+1843	تحليل مختبري
+1844	المنطقة/العملية
+1845	مفتوح للعاملين
+1846	ISO — صفحة ISO 22000:2018 (مؤكدة 2023، الإصدار الحالي)
+1847	DIN — جدول محتويات ISO 22000:2018 (استخدم لترقيم البنود)
+1848	IFSQN — نظرة عامة على بنية ISO 22000:2018
+1849	ASC — مسودة مراجعة ISO 22000 وتغييراتها (ملخص ثانوي)
+1850	AFNOR — معيار ISO 22000 جديد لـ 2027
+1851	لجنة ISO TC34/SC17 — أخبار مارس 2026
+1852	Gallium — الإصدار الحالي ومتابعة المراجعة (ملخص ثانوي)
+1853	ISO 22000:2018 أنظمة إدارة سلامة الغذاء: متطلبات أي منظمة في سلسلة الغذاء — دليل تفاعلي عملي من إعداد م. أكرم صبري
+1854	أكرم صبري
+1855	م. أكرم صبري — استشاري سلامة الغذاء والجودة
+1856	من
+1857	نتيجة للبحث
+1858	>' +
+        '<label>الإجراء المقترح<input data-f=
+1859	></label>' +
+        '<label>المالك<input data-f=
+1860	></label>' +
+        '<label>الاستحقاق<input data-f=
+1861	>لا توجد فجوات مسجلة. ابدأ من صفحة التقييم الذاتي.</div>';
+    if ($(
+1862	, rows);
+    });
+  });
+
+})();
+</script><script>(function(){
+var K='ev-'+location.pathname+'-'+document.title;var st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function confetti(n){var c=['#C9A24B','#0E2A47','#2e9e5b','#d94f70','#4B4E9B'];for(var i=0;i<(n||60);i++){var d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';d.style.animationDuration=(1.8+Math.random()*1.6)+'s';document.body.appendChild(d);setTimeout(function(x){x.remove()}.bind(null,d),4500)}}
+function upd(art){var cb=art.querySelectorAll('.selfchk input');if(!cb.length)return;var n=0;cb.forEach(function(x){if(x.checked)n++});var f=art.querySelector('.mfg'),i=art.querySelector('.mini i'),v=art.querySelector('.verdict');var p=n/cb.length;f.style.strokeDashoffset=94.2*(1-p);i.textContent=n+'/'+cb.length;v.textContent=p==1?'🎉 ممتاز! دليل كل نقطة جاهز':(p>0?'⚡ كمّل، باقي '+(cb.length-n):'')}
+function total(){var a=document.querySelectorAll('.selfchk input');var n=0;a.forEach(function(x){if(x.checked)n++});return[n,a.length]}
+document.querySelectorAll('.node').forEach(function(art){art.querySelectorAll('.selfchk input').forEach(function(x){var k=x.dataset.nid+'|'+x.dataset.i;x.checked=!!st[k];x.addEventListener('change',function(){st[k]=x.checked;localStorage.setItem(K,JSON.stringify(st));upd(art);var all=true;art.querySelectorAll('.selfchk input').forEach(function(y){if(!y.checked)all=false});if(all&&x.checked)confetti(70);var t=total();if(t[0]&&t[0]%25==0&&x.checked)confetti(120)})});upd(art)});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});document.querySelectorAll('.node').forEach(function(n){io.observe(n)})}else document.querySelectorAll('.node').forEach(function(n){n.classList.add('in')});
+})();
+</script>
+<script>(function(){
+var KP='play-'+document.title;var S={};try{S=JSON.parse(localStorage.getItem(KP)||'{}')}catch(e){}
+S.quiz=S.quiz||{};S.rate=S.rate||{};S.cards=S.cards||{};
+function save(){try{localStorage.setItem(KP,JSON.stringify(S))}catch(e){}dash()}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function confetti(n){var c=['#C9A24B','#0E2A47','#2e9e5b','#d94f70','#4B4E9B'];for(var i=0;i<(n||60);i++){var d=h('div','confetti');d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(function(x){x.remove()}.bind(null,d),4500)}}
+var nodes=$$('.node').map(function(el){var id=el.id;return{el:el,id:id,g:el.dataset.g||'',tg:(el.dataset.tags||''),num:($('.badge',el)||{}).textContent||'',title:($('h3',el)||{}).textContent||'',idea:($('.idea',el)||{}).textContent||'',asks:$$('.b-ask li',el).map(function(x){return x.textContent}),dos:$$('.b-do li',el).map(function(x){return x.textContent}),docs:$$('.docbox tbody tr',el).map(function(r){var t=r.querySelectorAll('td');return t[1]?t[1].textContent:''}).filter(Boolean),ex:(($('.ex',el)||{}).textContent||'').replace(/^[^:]*:\s*/,''),trap:(($('.trap',el)||{}).textContent||'').replace(/^[^:]*:\s*/,''),score:(($('.scorebox',el)||{}).textContent||'').replace(/^[^:]*:\s*/,'')}}).filter(function(n){return n.asks.length||n.docs.length});
+function others(n,key,multi){var near=[],far=[];nodes.forEach(function(m){if(m===n)return;var v=multi?m[key]:(m[key]?[m[key]]:[]);var same=m.g===n.g;v.forEach(function(x){(same?near:far).push(x)})});near=shuf(near);far=shuf(far);return near.concat(far)}
+function qs(n){var q=[];var pool;
+ if(n.docs.length){pool=others(n,'docs',1).filter(function(x){return n.docs.indexOf(x)<0});if(pool.length>=2)q.push({q:'أي من دول سجل/مستند مطلوب كدليل لهذا البند؟ ('+n.num+')',a:n.docs[0],d:pool.slice(0,2),why:'الأدلة المطلوبة هنا: '+n.docs.join(' / ')})}
+ if(n.trap){pool=others(n,'trap').filter(function(x){return x!==n.trap});if(pool.length>=2)q.push({q:'أي دي الغلطة الشائعة في بند «'+n.title+'»؟',a:n.trap,d:pool.slice(0,2),why:'الغلطة الشائعة هنا: '+n.trap})}
+ if(n.asks.length){pool=others(n,'asks',1).filter(function(x){return n.asks.indexOf(x)<0});if(pool.length>=2)q.push({q:'أي سؤال من دول ممكن المدقق يسأله في «'+n.title+'»؟',a:n.asks[0],d:pool.slice(0,2),why:'أسئلة المدقق هنا: '+n.asks.join(' / ')})}
+ if(n.ex){pool=others(n,'ex').filter(function(x){return x!==n.ex});if(pool.length>=2)q.push({q:'أي مثال تطبيقي يخص «'+n.title+'»؟',a:n.ex,d:pool.slice(0,2),why:'المثال: '+n.ex})}
+ return q}
+function pct(){var all=nodes.length,done=0,sum=0;nodes.forEach(function(n){var r=S.rate[n.id];if(r!=null){done++;sum+=r}});return{done:done,all:all,score:all?Math.round(sum/all*100):0}}
+var bar=h('div','playbar');bar.innerHTML='<div class=
+1863	><b>جاهزيتك<span class=
+1864	>: متوسط تقييمك للبنود</span></b><span class=
+1865	> اختبار شامل</span></button><button class=
+1866	> بطاقات</span></button><button class=
+1867	> محاكاة المدقق</span></button><button class=
+1868	>↺</button>';
+document.body.appendChild(bar);
+function dash(){var p=pct();$('.pbfg',bar).style.strokeDashoffset=94.2*(1-p.score/100);$('.pbtxt',bar).textContent=p.score+'%';$('.pbsub',bar).textContent='قيّمت '+p.done+' من '+p.all+' بند (تقييمك أنت، مش درجة تدقيق)'}
+var modal=h('div','pmodal');modal.innerHTML='<div class=
+1869	>'+(sc>=80?'🏆':sc>=50?'👍':'📚')+'</div><h3>نتيجتك: '+ok+' من '+Q.length+' ('+sc+'%)</h3><p>'+(sc>=80?'ممتاز يا بشمهندس!':sc>=50?'كويس، راجع البنود اللي غلطت فيها.':'محتاج مراجعة، افتح البنود وحاول تاني.')+'</p>'));if(sc>=80)confetti(90);var b=h('button','pbb','🔁 اختبار جديد');b.onclick=function(){runQuiz(box,list,title)};box.appendChild(b);if(list.length===1&&Q.length){S.quiz[list[0].id]=sc;save()}return}
+ var q=Q[i];var opts=shuf([{t:q.a,c:1}].concat(q.d.map(function(x){return{t:x,c:0}})));box.appendChild(h('div','pq','<small>سؤال '+(i+1)+' / '+Q.length+(title?' · '+esc(title):'')+'</small><h3>'+esc(q.q)+'</h3>'));
+ var fb=h('div','pfb');opts.forEach(function(o){var b=h('button','popt',esc(o.t));b.onclick=function(){if(b.dataset.d)return;$$('.popt',box).forEach(function(x){x.dataset.d=1;});b.classList.add(o.c?'right':'wrong');if(!o.c)$$('.popt',box).forEach(function(x){if(x.textContent===q.a)x.classList.add('right')});if(o.c)ok++;fb.innerHTML=(o.c?'✅ صح! ':'❌ لأ. ')+esc(q.why);fb.className='pfb show '+(o.c?'g':'b');var nx=h('button','pbb',i+1<Q.length?'التالي ←':'النتيجة');nx.onclick=function(){i++;step()};fb.appendChild(h('br'));fb.appendChild(nx)};box.appendChild(b)});box.appendChild(fb)}
+ if(!Q.length){box.innerHTML='<p>لا توجد بيانات كافية لاختبار.</p>';return}step()}
+function cardsDeck(box,list){var D=shuf(list.filter(function(n){return n.asks.length})),i=0;if(!D.length){box.innerHTML='<p>لا بطاقات.</p>';return}
+ function step(){var n=D[i];box.innerHTML='<small>بطاقة '+(i+1)+' / '+D.length+' · '+esc(n.num)+'</small>';var c=h('div','flip','<div class=
+1870	><b>سؤال المدقق</b><p>'+esc(n.asks[0])+'</p><em>اضغط للقلب 👆</em></div><div class=
+1871	><b>الجواب: '+esc(n.title)+'</b><p>'+esc(n.dos.slice(0,3).join(' · '))+'</p><p><b>أدلة:</b> '+esc(n.docs.slice(0,3).join(' / '))+'</p></div></div>');c.onclick=function(){c.classList.toggle('on')};box.appendChild(c);var row=h('div','prow');[['😕 لسه','0'],['🙂 تمام','1']].forEach(function(x){var b=h('button','pbb',x[0]);b.onclick=function(){S.cards[n.id]=+x[1];save();i=(i+1)%D.length;step()};row.appendChild(b)});box.appendChild(row)}step()}
+function sim(box,list){var pool=shuf(list.filter(function(n){return n.asks.length&&n.docs.length})),i=0,tot=0,got=0;
+ function step(){var n=pool[i%pool.length];box.innerHTML='<small>محاكاة تدقيق · سؤال '+(i+1)+' · نتيجتك '+got+'/'+tot+'</small><div class=
+1872	><span>🕵️</span><p>«'+esc(n.asks[0])+'»</p><small>بند '+esc(n.num)+' – '+esc(n.title)+'</small></div><p>اختار الأدلة اللي هتطلعها للمدقق:</p>';var correct=n.docs.slice(0,4),dist=others(n,
+1873	><span>'+esc(o.t)+'</span>');l.firstChild.onchange=function(){sel[k]=this.checked};ol.appendChild(l)});box.appendChild(ol);var b=h('button','pbb','قدّم الأدلة ✔');var fb=h('div','pfb');b.onclick=function(){var r=0,w=0;opts.forEach(function(o,k){if(sel[k]&&o.c)r++;if(sel[k]&&!o.c)w++});var miss=correct.length-r;var pc=Math.max(0,Math.round((r-w)/correct.length*100));tot++;if(pc>=75)got++;fb.className='pfb show '+(pc>=75?'g':'b');fb.innerHTML=(pc>=75?'✅ المدقق راضي. ':pc>=40?'⚠️ ناقص أو زيادة. ':'❌ المدقق مش مقتنع. ')+'قدمت '+r+' من '+correct.length+' مطلوبين'+(w?' و'+w+' مش مرتبطين':'')+'.<br><b>المطلوب:</b> '+esc(correct.join(' / '))+'<br>'+esc('الغلطة الشائعة: '+n.trap);b.style.display='none';var nx=h('button','pbb','سؤال تاني ←');nx.onclick=function(){i++;step()};fb.appendChild(h('br'));fb.appendChild(nx);if(pc>=75)confetti(30)};box.appendChild(b);box.appendChild(fb)}step()}
+bar.addEventListener('click',function(e){var a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='quiz')open(function(b){runQuiz(b,nodes,'شامل')});if(a==='cards')open(function(b){cardsDeck(b,nodes)});if(a==='sim')open(function(b){sim(b,nodes)});if(a==='reset'&&confirm('مسح كل تقدمك المحفوظ؟')){S={quiz:{},rate:{},cards:{}};save();location.reload()}});
+nodes.forEach(function(n){var p=h('div','play');p.innerHTML='<h4>🎮 تدرّب على البند</h4><div class=
+1874	>📝 اختبار</button><button class=
+1875	>🃏 بطاقة</button><button class=
+1876	>🎤 محاكاة</button></div><div class=
+1877	><b>قيّم جاهزيتك:</b><button data-r=
+1878	>✅ جاهز</button><button data-r=
+1879	>🟡 جزئي</button><button data-r=
+1880	>🔴 مش جاهز</button><span class=
+1881	></div>';n.el.appendChild(p);
+ var rv=$('.rv',p);function paint(){var r=S.rate[n.id];$$('.rate button',p).forEach(function(b){b.classList.toggle('on',r!=null&&+b.dataset.r===r)});rv.textContent=S.quiz[n.id]!=null?'آخر اختبار: '+S.quiz[n.id]+'%':'';n.el.dataset.status=r==null?'':(r==1?'ok':r==0.5?'mid':'no')}paint();
+ p.addEventListener('click',function(e){var t=e.target;if(t.dataset.r!=null&&t.dataset.r!==''){S.rate[n.id]=+t.dataset.r;save();paint();if(+t.dataset.r==1)confetti(25);return}var a=t.dataset.a;if(!a)return;var pin=$('.pin',p);pin.innerHTML='';pin.className='pin on';if(a==='q')runQuiz(pin,[n]);if(a==='c')cardsDeck(pin,[n]);if(a==='s')sim(pin,[n])})});
+dash()})();
+</script><script src=
+1882	><h2>محتاج تطبّق البنود دي في منشأتك؟</h2>
+<p>أراجع وضع المنشأة الحالي وأحدد الفجوات، وأساعد فريقك يبني النظام ويجهّز للتفتيش أو الشهادة.</p>
+<div class=
+1883	>اسأل عن الدليل عبر واتساب</a><a class=
+1884	>استشارات المنشآت</a><a class=
+1885	>سابقة الأعمال</a></div>
+</section>
+<footer class=
+1886	>م. أكرم صبري <span>&middot;</span> استشاري سلامة الغذاء والجودة</p>
+<nav class=
+1887	>الرئيسية</a><a href=
+1888	>استشارات المنشآت</a><a href=
+1889	>سابقة الأعمال</a><a href=
+1890	>التدريب والامتحانات</a><a href=
+1891	>الخبرات</a><a href=
+1892	>آراء العملاء</a><a href=
+1893	>أدوات الجودة</a><a href=
+1894	>أدلة المواصفات</a><a href=
+1895	>مقالات سلامة الغذاء</a><a href=
+1896	>أسئلة المصانع والمطاعم</a><a href=
+1897	>التحقق من شهادة</a><a href=
+1898	>تواصل</a></nav>
+<div class=
+1899	>واتساب خطوة</a></div>
+<p class=
+1900	>&copy; م. أكرم صبري &mdash; استشاري سلامة الغذاء والجودة</p>
+</div></footer>
+<script src=
