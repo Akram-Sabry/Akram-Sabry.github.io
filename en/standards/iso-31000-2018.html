@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>ISO 31000:2018 interactive guide: risk management | Akram Sabry</title>
+<meta content="Clause-by-clause practical guide to ISO 31000:2018 risk management principles, framework and process, with auditor questions, evidence and a 90-day plan." name="description"/>
+<style>*,*::before,*::after{box-sizing:border-box}
+:root{
+ --navy:#0E2A47;--navy2:#173D63;--gold:#B8901F;--gold2:#D9B24C;--gold-l:#F3E7C4;
+ --cream:#FAF6EC;--paper:#FFFFFF;--ink:#1B2430;--muted:#5B6879;--line:#E6DCC6;
+ --ok:#0E7C66;--warn:#B54708;--bad:#B42318;--info:#1F6F8B;
+ --shadow:0 10px 28px rgba(14,42,71,.08);--radius:16px;
+}
+[data-theme="dark"]{
+ --navy:#0A1A2B;--navy2:#12304E;--gold:#D9B24C;--gold2:#EBCF80;--gold-l:#3A3320;
+ --cream:#0E1620;--paper:#16212D;--ink:#E8EEF5;--muted:#A3B1C2;--line:#28323F;
+ --ok:#3FB59B;--warn:#E29A5C;--bad:#EF8074;--info:#6FB3CC;
+ --shadow:0 10px 28px rgba(0,0,0,.4);
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+ margin:0;background:var(--cream);color:var(--ink);
+ font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Arial",sans-serif;
+ font-size:16px;line-height:1.85;
+ -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.45;margin:0}
+a{color:var(--navy2);text-decoration:none}
+[data-theme="dark"] a{color:var(--gold2)}
+img{max-width:100%}
+/* ---------------- header ---------------- */
+.top{
+ position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:10px 20px;background:linear-gradient(100deg,var(--navy),var(--navy2) 70%);
+ color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 6px 20px rgba(14,42,71,.18);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}
+.brand .bt{display:flex;flex-direction:column;min-width:0}
+.brand b{font-size:17px;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif}
+.brand small{font-size:12px;opacity:.82;color:#F4EAD0}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
+.searchwrap{position:relative}
+#q{
+ width:230px;max-width:44vw;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.28);
+ background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:14px;
+}
+#q::placeholder{color:rgba(255,255,255,.72)}
+#q:focus{outline:2px solid var(--gold2);background:rgba(255,255,255,.2)}
+#qcount{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--gold2);pointer-events:none}
+.pg{font-size:12px;color:#F4EAD0;background:rgba(0,0,0,.18);padding:4px 9px;border-radius:20px;white-space:nowrap}
+.btn{
+ appearance:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;
+ padding:8px 13px;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1300;font-weight:700}
+.btn.gold:hover{background:var(--gold2)}
+.btn.big{padding:11px 20px;font-size:15px}
+.btn.danger{background:transparent;border-color:rgba(180,35,24,.5);color:#B42318}
+[data-theme="dark"] .btn.danger{color:#EF8074}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* ---------------- chips ---------------- */
+.chips{
+ display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 20px;background:var(--paper);
+ border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:50;
+}
+.chip-lbl{font-size:12px;color:var(--muted)}
+.chip{
+ border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:20px;
+ padding:4px 12px;font-family:inherit;font-size:13px;cursor:pointer;transition:.15s;
+}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+[data-theme="dark"] .chip.on{background:var(--gold);color:#1A1300;border-color:var(--gold)}
+.chipinfo{font-size:12px;color:var(--muted);margin-inline-start:auto}
+/* ---------------- layout ---------------- */
+.wrap{display:grid;grid-template-columns:286px minmax(0,1fr);gap:26px;max-width:1200px;margin:0 auto;padding:22px 20px 70px}
+#nav{
+ position:sticky;top:118px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;
+ background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;
+ box-shadow:var(--shadow);font-size:13.5px;
+}
+#nav::-webkit-scrollbar{width:8px}
+#nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.ngroup{margin-bottom:12px}
+.glabel{
+ display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.2px;
+ padding:2px 8px;border-inline-start:3px solid var(--gold);margin-bottom:5px;
+}
+#nav a{
+ display:block;padding:5px 9px;border-radius:8px;color:var(--ink);font-size:13px;line-height:1.5;
+ border-inline-start:2px solid transparent;
+}
+#nav a:hover{background:var(--cream)}
+#nav a.active{background:var(--gold-l);border-inline-start-color:var(--gold);font-weight:700}
+[data-theme="dark"] #nav a:hover{background:#1D2A38}
+[data-theme="dark"] #nav a.active{background:#2A2A1C}
+.ln{display:inline-block;min-width:34px;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+#nav.dim a{opacity:.35}
+#nav a.match{opacity:1;background:var(--cream)}
+#navmask{display:none}
+main{min-width:0}
+/* ---------------- pages & sections ---------------- */
+.page{margin-bottom:34px}
+.gh{
+ font-size:22px;color:#fff;background:linear-gradient(100deg,var(--gc,#0E2A47),color-mix(in srgb,var(--gc,#0E2A47) 62%,#000));
+ padding:10px 16px;border-radius:12px;margin:34px 0 16px;border-inline-start:6px solid var(--gold);
+ box-shadow:var(--shadow);
+}
+.page > .gh:first-child{margin-top:0}
+.lead{color:var(--muted);margin:0 0 14px}
+.fine{font-size:12.5px;color:var(--muted)}
+/* ---------------- cover ---------------- */
+.cover{
+ background:
+  radial-gradient(1200px 300px at 90% -20%,rgba(184,144,31,.22),transparent 60%),
+  linear-gradient(160deg,var(--navy),var(--navy2));
+ color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.55fr .85fr;gap:28px;
+ box-shadow:0 18px 44px rgba(14,42,71,.28);position:relative;overflow:hidden;
+}
+.cover::after{content:"";position:absolute;inset-inline-start:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;border:26px solid rgba(255,255,255,.05)}
+.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--gold2);font-weight:700;margin-bottom:8px}
+.cover h1{font-size:34px;line-height:1.3;margin-bottom:8px}
+.cov-sub{font-size:17px;color:#EADFC6;margin:0 0 6px}
+.cov-meta{font-size:13px;color:#C9D3DF;margin:0 0 18px}
+.cov-author{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:10px 12px;border-radius:14px;flex-wrap:wrap}
+.cov-author > img:first-child{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}
+.cov-author b{font-size:15px}
+.cov-author small{font-size:12px;color:#D6DEE8}
+.contacts{display:flex;gap:12px;font-size:12px;color:var(--gold2);margin-top:4px;flex-wrap:wrap}
+.qr{width:74px;height:74px;margin-inline-start:auto;background:#fff;padding:3px;border-radius:8px}
+.cov-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cov-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--gold2);font-family:"Noto Kufi Arabic",sans-serif}
+.stat span{font-size:11.5px;color:#D6DEE8}
+.note-box{
+ margin-top:16px;background:var(--gold-l);border:1px solid var(--gold);border-inline-start:5px solid var(--gold);
+ padding:13px 16px;border-radius:12px;font-size:13.5px;color:#4A3A00;
+}
+[data-theme="dark"] .note-box{color:var(--gold2)}
+/* ---------------- cards ---------------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.card h4{font-size:15px;margin-bottom:6px;color:var(--navy2)}
+[data-theme="dark"] .card h4{color:var(--gold2)}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+/* ---------------- node ---------------- */
+.node{
+ background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+ padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow);
+ border-top:3px solid var(--gc,var(--gold));scroll-margin-top:110px;
+}
+.node.hide{display:none}
+.nhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.badge{
+ background:var(--navy);color:var(--gold2);font-weight:700;font-size:13px;padding:3px 10px;border-radius:8px;
+ font-variant-numeric:tabular-nums;letter-spacing:.3px;
+}
+[data-theme="dark"] .badge{background:var(--gold);color:#1A1300}
+.nhead h3{font-size:18.5px;flex:1;min-width:180px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;order:3;flex-basis:100%;margin-top:2px}
+.tg{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:var(--cream)}
+[data-theme="dark"] .tg{background:#1D2A38}
+.tg-new26{color:#7A4E9B;border-color:#CBB6E0;background:#F4EEFA}
+.tg-climate{color:#0E7C66;border-color:#A9D8CC;background:#EAF7F3}
+.tg-ethics{color:#8C3B5A;border-color:#E3B9C6;background:#FBEDF2}
+.tg-risk{color:#B54708;border-color:#EFC7A8;background:#FDF1E7}
+.tg-change{color:#1F6F8B;border-color:#AFD3DF;background:#EAF4F8}
+.tg-docs,.tg-records{color:#5B6470;border-color:#D3D8DE;background:#F2F4F6}
+[data-theme="dark"] .tg{background:#1D2A38;color:var(--muted);border-color:#2C3947}
+.idea{margin:0 0 12px;font-size:15.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.box{border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.b-do{background:linear-gradient(180deg,rgba(14,124,102,.07),transparent)}
+.b-ask{background:linear-gradient(180deg,rgba(31,111,139,.07),transparent)}
+.box h4{font-size:13.5px;margin-bottom:6px;color:var(--navy2)}
+[data-theme="dark"] .box h4{color:var(--gold2)}
+.box ul,.box ol{margin:0;padding-inline-start:18px}
+.box li{font-size:14px;margin-bottom:4px}
+.ex,.trap{margin:0 0 8px;font-size:14px;padding:9px 12px;border-radius:10px}
+.ex{background:rgba(184,144,31,.09);border-inline-start:4px solid var(--gold)}
+.trap{background:rgba(180,35,24,.07);border-inline-start:4px solid var(--bad)}
+.ex b,.trap b{font-size:12.5px;display:block;margin-bottom:2px}
+.docbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.docbox summary{cursor:pointer;font-size:13.5px;color:var(--navy2);font-weight:700}
+[data-theme="dark"] .docbox summary{color:var(--gold2)}
+.docwrap{overflow-x:auto;margin-top:8px}
+/* ---------------- tables ---------------- */
+.tblwrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{background:var(--navy);color:#fff;font-weight:700;text-align:start;padding:9px 11px;font-size:12.5px;white-space:nowrap}
+[data-theme="dark"] .tbl th{background:#12304E}
+.tbl td{padding:8px 11px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even){background:rgba(14,42,71,.03)}
+[data-theme="dark"] .tbl tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+.tbl .code{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-size:12.5px}
+.tbl .src{color:var(--muted);font-size:12.5px}
+.tbl.wide td:last-child{min-width:220px}
+/* ---------------- roadmap ---------------- */
+.roadgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.road{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:3px solid var(--gold);box-shadow:var(--shadow)}
+.road h4{font-size:14px;margin-bottom:6px;color:var(--navy2)}
+[data-theme="dark"] .road h4{color:var(--gold2)}
+.road ul{margin:0;padding-inline-start:18px;font-size:13.5px;color:var(--muted)}
+.road li{margin-bottom:4px}
+/* ---------------- docs page ---------------- */
+.docfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.docfilter input{
+ padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+ font-family:inherit;font-size:14px;min-width:220px;
+}
+.docfilter .btn{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.docfilter .btn:hover{background:var(--cream)}
+.docfilter .btn.gold{background:var(--gold);color:#1A1300;border-color:var(--gold)}
+/* ---------------- assessment ---------------- */
+.assess-top{display:flex;gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:18px;flex-wrap:wrap}
+.ring{position:relative;width:120px;height:120px;flex:0 0 auto}
+.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.rbg{stroke:var(--line)}
+.rfg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset .5s}
+.ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringtxt b{font-size:22px;font-family:"Noto Kufi Arabic",sans-serif}
+.ringtxt small{font-size:11px;color:var(--muted)}
+.assess-sum{flex:1;min-width:240px}
+.assess-sum p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px}
+.counts span{padding:3px 10px;border-radius:20px;border:1px solid var(--line)}
+.counts .c2{color:var(--ok);border-color:var(--ok)}
+.counts .c1{color:var(--warn);border-color:var(--warn)}
+.counts .c0{color:var(--bad);border-color:var(--bad)}
+.counts .cna{color:var(--muted)}
+.counts .cun{color:var(--muted);border-style:dashed}
+.assess-btns{display:flex;gap:8px;flex-wrap:wrap}
+.assess-btns .btn{background:var(--cream);color:var(--ink);border-color:var(--line)}
+.assess-btns .btn.gold{background:var(--gold);color:#1A1300;border-color:var(--gold)}
+.assess-btns .btn:hover{background:var(--gold-l)}
+.ablock{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px;margin-bottom:14px;box-shadow:var(--shadow);border-inline-start:5px solid var(--gc,var(--gold))}
+.ablock h3{font-size:17px;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.apct{font-size:12.5px;background:var(--cream);border:1px solid var(--line);padding:2px 10px;border-radius:20px;color:var(--muted);font-family:inherit}
+.agroup{padding:10px 0 2px;border-bottom:1px dashed var(--line)}
+.agroup:last-child{border-bottom:0}
+.agroup h4{font-size:14px;margin-bottom:8px;color:var(--navy2)}
+[data-theme="dark"] .agroup h4{color:var(--gold2)}
+.agroup h4 small{font-weight:400;color:var(--muted);font-size:12.5px}
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.req:last-child{border-bottom:0}
+.rt{font-size:14px}
+.rn{font-size:11.5px;color:var(--muted);background:var(--cream);border:1px solid var(--line);padding:1px 6px;border-radius:6px;margin-inline-end:5px}
+.seg{display:flex;gap:4px;align-self:start}
+.seg button{
+ border:1px solid var(--line);background:var(--cream);color:var(--muted);font-family:inherit;font-size:12px;
+ padding:4px 9px;border-radius:8px;cursor:pointer;transition:.12s;white-space:nowrap;
+}
+.seg button:hover{border-color:var(--gold)}
+.seg button[aria-pressed="true"][data-v="2"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.seg button[aria-pressed="true"][data-v="1"]{background:var(--warn);color:#fff;border-color:var(--warn)}
+.seg button[aria-pressed="true"][data-v="0"]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.seg button[aria-pressed="true"][data-v="na"]{background:var(--muted);color:#fff;border-color:var(--muted)}
+.note{
+ grid-column:1 / -1;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);
+ padding:5px 9px;font-family:inherit;font-size:13px;
+}
+.note:focus{background:var(--paper)}
+/* ---------------- misc ---------------- */
+.srclist{margin:0;padding-inline-start:20px;font-size:14px}
+.srclist li{margin-bottom:6px}
+#toast{
+ position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;
+ background:var(--navy);color:#fff;padding:10px 18px;border-radius:30px;font-size:13.5px;
+ box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:200;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+/* ---------------- responsive ---------------- */
+@media (max-width:1000px){
+ .cover{grid-template-columns:1fr}
+ .cov-right{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:860px){
+ .wrap{grid-template-columns:1fr;padding:16px 14px 60px}
+ #nav{
+  position:fixed;inset-block:0;inset-inline-start:0;width:290px;max-height:none;height:100%;
+  border-radius:0;z-index:80;transform:translateX(-105%);transition:transform .22s ease;
+ }
+ html[dir="rtl"] #nav{transform:translateX(105%)}
+ #nav.open{transform:none!important}
+ #navmask{display:block;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:70;opacity:0;pointer-events:none;transition:.2s}
+ #navmask.on{opacity:1;pointer-events:auto}
+ .grid2{grid-template-columns:1fr}
+ .chips{top:auto;position:static}
+ #navBtn{display:inline-flex}
+ .req{grid-template-columns:1fr}
+ .seg{flex-wrap:wrap}
+ .cover h1{font-size:26px}
+}
+@media (min-width:861px){#navBtn{display:none}}
+@media (max-width:560px){
+ .brand b{font-size:14.5px}
+ .brand small{display:none}
+ #q{width:150px}
+ .cov-right{grid-template-columns:1fr 1fr}
+ .top{padding:8px 12px;gap:8px}
+ .chips{padding:8px 12px}
+}
+/* ---------------- print ---------------- */
+@media print{
+ :root{--shadow:none}
+ body{background:#fff;color:#000;font-size:11.5pt}
+ .top,.chips,#nav,#navmask,#toast,.cov-cta,.docfilter,.assess-btns,.seg,.btn,#p-howto{display:none!important}
+ .wrap{display:block;padding:0;max-width:none}
+ .cover{background:#fff;color:#000;border:2px solid #0E2A47;box-shadow:none;padding:18px}
+ .cover h1{color:#0E2A47}
+ .cov-sub,.cov-meta,.cov-author small,.contacts,.stat span{color:#333}
+ .stat b{color:#0E2A47}
+ .note-box{background:#fff;border:1px solid #999;color:#000}
+ .node,.ablock,.card,.road,.tblwrap{break-inside:avoid;box-shadow:none;border:1px solid #bbb}
+ .gh{background:#0E2A47!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tbl th{background:#0E2A47!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .docbox>div{display:block!important}
+ .note{border:0;border-bottom:1px solid #ccc;background:#fff}
+ body.gaps-only .node,body.gaps-only .page:not(#p-assess),body.gaps-only .ablock .agroup:not(.has-gap),body.gaps-only .req:not(.is-gap){display:none!important}
+ body.gaps-only #p-assess{display:block!important}
+ body.gaps-only .ablock .agroup.has-gap{display:block!important}
+ body.gaps-only .agroup h4{display:none}
+ a{color:#000;text-decoration:none}
+}
+/* ---------------- audit checklist ---------------- */
+.aud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.aud:last-child{border-bottom:0}
+.seg.v4 button[aria-pressed="true"][data-v="ok"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.seg.v4 button[aria-pressed="true"][data-v="nc"]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.seg.v4 button[aria-pressed="true"][data-v="ofi"]{background:var(--warn);color:#fff;border-color:var(--warn)}
+.seg.v4 button[aria-pressed="true"][data-v="na"]{background:var(--muted);color:#fff;border-color:var(--muted)}
+/* ---------------- gap bars ---------------- */
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.bar{display:grid;grid-template-columns:1fr;gap:4px}
+.bar .bl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.bar .bl b{color:var(--ink);font-weight:700}
+.btrack{height:9px;background:var(--cream);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:20px;transition:width .4s}
+.prio{font-size:11.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);white-space:nowrap;display:inline-block}
+.prio.p0{color:var(--bad);border-color:var(--bad);background:rgba(180,35,24,.06)}
+.prio.p1{color:var(--warn);border-color:var(--warn);background:rgba(181,71,8,.06)}
+.prio.p2{color:var(--muted)}
+/* gap cards */
+.gapcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);border-inline-start:4px solid var(--gold)}
+.ghead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge.sm{font-size:11.5px;padding:1px 8px}
+.gtitle{font-size:12.5px;color:var(--muted);font-weight:700}
+.gstatus{font-size:11.5px;color:var(--muted);background:var(--cream);border:1px solid var(--line);padding:1px 8px;border-radius:20px}
+.gtext{margin:0 0 10px;font-size:14.5px}
+.gfields{display:grid;grid-template-columns:1.6fr .8fr .8fr;gap:8px}
+.gfields label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.gfields input{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:13px;width:100%}
+.gfields input:focus{background:var(--paper);border-color:var(--gold)}
+@media (max-width:700px){.gfields{grid-template-columns:1fr}}
+#gapTbl{min-width:1020px;table-layout:fixed}
+#gapTbl th:nth-child(1),#gapTbl td:nth-child(1){width:78px}
+#gapTbl th:nth-child(2),#gapTbl td:nth-child(2){width:270px}
+#gapTbl th:nth-child(3),#gapTbl td:nth-child(3){width:88px}
+#gapTbl th:nth-child(4),#gapTbl td:nth-child(4){width:92px}
+#gapTbl th:nth-child(5),#gapTbl td:nth-child(5){width:250px}
+#gapTbl th:nth-child(6),#gapTbl td:nth-child(6){width:110px}
+#gapTbl th:nth-child(7),#gapTbl td:nth-child(7){width:130px}
+#gapTbl td{vertical-align:middle}
+#gapTbl td input{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:7px;padding:4px 7px;font-family:inherit;font-size:12.5px;width:100%;min-width:90px}
+#gapTbl td input:focus{background:var(--paper)}
+#gapTbl td.act input{min-width:180px}
+/* ---------------- templates ---------------- */
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.tpl{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);border-top:3px solid var(--gold)}
+.tplhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.tplhead h4{font-size:15px;color:var(--navy2)}
+[data-theme="dark"] .tplhead h4{color:var(--gold2)}
+.tplp{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.tplcols{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.colchip{font-size:11px;background:var(--cream);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:1px 6px}
+.tpl details summary{cursor:pointer;font-size:12.5px;color:var(--navy2)}
+[data-theme="dark"] .tpl details summary{color:var(--gold2)}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+@media print{
+ .tpl,.bars,.bar{break-inside:avoid}
+ /* gap cards */
+.gapcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);border-inline-start:4px solid var(--gold)}
+.ghead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge.sm{font-size:11.5px;padding:1px 8px}
+.gtitle{font-size:12.5px;color:var(--muted);font-weight:700}
+.gstatus{font-size:11.5px;color:var(--muted);background:var(--cream);border:1px solid var(--line);padding:1px 8px;border-radius:20px}
+.gtext{margin:0 0 10px;font-size:14.5px}
+.gfields{display:grid;grid-template-columns:1.6fr .8fr .8fr;gap:8px}
+.gfields label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.gfields input{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:13px;width:100%}
+.gfields input:focus{background:var(--paper);border-color:var(--gold)}
+@media (max-width:700px){.gfields{grid-template-columns:1fr}}
+#gapTbl{min-width:1020px;table-layout:fixed}
+#gapTbl th:nth-child(1),#gapTbl td:nth-child(1){width:78px}
+#gapTbl th:nth-child(2),#gapTbl td:nth-child(2){width:270px}
+#gapTbl th:nth-child(3),#gapTbl td:nth-child(3){width:88px}
+#gapTbl th:nth-child(4),#gapTbl td:nth-child(4){width:92px}
+#gapTbl th:nth-child(5),#gapTbl td:nth-child(5){width:250px}
+#gapTbl th:nth-child(6),#gapTbl td:nth-child(6){width:110px}
+#gapTbl th:nth-child(7),#gapTbl td:nth-child(7){width:130px}
+#gapTbl td{vertical-align:middle}
+#gapTbl td input{border:0;background:#fff}
+}
+.emo{font-size:1.6rem;margin-inline-end:.4rem;display:inline-block;animation:pop .6s ease both}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.node{transition:transform .25s,box-shadow .25s;opacity:0;transform:translateY(18px)}
+.node.in{opacity:1;transform:none;transition:opacity .6s,transform .6s,box-shadow .25s}
+.node:hover{box-shadow:0 8px 24px rgba(14,42,71,.18)}
+.box{transition:transform .2s}.box:hover{transform:translateY(-2px)}
+.scorebox{background:linear-gradient(90deg,#fff4d6,#fff);border-inline-start:5px solid #C9A24B;padding:.6rem .8rem;border-radius:8px;margin:.5rem 0;font-weight:500}
+.mini{margin-inline-start:auto;position:relative;width:38px;height:38px;flex:none}
+.mini svg{transform:rotate(-90deg);width:38px;height:38px}
+.mbg{fill:none;stroke:#e3e6ea;stroke-width:4}.mfg{fill:none;stroke:#2e9e5b;stroke-width:4;stroke-linecap:round;stroke-dasharray:94.2;stroke-dashoffset:94.2;transition:stroke-dashoffset .5s}
+.mini i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:700}
+.selfchk{margin-top:.8rem;background:#f4f8fc;border:1px dashed #9fb5cc;border-radius:10px;padding:.7rem}
+.selfchk h4{margin:0 0 .4rem}
+.evc{display:flex;gap:.5rem;align-items:center;padding:.3rem .2rem;cursor:pointer;border-radius:6px;transition:background .2s}
+.evc:hover{background:#e6eef7}.evc input{width:18px;height:18px;accent-color:#2e9e5b}
+.evc input:checked+span{color:#2e9e5b;text-decoration:line-through;text-decoration-color:#2e9e5b66}
+.verdict{margin-top:.4rem;font-weight:700}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:9999;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.badge{transition:transform .2s}.node:hover .badge{transform:scale(1.12)}
+.btn{transition:transform .15s}.btn:active{transform:scale(.94)}
+@media(max-width:700px){.emo{font-size:1.3rem}.mini{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.node,.emo{animation:none;transition:none;opacity:1;transform:none}}
+
+/* personal photo prominence */
+.brand img.hdrme{width:64px;height:64px;border:3px solid var(--gold2);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cov-author{align-items:center;gap:18px;padding:16px}
+.cov-author img.coverme{width:150px;height:196px;border-radius:16px;object-fit:cover;object-position:50% 20%;border:3px solid #C9A24B;box-shadow:0 8px 24px rgba(0,0,0,.4);flex:none}
+.cov-author b{font-size:21px}
+.cov-author .contacts{font-size:15px}
+@media(max-width:700px){.brand img.hdrme{width:50px;height:50px}.cov-author{flex-wrap:wrap;justify-content:center;text-align:center}.cov-author img.coverme{width:130px;height:170px}}
+.playbar{position:fixed;bottom:12px;inset-inline:12px auto;z-index:900;display:flex;gap:.5rem;align-items:center;background:#0E2A47;color:#fff;padding:.5rem .8rem;border-radius:40px;box-shadow:0 6px 24px rgba(0,0,0,.3);flex-wrap:wrap;max-width:calc(100vw - 24px)}
+.pbring{position:relative;width:42px;height:42px;flex:none}.pbring svg{transform:rotate(-90deg);width:42px;height:42px}.pbring .mbg{stroke:#ffffff33}.pbring .mfg{stroke:#C9A24B}.pbring i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:700}
+.pbinfo{display:flex;flex-direction:column;font-size:.8rem;line-height:1.2}.pbsub{opacity:.75;font-size:.68rem}
+.pbb{background:#C9A24B;color:#0E2A47;border:0;border-radius:20px;padding:.45rem .8rem;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}.pbb:hover{transform:translateY(-2px)}.pbb:active{transform:scale(.94)}.pbx{background:#ffffff22;color:#fff}
+.pmodal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:12px}.pmodal.on{display:flex}
+.pcard{background:#fff;color:#1b2430;border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:1.2rem;position:relative}
+.pclose{position:absolute;inset-inline-start:10px;top:10px;border:0;background:#eee;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.popt{display:block;width:100%;text-align:start;margin:.4rem 0;padding:.7rem .8rem;border:2px solid #d5dde6;border-radius:10px;background:#fff;color:inherit;font:inherit;cursor:pointer;transition:all .2s}.popt:hover{border-color:#C9A24B;transform:translateX(-3px)}
+.popt.right{background:#dff5e6;border-color:#2e9e5b}.popt.wrong{background:#fde2e2;border-color:#d94f4f}
+.pfb{display:none;margin-top:.6rem;padding:.7rem;border-radius:10px}.pfb.show{display:block}.pfb.g{background:#e8f7ee}.pfb.b{background:#fdecec}
+.pres{text-align:center}.pbig{font-size:3.5rem}
+.flip{perspective:900px;height:210px;margin:.8rem 0;cursor:pointer}.fin{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.flip.on .fin{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:1rem;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:auto}.ff{background:linear-gradient(135deg,#0E2A47,#27507d);color:#fff}.fb{background:#fff4d6;color:#1b2430;transform:rotateY(180deg);border:2px solid #C9A24B}
+.prow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.aud{background:#f1f4f8;border-inline-start:5px solid #0E2A47;padding:.8rem;border-radius:10px;margin:.6rem 0}.aud span{font-size:1.6rem}.aud p{font-size:1.1rem;font-weight:700;margin:.3rem 0}
+.play{margin-top:.8rem;padding:.7rem;border-radius:10px;background:#fbf7ec;border:1px solid #e6d8ae}.play h4{margin:0 0 .4rem}
+.rate{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}.rate button{border:2px solid #ccc;background:#fff;border-radius:18px;padding:.3rem .7rem;font:inherit;cursor:pointer;transition:all .2s}.rate button.on{border-color:#0E2A47;background:#0E2A47;color:#fff}.rv{font-size:.8rem;opacity:.8}
+.pin{display:none;margin-top:.6rem;padding:.8rem;background:#fff;border-radius:10px;border:1px dashed #C9A24B}.pin.on{display:block}
+.node[data-status=ok]{box-shadow:inset 6px 0 0 #2e9e5b}.node[data-status=mid]{box-shadow:inset 6px 0 0 #e0a800}.node[data-status=no]{box-shadow:inset 6px 0 0 #d94f4f}
+[data-theme=dark] .scorebox{background:#3a3220;color:#f3e7c4}[data-theme=dark] .selfchk,[data-theme=dark] .play,[data-theme=dark] .pin{background:#1c2733;color:#e8edf3;border-color:#3d526b}[data-theme=dark] .evc:hover{background:#26364a}[data-theme=dark] .popt,[data-theme=dark] .rate button{background:#1c2733;color:#e8edf3;border-color:#3d526b}[data-theme=dark] .pcard{background:#15202c;color:#e8edf3}[data-theme=dark] .aud{background:#1c2733}[data-theme=dark] .fb{background:#3a3220;color:#f3e7c4}[data-theme=dark] .pfb.g{background:#173a27}[data-theme=dark] .pfb.b{background:#3d1d1d}
+body{padding-bottom:84px}
+@media(max-width:700px){.playbar{border-radius:20px;inset-inline:6px;bottom:6px}.pbb{padding:.4rem .6rem;font-size:.8rem}}
+.sims .evc input:checked+span{text-decoration:none;color:#0E2A47;font-weight:700}[data-theme=dark] .sims .evc input:checked+span{color:#C9A24B}
+.khcta{margin:26px auto 34px;max-width:960px;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow)}
+.khcta h2{margin:0 0 8px;font-size:19px;font-family:inherit}
+.khcta p{margin:0 0 14px;font-size:15px;color:var(--muted);line-height:1.8}
+.khcta-btns{display:flex;flex-wrap:wrap;gap:10px}
+.khcta-b{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--cream);color:var(--navy2);text-decoration:none}
+.khcta-b.khcta-primary{background:var(--gold);border-color:var(--gold);color:#1B2430}
+@media(max-width:560px){.khcta{margin:20px 14px 26px;padding:18px 16px}.khcta-btns{flex-direction:column}.khcta-b{width:100%}}
+</style>
+<style>/*v5*/
+@media (max-width:600px){
+#auditList .aud{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:.7rem}
+#auditList .aud .rt{min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.6}
+#auditList .aud .seg{display:flex;flex-wrap:wrap;gap:6px}
+#auditList .aud .seg button{flex:1 1 40%}
+#auditList .aud .note{width:100%;min-width:0;box-sizing:border-box}
+.top{flex-wrap:nowrap!important;gap:6px!important;padding:6px 8px!important;min-height:0}
+.top .brand{flex:none;gap:0}
+.top .brand img{width:34px!important;height:34px!important}
+.top .brand .bt{display:none!important}
+.top .tools{flex:1 1 auto;min-width:0;flex-wrap:nowrap!important;gap:5px!important;margin-inline-start:0}
+.top .searchwrap{flex:1 1 auto;min-width:0}
+.top .searchwrap input{width:100%;min-width:0;box-sizing:border-box;padding:6px 8px}
+.top #qcount{display:none}
+.top #pg{display:none}
+.top .btn{padding:6px 9px;font-size:13px;flex:none}
+.hm{display:none}
+
+.playbar{flex-wrap:nowrap!important;gap:.35rem!important;padding:.3rem .5rem!important;bottom:6px;justify-content:center}
+.playbar .pbinfo{display:flex!important;max-width:84px}
+.playbar .pbinfo b{font-size:.78rem}
+.playbar .pbsub{display:none}
+.chips{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;padding-block:6px!important}
+.chips .chip{flex:none}
+.chips .chip-lbl,.chips .chipinfo{display:none}
+.hs{font-size:11px;margin-inline-end:3px}
+.playbar .pbt{display:none}
+.playbar .pbb{padding:.45rem .7rem;font-size:1rem}
+.playbar .pbring{flex:none}
+}
+#nores{display:none;text-align:center;padding:24px;color:#4a5a6c;font-size:16px}
+
+.hs{display:none}
+@media (max-width:600px){.hs{display:inline}}
+#auditList .aud .rn{font-size:.85rem;display:inline-block;background:#e6ecf3;border-radius:6px;padding:0 6px;margin-inline-end:6px}
+</style><style>/*face*/.coverme{width:150px!important;height:150px!important;border-radius:50%!important;object-fit:cover!important;object-position:50% 20%!important}@media(max-width:600px){.coverme{width:132px!important;height:132px!important}}</style><link href="/assets/site-nav.css" rel="stylesheet"/>
+<link href="https://akram-sabry.github.io/en/standards/iso-31000-2018.html" rel="canonical"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO 31000:2018 interactive guide", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://akram-sabry.github.io/#person", "name": "أكرم صبري"}, "publisher": {"@type": "Organization", "name": "م. أكرم صبري — استشاري سلامة الغذاء والجودة"}, "mainEntityOfPage": "https://akram-sabry.github.io/standards/iso-31000-2018.html", "isPartOf": {"@type": "WebSite", "name": "أكرم صبري", "url": "https://akram-sabry.github.io/"}}</script>
+<link href="https://akram-sabry.github.io/standards/iso-31000-2018.html" hreflang="ar" rel="alternate"/><link href="https://akram-sabry.github.io/en/standards/iso-31000-2018.html" hreflang="en" rel="alternate"/><link href="https://akram-sabry.github.io/standards/iso-31000-2018.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header class="khnav khnav--sticky" id="khnav">
+<div class="khnav-in">
+<a class="khnav-brand" href="/en/">Akram Sabry<span>.</span></a>
+<nav aria-label="Main navigation" class="khnav-nav"><a href="/en/">Home</a><a href="/en/consulting.html">Consulting</a><a href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training &amp; exams</a><a href="/en/tools.html">Tools</a><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/contact.html">Contact</a></nav>
+<div class="khnav-end">
+<div class="khnav-lang"><a href="/standards/iso-31000-2018.html" hreflang="ar" lang="ar">AR</a><a aria-current="true" href="/en/standards/iso-31000-2018.html" hreflang="en" lang="en">EN</a></div>
+<button aria-controls="khnav-sheet" aria-expanded="false" aria-label="Open menu" class="khnav-burger" type="button"><i></i><i></i><i></i></button>
+</div>
+</div>
+<div aria-label="Menu" aria-modal="true" class="khnav-sheet" id="khnav-sheet" role="dialog">
+<div class="khnav-sheet-top"><strong>Menu</strong><button aria-label="Close menu" class="khnav-close" type="button">×</button></div>
+<a href="/en/">Home</a><a href="/en/consulting.html">Consulting</a><a href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training &amp; exams</a><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/contact.html">Contact</a>
+<div class="khnav-grp">Tools</div>
+<a class="khnav-sub" href="/en/tools.html">Quality tools</a><a class="khnav-sub" href="/standards/">Standards guides</a><a class="khnav-sub" href="/certificate-verification/">Certificate check</a><a class="khnav-sub" href="https://akram-standards-private.pages.dev/" rel="noopener" target="_blank">Procedures generator</a>
+<a class="khnav-cta" href="/en/contact.html">Talk to Akram</a>
+</div>
+</header>
+<header class="top">
+<div class="brand">
+<img alt="Akram Sabry" class="hdrme" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCADwAPADASIAAhEBAxEB/8QAHQAAAgIDAQEBAAAAAAAAAAAAAgMEBQEGBwAICf/EAEYQAAIBAwICCAQCBwUFCQEAAAECAwAEEQUhEjEGEyJBUWFxgQcUMpEVoSMzQkNScrEWNGKSwURjgtHxCBckJVNzk6Lh8P/EABoBAAIDAQEAAAAAAAAAAAAAAAABAgMFBAb/xAAnEQACAgEDAwQDAQEAAAAAAAAAAQIRAwQSITFBURMyYYEFM3EiFP/aAAwDAQACEQMRAD8As1G1PTI3pVSYxnAxWGbpIjXIFca+M109rJBCORIrtcCjauNfGeESajbZGdxt7VZi/YivO6xs45FcEtktt51YxXKbKWQg+NR+piGzIKNIIXOAg9q1XyZK/pYpb2snev3ojpluwPDwmoAtlUjHEPes9QVP65x71CnZKyQ2lQHPZFIfSE4tiQPWh6ubi7Nw1GGu12E+3nTpibRg6TEVws3a8KivpUiHZzTi9313WcYJFGbm6PNVNNJj4ZENhOvJzQG3uVP1VNN1OOcINCbl/wBq3NPnyR4IRjuO8A+1KZZ+ZiBqx+bTG8JFeFxC22CPLFNWIru0AB1dA7HG8Z9qsy9ucE7e1eb5Zh9Q96fIFSWXG4NexGe+rLqYDtxLXvloWGxH3oEVRRK91UZ8BVr8nGe8VhrFNsE49adoCq6hW2BH3oGtWA2Aqz+SyeZArBsiOTnNKwKn5VvCsG0YclNWvysuch/yrxt5v4hRYFR1B9DWOrIO+aszDJ4g0Bifi+mgZX8J8DQkNyFWnVN3pXjD2d4/yo3AfXvDT413oUwabGBk1iG2SoVwBmuL/GgcWo2/CxXlyrtcQ8a4h8bVkGq23ApOcbD0qeD9hTn/AFs5MsUpbsympCW92vaV9qryZ05I4NELm6Ax28edbCXyZNosSbvH1IfWsFrrG6KfSq8XMgO7P9qYLkhc8Zz6U6+QsliW4XnCCaIzsT2oD7VC+ab+OpUd2du0KNrC0YafHOFvalideLk49qkm4JHcawJTn6Qc+VHIrRhJ4s9okHzWjMsRU4cfehbryOxa8Y8QKKFDI4V7bfw5UMOGwVaEn61PqaYI0PLhNOlstPCgvKEbwG5pfUadwnglZSNhxD+uKjdk9rAa3jz9AoTbRgboKaLLYcMpwe8HavCxbOROaOCNEf5RHBwuPehNlw/xD3qaLGfYpOTmiMF2uxYH1otDK82jdzkV75aT9mU1KaG8ycBTQql4OcYI9KAEC3uO5/vXilwo+oGpfFOP3X5UDyy5w0GKBEX/AMTxDAU0DNcZ3QVLL/7o5pL8XECEYCnV8gRXMuMmMUCyNxZKVLcF15H7Ugqw5cX2ppAeWde+M05Zou9WqOGZGwST7UQkZjsB9qW0LPreMjO1PjxmkAbbU2PasI3SbGTnnXFvjRMF1K1AIyMV2iPYmuL/ABegtrnV4FnnWLw4qswfsRTn/XRyT5xu8imrejh3UZ8qljQ7FhlbyI+tZ/s9DgFLiJv+KtZSXgy6ZEFyr/ulPtRB432MS/apQ6OSH6Zo/wDNTP7NXWMiZf8ANTuItsiIsdsecY9qeltaMNowKavR6+zsSfRqYNE1SI54WIFG6I9svAn8PtWbkRRfhNs26uQaaLHVAMCNj7ULWurIN4GP/DSteQp+Ao7Fo+xHOQCanaH0a13pJLJFo1pJcxocMy8i3mTSdPs9QvtQgsmt2BlPCTwkfnX1T0C0630bo/a6fAqqoJJwMEk958a49TqPSSrqzt0mm9Zvd0OCv8C+nQg+YEMTHAPVmUBh5eFQP+6PplJOIhpbxPjm+AM+oNfYzQv1RIABqvnglcDtHYY2OMVx/wDblRoLRYmfFup9EOlnRyR/mdMl6oc2CZB8cYqn624kQvAnFGTttyr7ZeGSJ+KdFkGe8ZBBr5m+J2kQaJ04vJLO3ENnecM8aouADjDAe4/Ou3BqXk4l1OHU6RYluj0NDS5uEAzB9hRPfyZy0B9tqKS4jIAPEPakGWMnhLkD+Wu0z3weF6T+6b2NGt4uRmJh70rAQ5WYe9NjmQNws6nNFCGLdQ43Vves/OW4O5/KjPUN3oRXhFbEbhCaQ0w0uLKQgB1B9KjyPGzFVkUb94o/lrVSW4BnyNY4ISd0oSHdkaTCDeVSfKo5lX/Afepjxw75jNIdLcH6CPepL+ERXGhweqQ14yxhsdQPamoltg5DfehdbQqSTT+hH1So5YpiAg4oB5U4cxWAzcGoe0K4d8aIbaXWrfr2OPL0ruCkA71wr4zpNPrkAiGcf8qu0/vRVqP1s5eLPTyuBOw96JLC2XZL9lH81Rfk77kIc175PUcf3cmtil5MnnuicLHB7Opt/mp3ylyMcGqt/mqrNtfr/s59qMQ33D/d3o48i+i0WDVB9GpnH81HnXVG2pZHmaqCt4p/VuBQ9Zed6vRtXkd+S9iu+kKMOG8UipR1fpKv75Gx5VrSy3g3AkFM+auxzMmfSltHuOj9DtV1SLX7W51tGjsSH6uRYS3WSDYKuB2jk8hXV9Z6TalldM075jQokiM813OQJGwQOFApJBJbltWr/DK+nToFBxtLcmS9ZRCd1iEeWZ9+WxXlzrtEem2WrWdvcG1gllgDHhlPDxKwwQG7jsCD5Vg6jKnmproej0+CUcNp9Tha9J+li6wqaT0z1mdHfgMd3akRluZGG3P3rZ9V6cdM10iNbeCa2leWSIXUgRoWaMdrhwc428K2YDSl6RrpK6UYNQaN5OsuplKIg/aLcR25ctz3Vf6rp+mv0R0nSre6t7uSzcOkXWKvWg5Ddo7AsGJHnim5Rm1aJRxyhGkzh+ldOOmyagki9OrS+lyGfT54ggceG45HyNWnxD6R6BfaDaXUgX8Rt5Ak9m2S0ZYb4YjDDBB2PIjOK2TTtP6K6rdLGsNzcyI3CI3jPZZTyw2wIPngVP6ZWNrpHR0OsVql0nXXCB4hKkblDkAHbPCMZq1zimmkc/o5JJxvqcB/E9BcAyWDKT5Vg6h0aI/urj2qqTVI37RSIZ3wO6svqEHD+qjP2rX2XyYW/knHUujDHhMcgA8jS5brovk8Ejj2NVT3tsCc2yH2FAbm1ftfKr7CmoBvL2J+j8q9m8IPntRfLaMxyupAe9VETWTLlrce1ecWBXPUfnT9Ni3ouRpmmN9OpRk+ZFD+D2hPZ1GMe4qmVdPK5MTA+VY6qxc4DODRskG9eC3/AAm33H4hGfegbQkccS3cf3qpa2tV+mR/vQ/LQlgBcSD3p7GG5PsWo0STHCtzGf8Air0nRy7K4EqYPg1VpgiUdm9kBH+Kls7x4xqLgHb6qKkK0fWKU4eNJTZRThuawDdMgEsK4L8ZLgxdIIuFyp8Pau9KNzvmuDfGCaKLpHGJYRJ/0q/T+8o1HsOWfPyjlMfSnJqdwo2noxeWA/2QZpgudNYZNrjzrYv4MkX+L3Odpt6ams3I/eD7USTaSTvAc+lH/wCUscdSRRa8DMHWrg/tLWV1aQ81WmdRozHPAwoTbaS3JiKLQchJqpYYMSU4amu2YkPtSlsNLx9Z3ovkdMDcPWsCajaDk6V8OOmmjWGnazpuuXC2kBj+Ytts8UmOFlHmRj866ra63L+EK1tlz1RZAO84r5iTTtPJx8wwHlXUNG1yfRbHSo7t+O0uollilI3GCVP2IFZGs08W/Uibeh1Uor05dhnR3pBdXw1Wx1K2hOoajMeNZIGmkaNeYG2AB3eeTVRf6Nq1vcRi4vJpLSNuIRNZMq8OcopAOMeld30O0sNT6MpPYWUFywLEEoD2u/HrWoHTNautXmsLjorDbw8WeMBTnzHht5VzQmr6UaTha5fJqHR/prPL0ung07g6maIu4i3TiUbkeHLl6VtPTzXIJ+hWpPNcJ8w0McaxFu0TKSpIHfhQ1R+kj6L0VtjDaQRW07KQ7RoFxk5xnvJrjWu3FzrGqy3r3HCrAKiZ+lQNhV+HF6s9y6I4dRqPRhtu2UQg09purPEuKk/I6crAmRjUZ9KlDGT5jHvUiLS5WjyLpfetzhHnU2H8ppL/ALw5pElppo3SQ5rLaVOX2ul+9YOk3QPZmU+9H+R8s8tpYggCc0TWVucBbgj1NCdIu2IbjTI86CTStQZ89Yo96lwLkNLKPkbn86I6WMrw3Q+9Rzp1/GOHsk+NMFrqfZAjBosBraXP+7uvzr0en3IbDXAoo4b+MkPEPahkS9b6Yd/IUCMnTZgWJnB96U2lTshxIDmsmLUSoxAR60aRaiUwYsUcDPq1Pp2oxmhjHPxpgxyrzlnoDykg52rgvxes2uOkaFpQn/Su9L9VcF+MvWf2hi4FLHy9K6NP7zn1HsOaDSHPK5X701NElZeL5lfSooE4GeqejBn/APSete35Mr6Jf4NN3XCn0pg0S52InFRF68bmN6kxTvGBxLIPWjnyHA5dFvM464b+dF+DXqrsyn7UD30YGesYN4ZrD6zCgxmQkeeKKkFxDXSb/O5UeVZm029hiM0rIkac2Y8qgy9IZcgRxgebNmoGoaldag6rNJlF5Iuyj2oUZdxWuxMt7hrrULe1EjRwl8sV2LgDOPLNdy0VNK6V/DpdDkYJqOlligHMISSGXxG+D6V87rK0Myyr9UbBhW6WupXEEkOoWEzRSgcSMpx7HxHlUM+H1IVHqXafMsU7lynwzYrLpt0w+H8r2aMZbVmPAy5wPEeXvQyfGHpHM/WojNcMeyVbntjOB31Pj13TulNsYbmJbbUwuHQj9HLjvX/kazoXRqD8ZjUWgTB3kC7+1ZXqRhxkjTNVQlN3ilwyv1Gy1u56OSa7rheW/upUjhg7okAJLHxY8vKtQdL0Nvbn1rdviRrBg6U6Xoti54LWN5pseYwM+w/OtLk1SR5hhjj0rR09uG7yZuqSWTb4FTPd9Vwi3O9DCt+0XCIT96kS37cP1n7UuHVpUYrknzArq5o5VRhYb/rMmFseprJe7QktC4HqakDVJGZRxMozz4aOTVM5yf8A60Kw47Fekt5120L49azLdXqttC2BTH1UqcoRn+Ws/izNs+D7U6FwRlurstlkcelTBc3IYEK4GPGg/FB1J+nI/wANK/FyMbjH8tNBaAnvL1m2EnOpNveTog40cHPjTYb+NoyTw/5aYdSQJkqvL+Gig4EPqs2eDD48ax85dBewHGa8NSiY9lFJ9KW+pyIwHCOfhS5A+tRgUPfWCj5o0Q5INeY3Ho6PRgh81xX4r6hHZa/EZLXrgwruCoQM864T8Ybkw67COEHaunTu5lGo/wA47NKHSSwGCdLOMeFOj6Q6awz+FMfaqFNQOCDElSINTwcGFPtWttMpSLO76T2MVrIbfS+GXhwhcbA+dadJd3E8jSSyMzMdyTU7Xrp7pbaFEVF7TEiqkoUA3NXQjSKpOxocnY7ihY8yKUTgZrIzvirbK2jDAnODjNYAZe/I/Oixsdu6sjcDbAIzSGYA57VeaNKWt5LYuSybgHvFU3KpdkxS5VkYq+4BztmhCl0LiVeEGRsjh3yO6rLSfiDfaffL18stxbouAw3Of6mtV1q4vJVUcHUwDmAd29cf0qNAvHEsgQ+FQyYo5PcizFlnj5izY21Br6fU9daVZbmQE79rgA5AirCy1vQLhEE9iYp/2gNwT/hrRLC4kivmZieqlDRSehGPyo0bMKuCQy7Ejy76NiaUV2FvduT6s6Bd3+hAdi3J28KVBqWib5tyMD+Gtbs9ZZY+qu4lnTuYjDD/AJ1bQ3Nm0XGsSnzqvYT32Ww1PQRD2rc/aoJ1bQmcqLZufhSvmrTqT+jWqw3sPzaqIUAzUlETkXZvtC2zamnLd9HX2NuRVSdQg6/haFCPOnQXdu5YGKMU9otyJM03R1UyInLHyNKNzoAIHUNv5Uu5ntRGOFY8jzqKL2BoieBMilsZHciz+e0JNltiQfI0mW80fA4LYgehqDBexSThCkeKkTXNuIyMJtUtg94+3uNJ6wE2xx4kVYfMdHz9VudvKqdNQgSHPVxlqiSauVc8MKYqLj2GmfZvykneteFm2fCujnovaMxPzC/esDozaq2DMp968lcj1ClBmgR2b8sflXz/APGWztx0hiW5YjnjFfYx6N22ARMu3ga+Z/j90Mv2122u7GWOSNkJIzutdelk1kVnJqWpY3tOAJaaVneVqmxWOjsRmZqhDRtSR90Gc0F/bXun2ollUL1h4FHeTit5U+5i9OxAvXhNw4twRCpITPMjx96guwNeyeROTQ+tdCVKil8gtgqaJfp8jQnGeVEh7AFAzPKvcthy7vSj4RQluHcD1NMR6ijJSRXHMHNYrwODQBfX6rNpolwMFc1VBUSzQqACVB28anW8nXaUy8+EcOPeq0jEfASeyxX7GrCpWuB1tbxhnUgHjXiH+v8A/eVQUQxtNEf2TgVPtSS6+IbhHvmo0yhdQcdzKCKi+lgnzQpjkHkPSjt7kwyKWBZARxDxFCRg0qQbHvz3VFlpvAt9K4MgsVIyNqhyWOmCTjVWzS7KzknsLd1nC8SDbNP/AAyXOHuvzqFDMKmlM+8bbUwR6azsio42pH4O2SfnN/WsjTWU8Quh570UgphS2mnGPPbpKw2EWEKE5pr2AYBfm8UiXTRkH5nl51JJATIYtOBLiM5ApMnyOd4jkmvLYRqP71jPPelS2lupANzn3ooVkyX5GGIEQ52zUEXdhxZNtmmmGyPZe4yMUpINJ/alpNDTs3kdPOmUDfote1AA/wC/JoR8QOmTNlte1HP/ALxrWz1wHaLe9NWC6K5A29a8/wCjj8Ho98vJs39vOmTED+0Gof8AzGk3nSLXdSmD3+oXNy2MZkcmqGNbldyuadHNMrZKmhRjHogty6sLU7qRdM4gWDA8++tR1S9lu3RC5IiGxbuJ51t97eC002S8nh6xFGynkTyA+9c/ldpZnY4LMeJseNaelluVsytZHbJC+ydh96wQe6vF1jBHM+IrAzzau44AW7IyazE3YFKlbsneswnsD70iRJ7wedeOD3UI3Ga8TvTImVrxG/OllsMCfSsZOaQyfYziK54GPYkGCPPuoJdrqZe7jJ/1qGxOD491GZWZ2cnJYg/lUrIbSVbndvLB+xFJnbN+D5f61iN8LJ3Hqzj1pTMWmDE5OOdO+BbeRzYJPhmo8/IcPjUgqzjCqzHwUZNLmjli6szwvHxYYB1K8Q8RnmKiTLaCO8a0haKMleEYINSFi1Jxjg/rQWV5JHawoAxQLtgVONzM0YdWYeQFIKRFNvqX8Ne+W1Hfsmpcd1clSWLYo47yQqwbJ8N6d/IvorvkNQLZ4h96ybK8K5LjbzqRNc3G/CrfeoytdFwSrMO/enx5D+okJaXLcAZ1BrN1p9yFH6RR7UKJcOSeBsd25rE5ueEL1bH70WH0ZTTXMYd7hQSKGPSo2JBulOfOg+VvrlcKjDHdg1iHSL/OeBvtUWySRess7ABgd/OjMc6r3j3NJVph57+NOBmkwCcVgnoxkXW5A/rTurlBG3OkrHKAW+rFSkmYRF22VRk5NR7kl/TXuk966xRace49aw/p/rWqswCkAdo+FSNQvZb/AFCa6zvIxOfAdwFR1VY14nO/51tYYbIUYOoyepkbMRxHHE+woXlB2U7edBLK7nCAhfKl4IGW/OrigCV+1imx8gPCowPFLvuKkx42pDH5OKyCPGhzgbUJ23piGSLsaBN1yeYr3GeWazyPFjbkaAR5t/falgkYpuQcYpWN2FAGSxzt31lN2Y+AxUiZLXgV4eNH5MhGRjA3z5mo6jCE+JJoAtdG1q90DVoNW011S7gJ4GZeIDIIO3oTXtb6U6trdrbWmoTA29vNJNHGMkIznLY4iSB5DbnVVncDGfKkzbuBty8KBG4aXfWUGkwLNbl3UHOBz3qYuq2TLtYt7iqXS9QVNNihaNSysVyfWrSS/jSMhOrz6UqHuJiaxahcfIMajtrSljwaa3rVcupyGQg8AHpTDfvvwsDt3CntDcE2r3DMQtgR71iK/vlJxZg58aji+lPM7+S1j5mc78T/AGo2hZZw6rqSR8JsVz44rJ1HUWU8VqnuKr1up3UKOLi9KEy3bnADelNoVk+O+1dT2UjUHyo1m1cnIkjqsKXz5IRs+tZjt9TP0q3rUaRK34LtY5FO5HPlUhSTjHDtUbhcNsVI8c0+NCRhnxmsJnoUSUQ8OQ6j3qt6Qzi00Z0Eq8U54BvyHeasUjbJHHitU6USE6rHAWDLBECPVt6swR35EivUz2Ym0UBdyp6pAoHe/OlKZyc8SsfCidstmQqfBRvWSnHgcOAOWdq2jBD4pSpDjg8wKiyFhsWB9Kc0I5KzE+HFmo0iFSB3UhmFG9SVBApK8xUhTQAQ76YVyvKsDhNZ5KRTELK4NZBO47qzxjkwxXmII2NAwVwCV8Kw/Ik+FYbOOIcxXnw8WVO21AmEfo29KPh5AHYDvpEJJlCnkDnFMY7EeNPsIE880kkmUnwp52Gc8qjKRk8RxmkM2DSRbNAWlUsS2cCrOT8PRh+jbfxqh0eIm7aLruBWQsGz3irqWzhxlrrOKYjLyWYchY+7O9YWa24f1IpYtLRssZzkCjEGnIoy5J8af0Lkw1zAoJWJdqEahGV/VqtBKtirYVSQe+sw/JMSBESRQBJgvlAY8KDahGpSBjsp9BT0+TUAdRvSppraJhiEUyN/IDarcFcAY9qKHUrvhxhs+S0DahErLiFaMatjPDClRJFkhAwetB8hUlAhH6zf0qEkTk9luzTlQKDlqwpJHo02TlBzvJtWldJAF1x+IngZFOa21CM7k4qNfafaainVy5Vh9Mg5qaswTWOdsrz43lx0jRGaJP1acTHv5UaAkZdiSe5ak6jpl3ps3BMAyH6ZANm//fKoih611JSVoxJRcXUhxj7JVFwTQNCOr4SB65owCdywHhlsUBZAwVW6w9/hUiAgxhHCk52zTwBtTAUeXHCzN5nYVjqx1mF2z9qQCypU5FZL5G1ZYkdlhgih4cYoGBknnXuVEVwaxjbyoGZVhyoMGJyMkK248qzwHurJbsFXG/dQASOZAXOAAccsetCcE5zisclWMDzNYJPDgUCRiVsQnz2pAAJwASKKQgFQe6jUqTzxSGStO4lvo0VvrPCARyzWwGyu2GGIB9q1vhbGckj+Lwq8BunK8PWPkD3qXQiPSwnQkNOi5Hea8dPcDe6X2NCbe8Y56l/zrI0+/IB6hjn1ov5Ft+CPc2nVoCbkc/GnWlpbsCWuSfHBobrT794gotmGO/FO03S70ByVAPgaTkvI0n4Jo0+yCcZnNIYaYknCS0ntVgNNumh4Wfhz51EfRAXDPcL96W6woUx05V4hEaZFdafjItcnFSF0OFoOL5lAPWn2+laai/pLpSfKjciVMUBGB2GbNEAhPayaDhRRvnNOUxD6lH3rGaN5BqsPPBPqaaghzsu/rSg0ZyOEfemx8PFnhqDTJpgaqsUmlyo4yPA71oEtowJaEsU8Mcq6XLLbJZsLhez31XR3ugR4AUnyC12aWW2LRn6uNyRz3q2zzyO+mIjDcjArY9di0eZWurCOSCfIyAOw/qO4+laz1p5Ek4rvUrM5xHx9kmQ7Du86cr53VRmoXEZGBd9hTVdRuDUkJolFwDvjPhQMEduycN4Gk8WWyTTIkeaVI0+pjgbd9STvgVUKkyjYbHjzqRZ2V/qDcFjY3F0w7oImk/oDX0F8LuhHRu80mTUNYs4L4xOEhinQFcjdnYHn4Actq7fZW9rDbiHT+qtYgNkhUKo+2BWbn10MUtiVmpp9BPLBTbpHwlf6XqmlFRqenXViXGVFxC0eR5ZFRbGFtR1K3skPCZpFTiUFuEE7nA3OOdfdOs2N+YOsi078Yix24esXj9lfsn051z64n1i107U7vo38OZ7G8iieJrq5t4rYIp545cR9PvVcdduXtLn+Nad7jTukv/Z7ax6Jw33R/VJdTvyxfMiiOOdMfSOfC+dxk4YHuNcyh+GPT66CiHopfZblxBV/qa+oBe610I6HWVxbmTWNGlgTimk7ZjJAyHA5DzxjuNS9P6VaBqsCpHMmlzPussKq6/5WyKoWunG00dUvx2OTtOj5I6TdBOk3RqK3n1bQ7y1iaIccrJxRq2Tkca5Hh31rkSuCCqV+g0cujNamJrpbhJRhg6AB/HIxg1yDph8Geil+91q+lTz6Q7qZDBCFMRI3JVTy++PSuvDrIvifBn59BKHs5Pl05QE9zA7Vu9trD/JxPBpIICKOLx2qq6W9F7zo3dwxTMZrS8i+YsrsRtGtzFnHEA2432IPKpCanLDYpEhGFULsPKu+SszIss11zU2GI9PVfMivDU9bzkxRqtVMV/Mw7RY+1SmuZXtyOGTi7qjtRLczF7f61JsCir5VCij1GTtvecA8qG7lnCYMbg+ZobNLmWAqse9FJA7JpSTq8PfnPrQRWturDrbt2J86JdLu3xxOFPPGalLpUnEOsmAx4U6QlZHY6dF2WdyPeli50wScIjYj3qRJptmx/TXWMedRzaaSj/ryxopDtljwRtjiA+9E0cO2F2pzwxRNw8IPvTUeJMAouT41mUbNkJerQ5Vc+1ToJezkrt6UqSRRN2AMeS02GQhcFc5NRkuCcWevWhaxYtHxDvFa+t3ZhSy2oyK2W9TjsnAwoI51rMWnJnt3a4PnV+nXDOLVcyVEDVr4XFtDEkQQcRY479sVr8ijiwDvV3rUMNtcQxRSdYCpJI9aqiua7orjg4HfcjIY1kzKGZQDsu2+NudOCZVWV1IJALZwoyOXiKF46wnFFIJFPLuIpiD3xVporpHe9bIkjBeypQjY1VyTK5ZscJO/D4VHWeSP9W7LvnY43p34F3Po3o1q1zZaXHFa3cUnAcmKQhHRj3YPOtvg6WXUZC3KyRseYMJA9iNq+bNM6Y3kTol+FmXl1nD2hXQtL1m3urbitryZOLmI5mKn2zXn8+mkpOUu56bTaqLiox7HYYumDRKZPxC3Xy4858iBWq9KOl/SPWtOu008ILRUIeaRurX2HM1rM2uz2ydprOTP09YVDfkBn3rUumOvrLpit+MtJNLGCIIECIpP9dsHPnUMOFuVF+fOlB2dQ6Dax0yHQTTJ9Dd9TjtWeKeKNgZI2zy4Se0uKuF6R6NcX7Pq3RoadqI/WSCJrck+LKOfriuCfD7XFtJLqwn119L6wiWKV8mMuO5sHO+29b/c63rsyrHeatYapAvaCxSFjnx33+xqebA4yfgrwahTgpGz32vLHq0s6tc30IxwmJxwoPAZNV+o9M5rm2Wxs7hnkucx9UVIMSYy7ewyc1pepdJLTSbUpJmKZzxCFclh7EmtEHSeSbVxezLhYw3Ao72wQMnuq3Dp3LlnPqdUo8I2vpl0wt+keqL0b06wt4dB06Zjayuha5KDnmQnkfAADl371AkvbIAhLZRVVoukdaj3VzOFZztg7kd596t/kdOT62LHxFbCSqmefrngjyalGqhUiQGmjUysQHCgz5UxBpSPgxFjUhjZC3LLbDYftUxMo7y/L57WT5Co1pdXRUiPjznO1Tri4tgCepUY5VGg1LGTEigjlQMmCPUpuFlV89+SamrZ6hw5KhfM1DXVb9gFUHHkKdJPqk8JKiTfwqXPcOD0+lTMoJkRSahNpKBu3cgVn5LVH7R4z6mhOk3ku7MFHmaVfIGwCeMjtx8R8aIyBsBYh48qFpkQkKF38qA3DqwKJz22FZZtUZ6wg54cY8qfHNxg8KUhmnZTxR49aOHrUXPCKg3RJRCvXnOnSr1ZOB3Vq0NteuBwwufWtlu55ktpH8BVVa6hPnPWgeVdOndpnDqqUlZQ6pDJFeKko4XCA4z41D76navM8+qSO78RGBn0FQTvmu5HCYZdsmlMRyxRscjhoep5UwI7jPdQ8Ge6pvVAUJjXwpARuqp1tc3VlMJbWd4nXkVOKbw47qWQOLGKTV9Rptco2PTOnWq2V2s1zDFeYGD1ig5FVfSXXW1/UVuvlIrVUXhEcQAHPJNVzKAM0jGc1XHFCL3JFss05R2tgnIx509Lm5gGYp5I/wCViKjk/lTgMr+dWUu5UpNdCRYWs+rXjQBy8zKWBY5zjff2q+sOit2khluEVsfSDyz51V6DI1vrdvKpwRxf0NbVcX9y7YRpCPIUuewdeRyaZeRcR407XdmhWwZmIlulHvUdE1CUcSpIfvQNaX7tvHw+po+xPnsS30y1U8T3efDBrzQ2UUeDMWFL/DbrqwGdF880Emmvw9q6XamH0RLpLEqSobIqJa3FrG20OT51NfTkJ4Wuhg+FCthZR7mQtSGkPOrdWo6uFBWDrV44wg28hWeKwiKnqi+KeupQR7R24B88UUKyD81qcm4L0Qh1WQZ7e9TDqMoHEqL7ChOo3rL2UI9qfIz/2Q=="/>
+<div class="bt"><b>The interactive ISO 31000:2018 risk management guide</b><small>Akram Sabry · Quality and food safety consultant and trainer</small></div>
+</div>
+<div class="tools">
+<div class="searchwrap"><input aria-label="Search the guide" id="q" placeholder="Search the guide…" type="search"/><span id="qcount"></span></div>
+<span class="pg" id="pg">1 / 1</span>
+<button aria-label="Open the clause list" class="btn" id="navBtn">☰<span class="hm"> Clauses</span></button>
+<a class="btn gold" href="#p-assess" id="assessBtn">📋 <span class="hm">Audit questions answered </span><span class="hs">Answered </span><b id="pct">0%</b></a>
+<button aria-label="Toggle theme" class="btn" id="themeBtn">◐</button>
+</div>
+</header>
+<div class="chips" id="chips">
+<span class="chip-lbl">Filter:</span>
+<button class="chip on" data-tag="all">All</button>
+<button class="chip" data-tag="docs">Document required</button><button class="chip" data-tag="records">Record required</button>
+<span class="chipinfo" id="chipinfo"></span>
+</div>
+<div class="wrap">
+<nav aria-label="Clause list" id="nav"><div class="ngroup"><span class="glabel">Start</span><a href="#p-cover">Cover</a><a href="#p-howto">How to use the guide</a><a href="#p-new">Current status</a><a href="#p-road">The 90-day plan</a><a href="#p-terms">Terms in practical language</a></div><div class="ngroup" data-g="pr"><span class="glabel" style="border-color:#3E5C76">4 Principles</span><a data-g="pr" href="#n-r1"><span class="ln">4</span> The eight risk management principles (clause 4)</a></div><div class="ngroup" data-g="fw"><span class="glabel" style="border-color:#0E7C66">5 Framework</span><a data-g="fw" href="#n-r2"><span class="ln">5.2</span> Leadership and commitment (5.2)</a><a data-g="fw" href="#n-r3"><span class="ln">5.3</span> Designing the framework (5.3)</a><a data-g="fw" href="#n-r4"><span class="ln">5.4-5.5</span> Implementation and evaluation (5.4 and 5.5)</a><a data-g="fw" href="#n-r5"><span class="ln">5.6-5.7</span> Continual improvement and adaptation (5.6 and 5.7)</a></div><div class="ngroup" data-g="pro"><span class="glabel" style="border-color:#8C3B5A">6 Process</span><a data-g="pro" href="#n-r6"><span class="ln">6.1-6.2</span> The process: general, communication and consultation (6.1 and 6.2)</a><a data-g="pro" href="#n-r7"><span class="ln">6.3</span> Scope, context and criteria (6.3)</a><a data-g="pro" href="#n-r8"><span class="ln">6.4.1-6.4.2</span> Identifying risks (6.4.2) and assessment in general (6.4.1)</a><a data-g="pro" href="#n-r9"><span class="ln">6.4.3</span> Analysing risks (6.4.3)</a><a data-g="pro" href="#n-r10"><span class="ln">6.4.4</span> Evaluating risks (6.4.4)</a><a data-g="pro" href="#n-r11"><span class="ln">6.5</span> Treating risks (6.5)</a><a data-g="pro" href="#n-r12"><span class="ln">6.6</span> Monitoring and review (6.6)</a><a data-g="pro" href="#n-r13"><span class="ln">6.7</span> Recording and reporting (6.7)</a></div><div class="ngroup" data-g="tr"><span class="glabel" style="border-color:#B1362F">Current status</span><a data-g="tr" href="#n-r14"><span class="ln">T-1</span> Where things stand: ISO 31000:2018</a></div><div class="ngroup"><span class="glabel">Tools</span><a href="#p-assess">Self-assessment</a><a href="#p-audit">The audit checklist</a><a href="#p-gap">Gap analysis and action plan</a><a href="#p-templates">Ready templates (CSV)</a><a href="#p-docs">Document and record register</a><a href="#p-sources">Sources and disclaimer</a></div></nav>
+<div id="navmask"></div>
+<main id="main">
+<section class="page" id="p-cover">
+<div class="cover">
+<div class="cov-left">
+<div class="eyebrow">Risk management guidelines — not certifiable</div>
+<h1>The interactive ISO 31000:2018 risk management guide</h1>
+<p class="cov-sub">Principles, framework and process, sub-clause by sub-clause, with questions, evidence and factory examples</p>
+<p class="cov-meta">Version 2.0 (expanded, sub-clauses) — November 2026 · ISO 31000:2018 — risk management: guidelines</p>
+<div class="cov-author">
+<img alt="Photo of Akram Sabry" class="coverme" src="data:image/jpeg;base64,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"/>
+<div><b>Akram Sabry</b><br/><small>Quality and food safety consultant and trainer</small>
+<div class="contacts"><span dir="ltr">01155780461</span><span>akram-sabry.github.io</span></div>
+</div>
+<img alt="Site QR code" class="qr" src="data:image/png;base64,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"/>
+</div>
+<div class="cov-cta"><a class="btn gold big" href="#n-intro-1">Start at the introduction</a><a class="btn big" href="#p-assess">Open the self-assessment</a></div>
+</div>
+<div class="cov-right">
+<div class="stat"><b>14</b><span>clauses and topics explained</span></div>
+<div class="stat"><b>20</b><span>suggested documents and records</span></div>
+<div class="stat"><b>14</b><span>requirements in the self-assessment</span></div>
+<div class="stat"><b>3</b><span>Status points</span></div>
+</div>
+</div>
+<div class="note-box">This guide is an independent teaching tool prepared by Akram Sabry. It is not a copy of the standard and not a substitute for it, it is not connected to ISO or any other body, and it is not certified by anyone. The text here is practical explanation and interpretation in the author's own style; the official requirements must be bought from ISO or from the national standards body (EOS in Egypt). Note: the text is paid. The examples and numbers are illustrative and unconfirmed, and are not attributed to the standard.</div>
+</section>
+<section class="page" id="p-howto">
+<h2 class="gh" style="--gc:#0E2A47">How to use the guide</h2>
+<div class="cards">
+<div class="card"><h4>1 · Read in order or jump straight in</h4><p>Each clause on one page: the idea, what has to be in place, the auditor's questions, an example and a common mistake. Use the clause list to move around.</p></div>
+<div class="card"><h4>2 · Search and filter</h4><p>Search by keyword (for example "calibration", "traceability", "concession"). Filter with the tag buttons at the top of the list: document required, record required.</p></div>
+<div class="card"><h4>3 · Assess yourself</h4><p>On the assessment page every requirement has four states: applied, partial, not applied, not applicable. Write a note or the evidence reference, then export the CSV or print the gap report.</p></div>
+<div class="card"><h4>4 · Turn the result into a plan</h4><p>Use the 90-day plan: every gap becomes a task with an owner and a date. Do not start a new document before you have decided who will implement it and when.</p></div>
+<div class="card"><h4>5 · Your data stays on your device</h4><p>Everything you write is saved in your browser only and is not sent anywhere. The guide works offline. Export the CSV to keep a copy.</p></div>
+<div class="card"><h4>6 · Clean printing</h4><p>Print any page or the gap report (Ctrl/Cmd + P) and only the content prints, without menus or buttons.</p></div>
+</div>
+</section>
+<section class="page" id="p-new">
+<h2 class="gh" style="--gc:#8C3B5A">Where ISO 31000 stands</h2>
+<p class="lead">ISO 31000:2018 is current and was confirmed in 2023, with a new revision at the DIS stage and no confirmed publication date (iso.org). The standard is guidance only, with no certification.</p>
+<div class="tblwrap"><table class="tbl wide"><thead><tr><th>Clause</th><th>Topic</th><th>What changed</th><th>What you do in practice</th></tr></thead><tbody><tr><td class="code">2018</td><td><b>In short</b></td><td>Simpler language, principles centred on creating and protecting value, and a sharper focus on leadership and integrating risk management.</td><td>Work to the 2018 edition.</td></tr><tr><td class="code">Process</td><td><b>Iterative</b></td><td>The process is not linear, it repeats.</td><td>Review it continually.</td></tr><tr><td class="code">Certification</td><td><b>Guidance only</b></td><td>There is no certification.</td><td>Do not claim one.</td></tr></tbody></table></div>
+<p class="fine">The final detail always comes from the official text of the standard. What is here is a practical preparation summary, and the sources are at the end of the guide.</p>
+</section>
+<section class="page" id="p-road">
+<h2 class="gh" style="--gc:#6B7A2E">A 90-day plan to build risk management</h2>
+<div class="roadgrid"><div class="road"><h4>Weeks 1-2 — the foundation</h4><ul><li>A policy.</li><li>Risk criteria.</li><li>Roles.</li></ul></div><div class="road"><h4>Weeks 3-4 — identifying</h4><ul><li>Workshops.</li><li>A first register.</li><li>Causes and consequences.</li></ul></div><div class="road"><h4>Weeks 5-6 — analysing</h4><ul><li>Likelihood and impact.</li><li>Current controls.</li><li>Ranking.</li></ul></div><div class="road"><h4>Weeks 7-8 — treatment</h4><ul><li>Plans.</li><li>Cost and benefit.</li><li>Execution.</li></ul></div><div class="road"><h4>Weeks 9-10 — monitoring</h4><ul><li>Indicators.</li><li>Reports.</li><li>A review.</li></ul></div><div class="road"><h4>Weeks 11-13 — improvement</h4><ul><li>Assessing the framework.</li><li>Integrating with the other systems.</li><li>Training.</li></ul></div></div>
+</section>
+<section class="page" id="p-terms">
+<h2 class="gh" style="--gc:#3E5C76">Terms in practical language</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Term</th><th>What it means in practice</th></tr></thead><tbody><tr><td><b>Risk</b></td><td>The effect of uncertainty on objectives.</td></tr><tr><td><b>Risk appetite</b></td><td>How much risk the organisation is willing to accept.</td></tr><tr><td><b>Risk owner</b></td><td>The person with the accountability and authority to manage it.</td></tr><tr><td><b>Residual risk</b></td><td>What remains after treatment.</td></tr><tr><td><b>Control</b></td><td>An action that modifies the risk.</td></tr><tr><td><b>Matrix</b></td><td>A tool that combines likelihood and impact.</td></tr><tr><td><b>FMEA</b></td><td>Failure mode and effects analysis.</td></tr><tr><td><b>Consultation</b></td><td>Dialogue with stakeholders.</td></tr><tr><td><b>Framework</b></td><td>Arrangements that integrate risk management.</td></tr><tr><td><b>Treatment</b></td><td>Modifying the risk.</td></tr></tbody></table></div>
+</section>
+<section class="gsec" data-g="pr"><h2 class="gh" style="--gc:#3E5C76">4 Principles</h2>
+<article class="node" data-g="pr" data-tags="docs" id="n-r1" style="--gc:#3E5C76">
+<div class="nhead"><span class="emo">🏛️</span><span class="badge">4</span><h3>The eight risk management principles (clause 4)</h3><span class="mini" data-n="r1"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">The principles: integrated, structured and comprehensive, tailored to context, inclusive of everyone, dynamic, using the best available information, taking account of human and cultural factors, and continually improving. Their purpose is creating and protecting value. Example: risk management that is not treated as a separate file from planning and production decisions.</p>
+<div class="scorebox"><b>🎯 What the score means:</b> Quality is measured by the effect of risk on decisions, not by the existence of a register.</div>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>Linking the risk register to planning and budget meetings.</li><li>Scaling the method to the size of the factory.</li><li>Involving the people from production, quality and purchasing.</li><li>Updating the register at any change.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>How does risk get into management decisions?</li><li>Who took part in identifying the risks?</li><li>When did the register last change, and why?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> A juice factory put the risk of a sugar price rise into the monthly budget meeting instead of a file nobody opens.</p>
+<p class="trap"><b>Common mistake:</b> Copying a ready template and closing the register once it is written.</p>
+<details class="docbox"><summary>Related documents and records <b>(2)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">P-01</td><td>Risk management policy</td><td>Document</td><td>Top management</td><td>Annually</td></tr><tr><td class="code">P-02</td><td>Minutes linking risk to planning decisions</td><td>Record</td><td>Risk manager</td><td>Quarterly</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r1" type="checkbox"/><span>Risk management policy</span></label><label class="evc"><input data-i="1" data-nid="r1" type="checkbox"/><span>Minutes linking risk to planning decisions</span></label><div class="verdict"></div></div>
+</article></section><section class="gsec" data-g="fw"><h2 class="gh" style="--gc:#0E7C66">5 Framework</h2>
+<article class="node" data-g="fw" data-tags="docs" id="n-r2" style="--gc:#0E7C66">
+<div class="nhead"><span class="emo">📌</span><span class="badge">5.2</span><h3>Leadership and commitment (5.2)</h3><span class="mini" data-n="r2"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">Top management makes sure risk management is integrated into every activity, issues a statement or policy, allocates resources, sets authorities and accountability, and accepts risk.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>An approved policy with a statement of commitment.</li><li>An owner named for every major risk.</li><li>A budget and resources for the treatment plans.</li><li>Management review of risk.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>Who owns the risk and decides on its treatment?</li><li>What level of risk is acceptable, and how was it set?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> The plant manager owns the risk of the packing line stopping and decides the preventive maintenance budget.</p>
+<p class="trap"><b>Common mistake:</b> The risk owner is the quality manager for every risk.</p>
+<details class="docbox"><summary>Related documents and records <b>(2)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">L-01</td><td>The risk policy and statement of commitment</td><td>Document</td><td>Top management</td><td>Annually</td></tr><tr><td class="code">L-02</td><td>Risk ownership matrix</td><td>Record</td><td>Risk manager</td><td>Annually</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r2" type="checkbox"/><span>The risk policy and statement of commitment</span></label><label class="evc"><input data-i="1" data-nid="r2" type="checkbox"/><span>Risk ownership matrix</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="fw" data-tags="docs" id="n-r3" style="--gc:#0E7C66">
+<div class="nhead"><span class="emo">📌</span><span class="badge">5.3</span><h3>Designing the framework (5.3)</h3><span class="mini" data-n="r3"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">Understanding the organisation and its context, making the commitment clear, defining roles, authorities and accountability, allocating resources, and setting up channels for communication and consultation.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>An analysis of the internal and external context.</li><li>A description of the risk roles.</li><li>A communication and consultation plan.</li><li>A budget.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>How did you define the context?</li><li>How do you communicate about risk with the workforce?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> A context analysis covering import volatility, gas cuts and customer terms.</p>
+<p class="trap"><b>Common mistake:</b> A framework that does not reflect the factory's context.</p>
+<details class="docbox"><summary>Related documents and records <b>(2)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">F-01</td><td>The framework and context document</td><td>Document</td><td>Risk manager</td><td>Annually</td></tr><tr><td class="code">F-02</td><td>The communication and consultation plan</td><td>Document</td><td>Risk manager</td><td>Annually</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r3" type="checkbox"/><span>The framework and context document</span></label><label class="evc"><input data-i="1" data-nid="r3" type="checkbox"/><span>The communication and consultation plan</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="fw" data-tags="docs records" id="n-r4" style="--gc:#0E7C66">
+<div class="nhead"><span class="emo">📌</span><span class="badge">5.4-5.5</span><h3>Implementation and evaluation (5.4 and 5.5)</h3><span class="mini" data-n="r4"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span><span class="tg tg-records">Record required</span></div></div>
+<p class="idea">5.4 Implementing the framework on a timeline and adjusting the organisation's processes. 5.5 Evaluating performance against its purpose, its indicators, its plan and expected behaviour, and whether it is still suitable.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>An implementation plan with dates.</li><li>Performance indicators (the share of risks kept up to date, the number of unanticipated incidents).</li><li>A periodic evaluation report.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>How do you measure the effectiveness of the framework?</li><li>What share of the risks that materialised were not in the register?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Track incidents that were not previously recorded, and review why they were missing from the register.</p>
+<p class="trap"><b>Common mistake:</b> No indicators, or indicators that mean nothing.</p>
+<details class="docbox"><summary>Related documents and records <b>(2)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">I-01</td><td>The framework implementation plan</td><td>Document</td><td>Risk manager</td><td>Annually</td></tr><tr><td class="code">I-02</td><td>The framework evaluation report</td><td>Record</td><td>Risk manager</td><td>Annually</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r4" type="checkbox"/><span>The framework implementation plan</span></label><label class="evc"><input data-i="1" data-nid="r4" type="checkbox"/><span>The framework evaluation report</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="fw" data-tags="docs" id="n-r5" style="--gc:#0E7C66">
+<div class="nhead"><span class="emo">📌</span><span class="badge">5.6-5.7</span><h3>Continual improvement and adaptation (5.6 and 5.7)</h3><span class="mini" data-n="r5"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">5.6 Adapting to internal and external change. 5.7 Improving the suitability, adequacy and effectiveness of the framework and its integration.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>A log of framework changes.</li><li>Lessons learned after incidents.</li><li>An improvement plan.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>What did you change after the last incident?</li><li>How do you respond to external change?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Adjusting the criteria after a currency shock.</p>
+<p class="trap"><b>Common mistake:</b> A framework unchanged for years.</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">A-01</td><td>The improvement and lessons log</td><td>Record</td><td>Risk manager</td><td>Annually</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r5" type="checkbox"/><span>The improvement and lessons log</span></label><div class="verdict"></div></div>
+</article></section><section class="gsec" data-g="pro"><h2 class="gh" style="--gc:#8C3B5A">6 Process</h2>
+<article class="node" data-g="pro" data-tags="docs" id="n-r6" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.1-6.2</span><h3>The process: general, communication and consultation (6.1 and 6.2)</h3><span class="mini" data-n="r6"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">6.1 The process is applied systematically, and the activities repeat and adapt. 6.2 Communication and consultation with stakeholders at every stage, to gather different views and improve understanding.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>A communication plan for each assessment.</li><li>Risk workshops involving production and maintenance.</li><li>Feedback.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>Who was consulted in this assessment?</li><li>How were the results put to the people concerned?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> A risk workshop with the line technicians and the store supervisors.</p>
+<p class="trap"><b>Common mistake:</b> Risk assessment done by the quality office alone.</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">PR-01</td><td>The workshop and consultation record</td><td>Record</td><td>Risk manager</td><td>Per assessment</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r6" type="checkbox"/><span>The workshop and consultation record</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs" id="n-r7" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.3</span><h3>Scope, context and criteria (6.3)</h3><span class="mini" data-n="r7"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">6.3.1 Defining the scope. 6.3.2 The internal and external context. 6.3.3 Risk criteria: the type and scale of consequences, likelihood, time frame, risk levels and the acceptance level, and whether risks are combined.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>A scope document for each assessment.</li><li>A defined likelihood and impact scale.</li><li>An approved acceptance level.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>How did you define the scale?</li><li>What is the acceptance limit, and who approved it?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Defining impact 5 as a product withdrawal or more than 48 hours of downtime, as an illustrative example.</p>
+<p class="trap"><b>Common mistake:</b> A 1-to-5 scale with no definitions or numbers.</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">S-01</td><td>The scope document and risk criteria</td><td>Document</td><td>Risk manager</td><td>Annually</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r7" type="checkbox"/><span>The scope document and risk criteria</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs records" id="n-r8" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.4.1-6.4.2</span><h3>Identifying risks (6.4.2) and assessment in general (6.4.1)</h3><span class="mini" data-n="r8"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span><span class="tg tg-records">Record required</span></div></div>
+<p class="idea">Risk assessment covers identification, analysis and evaluation. Identification finds and defines the risks that help or prevent the objectives being met, taking account of sources, events, causes, consequences, assets and the limits of knowledge.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>Source lists (suppliers, equipment, laws).</li><li>Techniques such as brainstorming, HAZOP and FMEA as needed.</li><li>Recording each risk as cause-event-consequence.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>How did you identify the risks?</li><li>Show me one complete risk description.</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Risk: a blocked water filter (event) because maintenance was neglected (cause), so production stops for 8 hours (consequence). This is an example.</p>
+<p class="trap"><b>Common mistake:</b> Describing risks in vague terms such as "human error".</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">RI-01</td><td>Risk register</td><td>Record</td><td>Risk manager</td><td>Quarterly</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r8" type="checkbox"/><span>Risk register</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs" id="n-r9" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.4.3</span><h3>Analysing risks (6.4.3)</h3><span class="mini" data-n="r9"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">Understanding the nature of the risk, its characteristics and its level: likelihood, consequences, current controls and their effectiveness, sensitivity and confidence. The analysis can be qualitative, quantitative or mixed.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>Estimating likelihood and impact from historical evidence.</li><li>Assessing the current controls.</li><li>Documenting the assumptions and the uncertainty.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>What was the likelihood based on?</li><li>How did the current controls affect it?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Using a 12-month breakdown log to estimate the likelihood of the line stopping.</p>
+<p class="trap"><b>Common mistake:</b> An estimate with no data and no stated assumptions.</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">AN-01</td><td>The analysis and assumptions sheet</td><td>Record</td><td>Risk manager</td><td>Per assessment</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r9" type="checkbox"/><span>The analysis and assumptions sheet</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs" id="n-r10" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.4.4</span><h3>Evaluating risks (6.4.4)</h3><span class="mini" data-n="r10"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">Comparing the analysis against the risk criteria to decide what is needed: nothing, considering treatment, more analysis, keeping the controls, or revisiting the objectives. The decision is recorded and communicated.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>An evaluation matrix.</li><li>Decisions recorded with their rationale.</li><li>A ranking of priorities.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>What did you decide for a high risk?</li><li>Where did you record the decision?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Putting three high risks into the treatment plan and deferring five medium ones with a stated reason.</p>
+<p class="trap"><b>Common mistake:</b> Leaving high risks with no decision.</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">EV-01</td><td>The evaluation decisions log</td><td>Record</td><td>Risk manager</td><td>Per assessment</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r10" type="checkbox"/><span>The evaluation decisions log</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs records" id="n-r11" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.5</span><h3>Treating risks (6.5)</h3><span class="mini" data-n="r11"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span><span class="tg tg-records">Record required</span></div></div>
+<p class="idea">Choosing the treatment options: avoiding the risk, taking it on for an opportunity, removing the source, changing the likelihood or the consequences, sharing it (insurance or contract), or keeping it by decision. A treatment plan with an owner, timing, resources and monitoring actions, and the residual risk is recorded and accepted.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>A treatment plan with an owner and a date.</li><li>A cost and benefit analysis.</li><li>An assessment of the residual risk.</li><li>Following up delivery.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>What is the treatment option, and why?</li><li>Who accepted the residual risk?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> Treating the risk of a power cut with a standby generator and insurance, then accepting what remains.</p>
+<p class="trap"><b>Common mistake:</b> Plans with no date and no owner.</p>
+<details class="docbox"><summary>Related documents and records <b>(2)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">T-01</td><td>The risk treatment plan</td><td>Document</td><td>Risk owner</td><td>Annually</td></tr><tr><td class="code">T-02</td><td>Acceptance of the residual risk</td><td>Record</td><td>Top management</td><td>Per plan</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r11" type="checkbox"/><span>The risk treatment plan</span></label><label class="evc"><input data-i="1" data-nid="r11" type="checkbox"/><span>Acceptance of the residual risk</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs records" id="n-r12" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.6</span><h3>Monitoring and review (6.6)</h3><span class="mini" data-n="r12"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span><span class="tg tg-records">Record required</span></div></div>
+<p class="idea">Monitoring and review at every stage of the process, to assure and improve the quality and effectiveness of the design, the implementation and the outcomes. It is planned with clear responsibilities and covers the activities and the early risk indicators.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>Key risk indicators (KRIs).</li><li>Periodic reviews of the register.</li><li>An update after a change.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>What are the early warning indicators?</li><li>When was the last review?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> A rising rejection rate from one supplier as a warning of a quality risk.</p>
+<p class="trap"><b>Common mistake:</b> An annual review only, despite frequent change.</p>
+<details class="docbox"><summary>Related documents and records <b>(2)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">M-01</td><td>The KRI dashboard</td><td>Record</td><td>Risk manager</td><td>Monthly</td></tr><tr><td class="code">M-02</td><td>Register review minutes</td><td>Record</td><td>Risk manager</td><td>Quarterly</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r12" type="checkbox"/><span>The KRI dashboard</span></label><label class="evc"><input data-i="1" data-nid="r12" type="checkbox"/><span>Register review minutes</span></label><div class="verdict"></div></div>
+</article>
+<article class="node" data-g="pro" data-tags="docs" id="n-r13" style="--gc:#8C3B5A">
+<div class="nhead"><span class="emo">📌</span><span class="badge">6.7</span><h3>Recording and reporting (6.7)</h3><span class="mini" data-n="r13"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">Recording and reporting the results of the process through suitable mechanisms: communicating the risk activities, providing information for decisions, improving the activity, and engaging with stakeholders. The reports suit the audience, the cost and the frequency.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>A quarterly report to management.</li><li>An executive summary of the top risks.</li><li>Making the information available in the right form.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>What do you put in front of management?</li><li>How does the report reach production?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> One page with the top ten risks and how they moved since the previous quarter.</p>
+<p class="trap"><b>Common mistake:</b> Long reports management never reads.</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">RP-01</td><td>The risk report to management</td><td>Record</td><td>Risk manager</td><td>Quarterly</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r13" type="checkbox"/><span>The risk report to management</span></label><div class="verdict"></div></div>
+</article></section><section class="gsec" data-g="tr"><h2 class="gh" style="--gc:#B1362F">Current status</h2>
+<article class="node" data-g="tr" data-tags="docs" id="n-r14" style="--gc:#B1362F">
+<div class="nhead"><span class="emo">📌</span><span class="badge">T-1</span><h3>Where things stand: ISO 31000:2018</h3><span class="mini" data-n="r14"><svg viewbox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg" cx="18" cy="18" r="15"></circle></svg><i>0</i></span><div class="tags"><span class="tg tg-docs">Document required</span></div></div>
+<p class="idea">ISO 31000:2018 (second edition) is the current edition and ISO confirmed it in 2023 (iso.org/standard/31000). A new revision is at the DIS enquiry stage (iso.org/standard/88574.html), with no confirmed publication date. The standard is guidance only and carries no certification.</p>
+<div class="grid2">
+<div class="box b-do"><h4>What has to be in place</h4><ul><li>Work to 2018 for now.</li><li>Track the DIS revision.</li><li>Do not let a client believe a 31000 certificate exists.</li></ul></div>
+<div class="box b-ask"><h4>Auditor questions</h4><ol><li>Which edition of the standard is your reference?</li><li>Do we have a 31000 certificate?</li></ol></div>
+</div>
+<p class="ex"><b>Worked example:</b> A consultant offering a "31000 certificate" when the standard is guidance only, which is why any claim gets checked.</p>
+<p class="trap"><b>Common mistake:</b> A claim of "ISO 31000 certification".</p>
+<details class="docbox"><summary>Related documents and records <b>(1)</b></summary><div class="docwrap"><table class="tbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th></tr></thead><tbody><tr><td class="code">T-31</td><td>Reference edition log</td><td>Record</td><td>Risk manager</td><td>Annually</td></tr></tbody></table></div></details>
+<div class="selfchk"><h4>✅ Test yourself: do you have this in place?</h4><label class="evc"><input data-i="0" data-nid="r14" type="checkbox"/><span>Reference edition log</span></label><div class="verdict"></div></div>
+</article></section>
+<section class="page" id="p-docs">
+<h2 class="gh" style="--gc:#A05A2C">Document and record register</h2>
+<p class="lead">Every suggested document and record in the guide, in one table. Press "Download CSV" to get a template you can assign to owners.</p>
+<div class="docfilter">
+<input id="dq" placeholder="Search by code or name…" type="search"/>
+<button class="btn" data-dkind="all">All</button>
+<button class="btn" data-dkind="doc">Documents</button>
+<button class="btn" data-dkind="rec">Records</button>
+<button class="btn gold" id="docCsv">Download CSV</button>
+<button class="btn" onclick="window.print()">Print</button>
+</div>
+<div class="tblwrap"><table class="tbl" id="docTbl"><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Owner</th><th>Repetition</th><th>Clause</th></tr></thead><tbody><tr data-kind="doc"><td class="code">P-01</td><td>Risk management policy</td><td>Document</td><td>Top management</td><td>Annually</td><td class="src">4 The eight risk management principles (clause 4)</td></tr><tr data-kind="rec"><td class="code">P-02</td><td>Minutes linking risk to planning decisions</td><td>Record</td><td>Risk manager</td><td>Quarterly</td><td class="src">4 The eight risk management principles (clause 4)</td></tr><tr data-kind="doc"><td class="code">L-01</td><td>The risk policy and statement of commitment</td><td>Document</td><td>Top management</td><td>Annually</td><td class="src">5.2 Leadership and commitment (5.2)</td></tr><tr data-kind="rec"><td class="code">L-02</td><td>Risk ownership matrix</td><td>Record</td><td>Risk manager</td><td>Annually</td><td class="src">5.2 Leadership and commitment (5.2)</td></tr><tr data-kind="doc"><td class="code">F-01</td><td>The framework and context document</td><td>Document</td><td>Risk manager</td><td>Annually</td><td class="src">5.3 Designing the framework (5.3)</td></tr><tr data-kind="doc"><td class="code">F-02</td><td>The communication and consultation plan</td><td>Document</td><td>Risk manager</td><td>Annually</td><td class="src">5.3 Designing the framework (5.3)</td></tr><tr data-kind="doc"><td class="code">I-01</td><td>The framework implementation plan</td><td>Document</td><td>Risk manager</td><td>Annually</td><td class="src">5.4-5.5 Implementation and evaluation (5.4 and 5.5)</td></tr><tr data-kind="rec"><td class="code">I-02</td><td>The framework evaluation report</td><td>Record</td><td>Risk manager</td><td>Annually</td><td class="src">5.4-5.5 Implementation and evaluation (5.4 and 5.5)</td></tr><tr data-kind="rec"><td class="code">A-01</td><td>The improvement and lessons log</td><td>Record</td><td>Risk manager</td><td>Annually</td><td class="src">5.6-5.7 Continual improvement and adaptation (5.6 and 5.7)</td></tr><tr data-kind="rec"><td class="code">PR-01</td><td>The workshop and consultation record</td><td>Record</td><td>Risk manager</td><td>Per assessment</td><td class="src">6.1-6.2 The process: general, communication and consultation (6.1 and 6.2)</td></tr><tr data-kind="doc"><td class="code">S-01</td><td>The scope document and risk criteria</td><td>Document</td><td>Risk manager</td><td>Annually</td><td class="src">6.3 Scope, context and criteria (6.3)</td></tr><tr data-kind="rec"><td class="code">RI-01</td><td>Risk register</td><td>Record</td><td>Risk manager</td><td>Quarterly</td><td class="src">6.4.1-6.4.2 Identifying risks (6.4.2) and assessment in general (6.4.1)</td></tr><tr data-kind="rec"><td class="code">AN-01</td><td>The analysis and assumptions sheet</td><td>Record</td><td>Risk manager</td><td>Per assessment</td><td class="src">6.4.3 Analysing risks (6.4.3)</td></tr><tr data-kind="rec"><td class="code">EV-01</td><td>The evaluation decisions log</td><td>Record</td><td>Risk manager</td><td>Per assessment</td><td class="src">6.4.4 Evaluating risks (6.4.4)</td></tr><tr data-kind="doc"><td class="code">T-01</td><td>The risk treatment plan</td><td>Document</td><td>Risk owner</td><td>Annually</td><td class="src">6.5 Treating risks (6.5)</td></tr><tr data-kind="rec"><td class="code">T-02</td><td>Acceptance of the residual risk</td><td>Record</td><td>Top management</td><td>Per plan</td><td class="src">6.5 Treating risks (6.5)</td></tr><tr data-kind="rec"><td class="code">M-01</td><td>The KRI dashboard</td><td>Record</td><td>Risk manager</td><td>Monthly</td><td class="src">6.6 Monitoring and review (6.6)</td></tr><tr data-kind="rec"><td class="code">M-02</td><td>Register review minutes</td><td>Record</td><td>Risk manager</td><td>Quarterly</td><td class="src">6.6 Monitoring and review (6.6)</td></tr><tr data-kind="rec"><td class="code">RP-01</td><td>The risk report to management</td><td>Record</td><td>Risk manager</td><td>Quarterly</td><td class="src">6.7 Recording and reporting (6.7)</td></tr><tr data-kind="rec"><td class="code">T-31</td><td>Reference edition log</td><td>Record</td><td>Risk manager</td><td>Annually</td><td class="src">T-1 Where things stand: ISO 31000:2018</td></tr></tbody></table></div>
+</section>
+<section class="page" id="p-assess">
+<h2 class="gh" style="--gc:#4B4E9B">Self-assessment</h2>
+<div class="assess-top">
+<div class="ring"><svg viewbox="0 0 120 120"><circle class="rbg" cx="60" cy="60" r="52"></circle><circle class="rfg" cx="60" cy="60" id="ringfg" r="52"></circle></svg><div class="ringtxt"><b id="pctBig">0%</b><small>Readiness</small></div></div>
+<div class="assess-sum">
+<p>Assess each requirement by what actually exists today, not by intent. The "partial" state means the requirement exists on some lines or at some times only.</p>
+<div class="counts"><span class="c2">Applied <b id="c2">0</b></span><span class="c1">Partial <b id="c1">0</b></span><span class="c0">Not applied <b id="c0">0</b></span><span class="cna">Not applicable <b id="cna">0</b></span><span class="cun">Not assessed <b id="cun">0</b></span></div>
+<div class="assess-btns">
+<button class="btn gold" id="asCsv">Download CSV</button>
+<button class="btn" id="asPrint">Print the gap report</button>
+<button class="btn danger" id="asReset">Reset</button>
+</div>
+</div>
+</div>
+<div id="assessList"><div class="ablock" data-g="pr"><h3 style="--gc:#3E5C76">4 Principles <span class="apct" data-g="pr">0%</span></h3><div class="agroup" data-g="r1"><h4>4 <small>The eight risk management principles (clause 4)</small></h4><div class="req" data-id="r1-0"><div class="rt"><span class="rn">4</span> The principles are actually applied in decisions</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div></div><div class="ablock" data-g="fw"><h3 style="--gc:#0E7C66">5 Framework <span class="apct" data-g="fw">0%</span></h3><div class="agroup" data-g="r2"><h4>5.2 <small>Leadership and commitment (5.2)</small></h4><div class="req" data-id="r2-0"><div class="rt"><span class="rn">5.2</span> Commitment and ownership are documented</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r3"><h4>5.3 <small>Designing the framework (5.3)</small></h4><div class="req" data-id="r3-0"><div class="rt"><span class="rn">5.3</span> The framework is designed for the context</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r4"><h4>5.4-5.5 <small>Implementation and evaluation (5.4 and 5.5)</small></h4><div class="req" data-id="r4-0"><div class="rt"><span class="rn">5.4-5.5</span> Implementation is planned and the evaluation is documented</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r5"><h4>5.6-5.7 <small>Continual improvement and adaptation (5.6 and 5.7)</small></h4><div class="req" data-id="r5-0"><div class="rt"><span class="rn">5.6-5.7</span> The framework improves and adapts</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div></div><div class="ablock" data-g="pro"><h3 style="--gc:#8C3B5A">6 Process <span class="apct" data-g="pro">0%</span></h3><div class="agroup" data-g="r6"><h4>6.1-6.2 <small>The process: general, communication and consultation (6.1 and 6.2)</small></h4><div class="req" data-id="r6-0"><div class="rt"><span class="rn">6.1-6.2</span> Consultation is documented</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r7"><h4>6.3 <small>Scope, context and criteria (6.3)</small></h4><div class="req" data-id="r7-0"><div class="rt"><span class="rn">6.3</span> The criteria are defined and approved</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r8"><h4>6.4.1-6.4.2 <small>Identifying risks (6.4.2) and assessment in general (6.4.1)</small></h4><div class="req" data-id="r8-0"><div class="rt"><span class="rn">6.4.1-6.4.2</span> Risks are identified with a detailed description</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r9"><h4>6.4.3 <small>Analysing risks (6.4.3)</small></h4><div class="req" data-id="r9-0"><div class="rt"><span class="rn">6.4.3</span> The analysis is supported by evidence and stated assumptions</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r10"><h4>6.4.4 <small>Evaluating risks (6.4.4)</small></h4><div class="req" data-id="r10-0"><div class="rt"><span class="rn">6.4.4</span> A decision is documented for each risk</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r11"><h4>6.5 <small>Treating risks (6.5)</small></h4><div class="req" data-id="r11-0"><div class="rt"><span class="rn">6.5</span> Treatment is planned and followed up</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r12"><h4>6.6 <small>Monitoring and review (6.6)</small></h4><div class="req" data-id="r12-0"><div class="rt"><span class="rn">6.6</span> Monitoring is planned and carried out</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div><div class="agroup" data-g="r13"><h4>6.7 <small>Recording and reporting (6.7)</small></h4><div class="req" data-id="r13-0"><div class="rt"><span class="rn">6.7</span> Reporting is documented and useful</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div></div><div class="ablock" data-g="tr"><h3 style="--gc:#B1362F">Current status <span class="apct" data-g="tr">0%</span></h3><div class="agroup" data-g="r14"><h4>T-1 <small>Where things stand: ISO 31000:2018</small></h4><div class="req" data-id="r14-0"><div class="rt"><span class="rn">T-1</span> The reference edition is defined</div><div class="seg"><button data-v="2">Applied</button><button data-v="1">Partial</button><button data-v="0">Not applied</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="Note or evidence reference"/></div></div></div></div>
+<p class="fine">The questions in this list are a practical rewording of the standard's requirements, not its text. There are 14 requirements here.</p>
+</section>
+<section class="page" id="p-audit">
+<h2 class="gh" style="--gc:#8C3B5A">The site audit checklist</h2>
+<p class="lead">The same auditor questions found under each clause, but in one list you can take down to the factory. Record the judgement and the evidence you saw. This list is for any internal or consultant auditor and works ahead of an external audit.</p>
+<div class="assess-top">
+<div class="ring"><svg viewbox="0 0 120 120"><circle class="rbg" cx="60" cy="60" r="52"></circle><circle class="rfg" cx="60" cy="60" id="ringAud" r="52"></circle></svg><div class="ringtxt"><b id="audPct">0%</b><small>Conformity</small></div></div>
+<div class="assess-sum">
+<p>"Conforms" means you saw the evidence with your own eyes, not that you heard a promise. "Observation" means the requirement is there but weak, or carries a future risk.</p>
+<div class="counts"><span class="c2">Conforms <b id="aok">0</b></span><span class="c0">Does not conform <b id="anc">0</b></span><span class="c1">Observation <b id="aofi">0</b></span><span class="cna">Not applicable <b id="ana">0</b></span></div>
+<div class="assess-btns">
+<button class="btn gold" id="audCsv">Download CSV</button>
+<button class="btn" onclick="window.print()">Print the list</button>
+<button class="btn danger" id="audReset">Reset</button>
+</div>
+</div>
+</div>
+<div id="auditList"><div class="ablock" data-g="pr"><h3 style="--gc:#3E5C76">4 Principles <span class="apct" data-g="pr">0%</span></h3><div class="agroup" data-g="r1"><h4>4 <small>The eight risk management principles (clause 4)</small></h4><div class="aud" data-id="r1-a0"><div class="rt"><span class="rn">4</span> How does risk get into management decisions?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r1-a1"><div class="rt"><span class="rn">4</span> Who took part in identifying the risks?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r1-a2"><div class="rt"><span class="rn">4</span> When did the register last change, and why?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div></div><div class="ablock" data-g="fw"><h3 style="--gc:#0E7C66">5 Framework <span class="apct" data-g="fw">0%</span></h3><div class="agroup" data-g="r2"><h4>5.2 <small>Leadership and commitment (5.2)</small></h4><div class="aud" data-id="r2-a0"><div class="rt"><span class="rn">5.2</span> Who owns the risk and decides on its treatment?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r2-a1"><div class="rt"><span class="rn">5.2</span> What level of risk is acceptable, and how was it set?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r3"><h4>5.3 <small>Designing the framework (5.3)</small></h4><div class="aud" data-id="r3-a0"><div class="rt"><span class="rn">5.3</span> How did you define the context?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r3-a1"><div class="rt"><span class="rn">5.3</span> How do you communicate about risk with the workforce?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r4"><h4>5.4-5.5 <small>Implementation and evaluation (5.4 and 5.5)</small></h4><div class="aud" data-id="r4-a0"><div class="rt"><span class="rn">5.4-5.5</span> How do you measure the effectiveness of the framework?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r4-a1"><div class="rt"><span class="rn">5.4-5.5</span> What share of the risks that materialised were not in the register?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r5"><h4>5.6-5.7 <small>Continual improvement and adaptation (5.6 and 5.7)</small></h4><div class="aud" data-id="r5-a0"><div class="rt"><span class="rn">5.6-5.7</span> What did you change after the last incident?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r5-a1"><div class="rt"><span class="rn">5.6-5.7</span> How do you respond to external change?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div></div><div class="ablock" data-g="pro"><h3 style="--gc:#8C3B5A">6 Process <span class="apct" data-g="pro">0%</span></h3><div class="agroup" data-g="r6"><h4>6.1-6.2 <small>The process: general, communication and consultation (6.1 and 6.2)</small></h4><div class="aud" data-id="r6-a0"><div class="rt"><span class="rn">6.1-6.2</span> Who was consulted in this assessment?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r6-a1"><div class="rt"><span class="rn">6.1-6.2</span> How were the results put to the people concerned?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r7"><h4>6.3 <small>Scope, context and criteria (6.3)</small></h4><div class="aud" data-id="r7-a0"><div class="rt"><span class="rn">6.3</span> How did you define the scale?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r7-a1"><div class="rt"><span class="rn">6.3</span> What is the acceptance limit, and who approved it?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r8"><h4>6.4.1-6.4.2 <small>Identifying risks (6.4.2) and assessment in general (6.4.1)</small></h4><div class="aud" data-id="r8-a0"><div class="rt"><span class="rn">6.4.1-6.4.2</span> How did you identify the risks?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r8-a1"><div class="rt"><span class="rn">6.4.1-6.4.2</span> Show me one complete risk description.</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r9"><h4>6.4.3 <small>Analysing risks (6.4.3)</small></h4><div class="aud" data-id="r9-a0"><div class="rt"><span class="rn">6.4.3</span> What was the likelihood based on?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r9-a1"><div class="rt"><span class="rn">6.4.3</span> How did the current controls affect it?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r10"><h4>6.4.4 <small>Evaluating risks (6.4.4)</small></h4><div class="aud" data-id="r10-a0"><div class="rt"><span class="rn">6.4.4</span> What did you decide for a high risk?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r10-a1"><div class="rt"><span class="rn">6.4.4</span> Where did you record the decision?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r11"><h4>6.5 <small>Treating risks (6.5)</small></h4><div class="aud" data-id="r11-a0"><div class="rt"><span class="rn">6.5</span> What is the treatment option, and why?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r11-a1"><div class="rt"><span class="rn">6.5</span> Who accepted the residual risk?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r12"><h4>6.6 <small>Monitoring and review (6.6)</small></h4><div class="aud" data-id="r12-a0"><div class="rt"><span class="rn">6.6</span> What are the early warning indicators?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r12-a1"><div class="rt"><span class="rn">6.6</span> When was the last review?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div><div class="agroup" data-g="r13"><h4>6.7 <small>Recording and reporting (6.7)</small></h4><div class="aud" data-id="r13-a0"><div class="rt"><span class="rn">6.7</span> What do you put in front of management?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r13-a1"><div class="rt"><span class="rn">6.7</span> How does the report reach production?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div></div><div class="ablock" data-g="tr"><h3 style="--gc:#B1362F">Current status <span class="apct" data-g="tr">0%</span></h3><div class="agroup" data-g="r14"><h4>T-1 <small>Where things stand: ISO 31000:2018</small></h4><div class="aud" data-id="r14-a0"><div class="rt"><span class="rn">T-1</span> Which edition of the standard is your reference?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div><div class="aud" data-id="r14-a1"><div class="rt"><span class="rn">T-1</span> Do we have a 31000 certificate?</div><div class="seg v4"><button data-v="ok">Conforms</button><button data-v="nc">Does not conform</button><button data-v="ofi">Observation</button><button data-v="na">Not applicable</button></div><input class="note" placeholder="The evidence you saw / auditor note"/></div></div></div></div>
+<p class="fine">There are 29 audit questions here. The list works offline and the answers are saved in your browser.</p>
+</section>
+<section class="page" id="p-gap">
+<h2 class="gh" style="--gc:#6B7A2E">Gap analysis and action plan</h2>
+<p class="lead">This page is built automatically from the self-assessment: every requirement marked not applied, partial or not assessed appears here as a gap, with an owner, a date and an action. Write the owner and the date, then export the action plan.</p>
+<div class="bars" id="gapBars"></div>
+<div class="docfilter">
+<button class="btn gold" id="planCsv">Download the action plan CSV</button>
+<button class="btn" onclick="window.print()">Print the analysis</button>
+<span class="fine" id="gapNote"></span>
+</div>
+<div id="gapList"></div>
+</section>
+<section class="page" id="p-templates">
+<h2 class="gh" style="--gc:#A05A2C">Ready templates (CSV)</h2>
+<p class="lead">6 templates covering the things an auditor is most likely to ask you for. Download one, open it in Excel or Google Sheets and add your own rows. The columns are ready and the example shows how to fill them.</p>
+<div class="tplgrid"><div class="tpl" data-tpl="reg"><div class="tplhead"><h4>Risk register</h4><button class="btn gold sm" data-csv="reg">Download CSV</button></div><p class="tplp"></p><div class="tplcols"><span class="colchip">No.</span><span class="colchip">Risk</span><span class="colchip">Cause</span><span class="colchip">Consequence</span><span class="colchip">Likelihood</span><span class="colchip">Impact</span><span class="colchip">Rating</span><span class="colchip">Controls</span><span class="colchip">Owner</span></div><details><summary>Show the columns and the example row</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>No.</th><th>Risk</th><th>Cause</th><th>Consequence</th><th>Likelihood</th><th>Impact</th><th>Rating</th><th>Controls</th><th>Owner</th></tr></thead><tbody><tr><td>R-1</td><td>Dependence on one customer</td><td>Concentration of sales</td><td>Loss of revenue</td><td>3</td><td>5</td><td>15</td><td>Diversification</td><td>Sales</td></tr></tbody></table></div></details></div><div class="tpl" data-tpl="crit"><div class="tplhead"><h4>Risk criteria</h4><button class="btn gold sm" data-csv="crit">Download CSV</button></div><p class="tplp"></p><div class="tplcols"><span class="colchip">Level</span><span class="colchip">Likelihood</span><span class="colchip">Financial impact</span><span class="colchip">Impact on reputation</span><span class="colchip">Procedure</span></div><details><summary>Show the columns and the example row</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>Level</th><th>Likelihood</th><th>Financial impact</th><th>Impact on reputation</th><th>Procedure</th></tr></thead><tbody><tr><td>5</td><td>Almost certain</td><td>&gt;5% of revenue</td><td>National publicity</td><td>Urgent</td></tr></tbody></table></div></details></div><div class="tpl" data-tpl="treat"><div class="tplhead"><h4>Treatment plan</h4><button class="btn gold sm" data-csv="treat">Download CSV</button></div><p class="tplp"></p><div class="tplcols"><span class="colchip">Risk</span><span class="colchip">Option</span><span class="colchip">Procedure</span><span class="colchip">Owner</span><span class="colchip">Timing</span><span class="colchip">Residual risk</span><span class="colchip">Status</span></div><details><summary>Show the columns and the example row</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>Risk</th><th>Option</th><th>Procedure</th><th>Owner</th><th>Timing</th><th>Residual risk</th><th>Status</th></tr></thead><tbody><tr><td>R-1</td><td>Reduce</td><td>A new customer</td><td>Sales</td><td>2027-03-01</td><td>8</td><td>Open</td></tr></tbody></table></div></details></div><div class="tpl" data-tpl="kri"><div class="tplhead"><h4>Key risk indicators</h4><button class="btn gold sm" data-csv="kri">Download CSV</button></div><p class="tplp"></p><div class="tplcols"><span class="colchip">Indicator</span><span class="colchip">Threshold</span><span class="colchip">Value</span><span class="colchip">Trend</span><span class="colchip">Procedure</span></div><details><summary>Show the columns and the example row</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>Indicator</th><th>Threshold</th><th>Value</th><th>Trend</th><th>Procedure</th></tr></thead><tbody><tr><td>Share of the largest customer</td><td>40%</td><td>52%</td><td>↑</td><td>Diversification</td></tr></tbody></table></div></details></div><div class="tpl" data-tpl="work"><div class="tplhead"><h4>Risk workshop minutes</h4><button class="btn gold sm" data-csv="work">Download CSV</button></div><p class="tplp"></p><div class="tplcols"><span class="colchip">Date</span><span class="colchip">Topic</span><span class="colchip">Participants</span><span class="colchip">Risks</span><span class="colchip">Decisions</span></div><details><summary>Show the columns and the example row</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>Date</th><th>Topic</th><th>Participants</th><th>Risks</th><th>Decisions</th></tr></thead><tbody><tr><td>2026-11-05</td><td>Supply</td><td>5</td><td>3</td><td>Supplier evaluation</td></tr></tbody></table></div></details></div><div class="tpl" data-tpl="review"><div class="tplhead"><h4>Assessing the framework and the principles</h4><button class="btn gold sm" data-csv="review">Download CSV</button></div><p class="tplp"></p><div class="tplcols"><span class="colchip">Principle</span><span class="colchip">Score 1-5</span><span class="colchip">Evidence</span><span class="colchip">Gap</span><span class="colchip">Procedure</span></div><details><summary>Show the columns and the example row</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>Principle</th><th>Score 1-5</th><th>Evidence</th><th>Gap</th><th>Procedure</th></tr></thead><tbody><tr><td>Integrated</td><td>3</td><td>—</td><td>Missing from the budget</td><td>Add an item</td></tr></tbody></table></div></details></div></div>
+</section>
+<section class="page" id="p-sources">
+<h2 class="gh" style="--gc:#5B6470">Sources and disclaimer</h2>
+<ul class="srclist"><li><a href="https://www.iso.org/standard/31000" rel="noopener" target="_blank">ISO — the ISO 31000 page</a></li><li><a href="https://www.iso.org/standard/31000" rel="noopener" target="_blank">ISO — ISO 31000</a></li><li><a href="https://www.iso.org/standard/88574.html" rel="noopener" target="_blank">ISO — the DIS revision</a></li></ul>
+<div class="note-box">This guide is an independent teaching tool prepared by Akram Sabry. It is not a copy of the standard and not a substitute for it, it is not connected to ISO or any other body, and it is not certified by anyone. The text here is practical explanation and interpretation in the author's own style; the official requirements must be bought from ISO or from the national standards body (EOS in Egypt). Note: the text is paid. The examples and numbers are illustrative and unconfirmed, and are not attributed to the standard.</div>
+<p class="fine">For the guide and updates: Akram Sabry — <span dir="ltr">01155780461</span> — akram-sabry.github.io</p>
+</section>
+</main>
+</div>
+<div aria-live="polite" id="toast" role="status"></div>
+<script id="tplData" type="application/json">[{"id": "reg", "title": "Risk register", "cols": ["No.", "Risk", "Cause", "Consequence", "Likelihood", "Impact", "Rating", "Controls", "Owner"], "rows": [["R-1", "Dependence on one customer", "Concentration of sales", "Loss of revenue", "3", "5", "15", "Diversification", "Sales"]]}, {"id": "crit", "title": "Risk criteria", "cols": ["Level", "Likelihood", "Financial impact", "Impact on reputation", "Procedure"], "rows": [["5", "Almost certain", ">5% of revenue", "National publicity", "Urgent"]]}, {"id": "treat", "title": "Treatment plan", "cols": ["Risk", "Option", "Procedure", "Owner", "Timing", "Residual risk", "Status"], "rows": [["R-1", "Reduce", "A new customer", "Sales", "2027-03-01", "8", "Open"]]}, {"id": "kri", "title": "Key risk indicators", "cols": ["Indicator", "Threshold", "Value", "Trend", "Procedure"], "rows": [["Share of the largest customer", "40%", "52%", "↑", "Diversification"]]}, {"id": "work", "title": "Risk workshop minutes", "cols": ["Date", "Topic", "Participants", "Risks", "Decisions"], "rows": [["2026-11-05", "Supply", "5", "3", "Supplier evaluation"]]}, {"id": "review", "title": "Assessing the framework and the principles", "cols": ["Principle", "Score 1-5", "Evidence", "Gap", "Procedure"], "rows": [["Integrated", "3", "—", "Missing from the budget", "Add an item"]]}]</script>
+<script>(function () {
+  "use strict";
+  var KEY = "akram-iso31000-2018-assess-v1";
+  var TKEY = "akram-iso31000-2018-theme";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- theme ---------------- */
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(TKEY); } catch (e) {}
+  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    document.documentElement.setAttribute("data-theme", "dark");
+  $("#themeBtn").addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", cur);
+    try { localStorage.setItem(TKEY, cur); } catch (e) {}
+  });
+
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------------- nav drawer ---------------- */
+  var nav = $("#nav"), mask = $("#navmask");
+  function closeNav() { nav.classList.remove("open"); mask.classList.remove("on"); }
+  $("#navBtn").addEventListener("click", function () {
+    nav.classList.toggle("open"); mask.classList.toggle("on");
+  });
+  mask.addEventListener("click", closeNav);
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && window.innerWidth <= 860) closeNav();
+  });
+
+  /* ---------------- sections, spy, page counter ---------------- */
+  var sections = $$("#main .page, #main .node");
+  var navLinks = {};
+  $$("#nav a").forEach(function (a) {
+    var id = (a.getAttribute("href") || "").replace("#", "");
+    if (id) navLinks[id] = a;
+  });
+  var total = sections.length;
+  var pgEl = $("#pg");
+  function currentIndex() {
+    var y = window.scrollY + 140, idx = 0;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= y) idx = i;
+    }
+    return idx;
+  }
+  var raf = false;
+  function onScroll() {
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(function () {
+      raf = false;
+      var idx = currentIndex();
+      var sec = sections[idx];
+      if (!sec) return;
+      pgEl.textContent = (idx + 1) + "from" + total;
+      $$("#nav a.active").forEach(function (a) { a.classList.remove("active"); });
+      var link = navLinks[sec.id];
+      if (link) {
+        link.classList.add("active");
+        var g = link.closest ? link.closest(".ngroup") : null;
+        if (g && nav.scrollHeight > nav.clientHeight) {
+          var top = g.offsetTop - nav.offsetTop;
+          if (top < nav.scrollTop || top > nav.scrollTop + nav.clientHeight - 80) nav.scrollTop = Math.max(0, top - 40);
+        }
+      }
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- search + tag filter ---------------- */
+  var nodes = $$("#main .node");
+  nodes.forEach(function (n) { n._txt = n.textContent.replace(/\s+/g, " ").toLowerCase(); });
+  var qEl = $("#q"), qcEl = $("#qcount"), chipInfo = $("#chipinfo");
+  var activeTag = "all";
+
+  function applyFilters() {
+    var term = (qEl.value || "").trim().toLowerCase();
+    var shown = 0;
+    nodes.forEach(function (n) {
+      var okTag = activeTag === "all" || (n.getAttribute("data-tags") || "").split(" ").indexOf(activeTag) >= 0;
+      var okTxt = !term || n._txt.indexOf(term) >= 0;
+      var vis = okTag && okTxt;
+      n.classList.toggle("hide", !vis);
+      if (vis) shown++;
+      var link = navLinks[n.id];
+      if (link) {
+        link.style.display = okTag ? "" : "none";
+        link.classList.toggle("match", vis && !!term);
+        link.style.opacity = vis ? "" : ".35";
+      }
+    });
+    // hide empty group blocks and nav groups
+    $$("#main .gsec").forEach(function (gs) {
+      gs.style.display = $$(".node:not(.hide)", gs).length ? "" : "none";
+    });
+    $$("#nav .ngroup[data-g]").forEach(function (g) {
+      var any = $$("a", g).some(function (a) { return a.style.display !== "none"; });
+      g.style.display = any ? "" : "none";
+    });
+    var bits = [];
+    if (term) bits.push(shown + "results for the search");
+    if (activeTag !== "all") bits.push("Filter:" + activeTagLabel(activeTag));
+    chipInfo.textContent = bits.join(" · ");
+    qcEl.textContent = term ? shown : "";
+    $$("#main .page").forEach(function (p) { p.style.display = (term || activeTag !== "all") ? "none" : ""; });
+  }
+  function activeTagLabel(t) {
+    var b = document.querySelector('.chip[data-tag="' + t + '"]');
+    return b ? b.textContent : t;
+  }
+  qEl.addEventListener("input", applyFilters);
+  qEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      var first = nodes.filter(function (n) { return !n.classList.contains("hide"); })[0];
+      if (first) { first.scrollIntoView({ behavior: "smooth", block: "start" }); closeNav(); }
+    }
+    if (e.key === "Escape") { qEl.value = ""; applyFilters(); qEl.blur(); }
+  });
+  $$(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      activeTag = c.getAttribute("data-tag");
+      $$(".chip").forEach(function (x) { x.classList.toggle("on", x === c); });
+      applyFilters();
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== qEl && !/input|textarea/i.test(document.activeElement.tagName)) {
+      e.preventDefault(); qEl.focus();
+    }
+    if (e.key === "Escape") closeNav();
+  });
+
+  /* ---------------- assessment state ---------------- */
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  var reqs = $$("#assessList .req");
+  var saveTimer = null;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {
+        toast("The browser does not allow local saving — export the CSV to keep your data");
+      }
+    }, 250);
+  }
+  var VAL = { "2": 2, "1": 1, "0": 0 };
+
+  reqs.forEach(function (r) {
+    var id = r.getAttribute("data-id");
+    var st = state[id] || {};
+    var note = $(".note", r);
+    if (note) {
+      note.value = st.note || "";
+      note.addEventListener("input", function () {
+        state[id] = state[id] || {};
+        state[id].note = note.value;
+        save();
+      });
+    }
+    $$(".seg button", r).forEach(function (b) {
+      if (st.v !== undefined && String(st.v) === b.getAttribute("data-v")) b.setAttribute("aria-pressed", "true");
+      else b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-v");
+        state[id] = state[id] || {};
+        state[id].v = v;
+        $$(".seg button", r).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        save(); updateProgress();
+      });
+    });
+  });
+
+  function updateProgress() {
+    var sum = 0, considered = 0, c = { "2": 0, "1": 0, "0": 0, na: 0, un: 0 };
+    var byGroup = {};
+    reqs.forEach(function (r) {
+      var id = r.getAttribute("data-id");
+      var v = state[id] && state[id].v;
+      var g = id.split("-")[0];
+      byGroup[g] = byGroup[g] || { s: 0, n: 0 };
+      if (v === "na") { c.na++; return; }
+      var num = VAL[v];
+      if (num === undefined) { c.un++; byGroup[g].n += 2; return; }
+      c[v]++; sum += num; considered++; byGroup[g].s += num; byGroup[g].n += 2;
+    });
+    var pct = considered ? Math.round(100 * sum / (considered * 2)) : 0;
+    $("#pct").textContent = pct + "%";
+    $("#pctBig").textContent = pct + "%";
+    var ring = $("#ringfg");
+    if (ring) ring.style.strokeDashoffset = String(327 - 327 * pct / 100);
+    $("#c2").textContent = c["2"]; $("#c1").textContent = c["1"];
+    $("#c0").textContent = c["0"]; $("#cna").textContent = c.na;
+    if ($("#cun")) $("#cun").textContent = c.un;
+    $$("#assessList .apct").forEach(function (el) {
+      var g = el.getAttribute("data-g");
+      var blocks = $$('.ablock[data-g="' + g + '"] .agroup');
+      var s = 0, n = 0;
+      blocks.forEach(function (b) {
+        $$(".req", b).forEach(function (r) {
+          var id = r.getAttribute("data-id"); var v = state[id] && state[id].v;
+          if (v === "na") return;
+          n += 2; var num = VAL[v]; if (num) s += num;
+        });
+      });
+      el.textContent = (n ? Math.round(100 * s / n) : 0) + "%";
+    });
+  }
+  updateProgress();
+
+  $("#asReset").addEventListener("click", function () {
+    if (!confirm("Do you want to reset every assessment answer and note? This cannot be undone.")) return;
+    state = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    reqs.forEach(function (r) {
+      $$(".seg button", r).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      var n = $(".note", r); if (n) n.value = "";
+    });
+    updateProgress();
+    toast("Reset done");
+  });
+
+  /* ---------------- CSV ---------------- */
+  function download(name, rows) {
+    var csv = "\ufeff" + rows.map(function (r) {
+      return r.map(function (cell) {
+        var s = String(cell == null ? "" : cell).replace(/"/g, '""');
+        return '"' + s + '"';
+      }).join(",");
+    }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast("تم تنزيل " + name);
+  }
+  var STATUS = { "2": "مطبق", "1": "جزئي", "0": "غير مطبق", na: "لا ينطبق" };
+
+  $("#asCsv").addEventListener("click", function () {
+    var rows = [["البند", "المتطلب", "الحالة", "الملاحظة"]];
+    $$("#assessList .ablock").forEach(function (blk) {
+      var gname = $("h3", blk).textContent.replace(/\s*\d+%$/, "").trim();
+      $$(".agroup", blk).forEach(function (ag) {
+        var h = $("h4", ag).textContent.trim();
+        $$(".req", ag).forEach(function (r) {
+          var id = r.getAttribute("data-id");
+          var st = state[id] || {};
+          var txt = $(".rt", r).textContent.replace(/^\s*\S+\s/, "").trim();
+          rows.push([h, txt, STATUS[st.v] || "Not assessed", st.note || ""]);
+        });
+      });
+    });
+    download("ISO31000-2018-self-assessment.csv", rows);
+  });
+
+  $("#docCsv").addEventListener("click", function () {
+    var rows = [["Code", "Name", "Type", "Owner", "Repetition", "Clause"]];
+    $$("#docTbl tbody tr").forEach(function (tr) {
+      if (tr.style.display === "none") return;
+      var tds = $$("td", tr).map(function (td) { return td.textContent.trim(); });
+      rows.push(tds);
+    });
+    download("ISO31000-2018-documents-register.csv", rows);
+  });
+
+  $("#asPrint").addEventListener("click", function () {
+    reqs.forEach(function (r) {
+      var id = r.getAttribute("data-id");
+      var v = state[id] && state[id].v;
+      var gap = !v || v === "0" || v === "1";
+      r.classList.toggle("is-gap", gap);
+      var ag = r.closest(".agroup");
+      if (ag) {
+        var any = $$(".req", ag).some(function (x) { return x.classList.contains("is-gap"); });
+        ag.classList.toggle("has-gap", any);
+      }
+    });
+    document.body.classList.add("gaps-only");
+    toast("Choose "Save as PDF" in the print dialogue");
+    setTimeout(function () { window.print(); }, 300);
+    window.addEventListener("afterprint", function cleanup() {
+      document.body.classList.remove("gaps-only");
+      window.removeEventListener("afterprint", cleanup);
+    });
+  });
+
+  /* ---------------- documents page filter ---------------- */
+  var dq = $("#dq"), dkind = "all";
+  function applyDocs() {
+    var t = (dq.value || "").trim().toLowerCase();
+    $$("#docTbl tbody tr").forEach(function (tr) {
+      var okK = dkind === "all" || tr.getAttribute("data-kind") === dkind;
+      var okT = !t || tr.textContent.toLowerCase().indexOf(t) >= 0;
+      tr.style.display = (okK && okT) ? "" : "none";
+    });
+  }
+  if (dq) dq.addEventListener("input", applyDocs);
+  $$(".docfilter [data-dkind]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      dkind = b.getAttribute("data-dkind");
+      $$(".docfilter [data-dkind]").forEach(function (x) { x.style.fontWeight = x === b ? "700" : "400"; });
+      applyDocs();
+    });
+  });
+  /* ================= audit checklist ================= */
+  var AKEY = "akram-iso31000-2018-audit-v1";
+  var astate = {};
+  try { astate = JSON.parse(localStorage.getItem(AKEY) || "{}") || {}; } catch (e) { astate = {}; }
+  var auds = $$("#auditList .aud");
+  var asaveT = null;
+  function asave() {
+    clearTimeout(asaveT);
+    asaveT = setTimeout(function () {
+      try { localStorage.setItem(AKEY, JSON.stringify(astate)); } catch (e) {}
+    }, 250);
+  }
+  auds.forEach(function (r) {
+    var id = r.getAttribute("data-id");
+    var st = astate[id] || {};
+    var note = $(".note", r);
+    if (note) {
+      note.value = st.note || "";
+      note.addEventListener("input", function () { astate[id] = astate[id] || {}; astate[id].note = note.value; asave(); });
+    }
+    $$(".seg button", r).forEach(function (b) {
+      b.setAttribute("aria-pressed", String(st.v === b.getAttribute("data-v")));
+      b.addEventListener("click", function () {
+        astate[id] = astate[id] || {};
+        astate[id].v = b.getAttribute("data-v");
+        $$(".seg button", r).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        asave(); updateAudit();
+      });
+    });
+  });
+  function updateAudit() {
+    var c = { ok: 0, nc: 0, ofi: 0, na: 0 };
+    auds.forEach(function (r) {
+      var v = (astate[r.getAttribute("data-id")] || {}).v;
+      if (c[v] !== undefined) c[v]++;
+    });
+    var denom = c.ok + c.nc + c.ofi;
+    var pct = denom ? Math.round(100 * c.ok / denom) : 0;
+    if ($("#audPct")) {
+      $("#audPct").textContent = pct + "%";
+      $("#aok").textContent = c.ok; $("#anc").textContent = c.nc;
+      $("#aofi").textContent = c.ofi; $("#ana").textContent = c.na;
+      $("#ringAud").style.strokeDashoffset = String(327 - 327 * pct / 100);
+      $$("#auditList .apct").forEach(function (el) {
+        var g = el.getAttribute("data-g"); var s = 0, n = 0;
+        $$('.ablock[data-g="' + g + '"] .aud', $("#auditList")).forEach(function (r) {
+          var v = (astate[r.getAttribute("data-id")] || {}).v;
+          if (v === "na") return;
+          n++; if (v === "ok") s++;
+        });
+        el.textContent = (n ? Math.round(100 * s / n) : 0) + "%";
+      });
+    }
+  }
+  updateAudit();
+
+  if ($("#audCsv")) $("#audCsv").addEventListener("click", function () {
+    var rows = [["Clause", "Audit question", "Judgement", "Evidence/note"]];
+    var LAB = { ok: "Conforms", nc: "Does not conform", ofi: "Observation", na: "Not applicable" };
+    $$("#auditList .ablock").forEach(function (blk) {
+      $$(".agroup", blk).forEach(function (ag) {
+        var h = $("h4", ag).textContent.trim();
+        $$(".aud", ag).forEach(function (r) {
+          var st = astate[r.getAttribute("data-id")] || {};
+          var txt = $(".rt", r).textContent.replace(/^\s*\S+\s/, "").trim();
+          rows.push([h, txt, LAB[st.v] || "Not assessed", st.note || ""]);
+        });
+      });
+    });
+    download("ISO31000-2018-audit-checklist.csv", rows);
+  });
+  if ($("#audReset")) $("#audReset").addEventListener("click", function () {
+    if (!confirm("Reset the whole audit checklist?")) return;
+    astate = {};
+    try { localStorage.removeItem(AKEY); } catch (e) {}
+    auds.forEach(function (r) {
+      $$(".seg button", r).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      var n = $(".note", r); if (n) n.value = "";
+    });
+    updateAudit(); toast("The audit checklist has been reset");
+  });
+
+  /* ================= gap analysis + plan ================= */
+  var PKEY = "akram-iso31000-2018-plan-v1";
+  var plan = {};
+  try { plan = JSON.parse(localStorage.getItem(PKEY) || "{}") || {}; } catch (e) { plan = {}; }
+  var psaveT = null;
+  function psave() {
+    clearTimeout(psaveT);
+    psaveT = setTimeout(function () { try { localStorage.setItem(PKEY, JSON.stringify(plan)); } catch (e) {} }, 300);
+  }
+  function suggestionFor(reqEl) {
+    var ag = reqEl.closest(".agroup");
+    var nid = ag ? ag.getAttribute("data-g") : null;
+    var node = nid ? document.getElementById("n-" + nid) : null;
+    if (node) {
+      var li = $(".b-do li", node);
+      if (li) return li.textContent.trim();
+    }
+    return "Implement the requirement and document the evidence";
+  }
+  function buildGaps() {
+    var list = $("#gapList");
+    if (!list) return;
+    var rows = [], gaps = 0;
+    $$("#assessList .ablock").forEach(function (blk) {
+      $$(".agroup", blk).forEach(function (ag) {
+        var h = $("h4", ag).textContent.trim();
+        $$(".req", ag).forEach(function (r) {
+          var id = r.getAttribute("data-id");
+          var v = state[id] && state[id].v;
+          if (v === "2" || v === "na") return;
+          gaps++;
+          var txt = $(".rt", r).textContent.replace(/^\s*\S+\s/, "").trim();
+          var pr = v === "0" ? ["p0", "High priority"] : v === "1" ? ["p1", "Medium priority"] : ["p2", "Awaiting assessment"];
+          var num = h.split(" ")[0];
+          var title = h.replace(/^\S+\s*/, "");
+          rows.push({ id: id, clause: num, title: title, txt: txt, status: STATUS[v] || "Not assessed", pr: pr, sug: suggestionFor(r) });
+        });
+      });
+    });
+    list.innerHTML = rows.map(function (r) {
+      var p = plan[r.id] || {};
+      return '<div class="gapcard" data-id="' + r.id + '">' +
+        '<div class="ghead"><span class="badge sm">' + r.clause + '</span><span class="gtitle">' + r.title + '</span>' +
+        '<span class="prio ' + r.pr[0] + '">' + r.pr[1] + '</span>' +
+        '<span class="gstatus">' + r.status + '</span></div>' +
+        '<p class="gtext">' + r.txt + '</p>' +
+        '<div class="gfields">' +
+        '<label>Suggested action<input data-f="act" value="' + (p.act || r.sug).replace(/"/g, "&quot;") + '"></label>' +
+        '<label>المالك<input data-f="owner" value="' + (p.owner || "").replace(/"/g, "&quot;") + '"></label>' +
+        '<label>Due date<input data-f="due" type="date" value="' + (p.due || "") + '"></label>' +
+        '</div></div>';
+    }).join("") || '<div class="note-box">No gaps recorded yet. Start from the self-assessment page.</div>';
+    if ($("#gapNote")) $("#gapNote").textContent = gaps ? ("Gaps:" + gaps) : "No gaps";
+    $$("#gapList .gapcard input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var card = inp.closest(".gapcard"); var id = card.getAttribute("data-id");
+        plan[id] = plan[id] || {};
+        plan[id][inp.getAttribute("data-f")] = inp.value;
+        psave();
+      });
+    });
+    var bars = $("#gapBars");
+    if (bars) {
+      var out = [];
+      $$("#assessList .ablock").forEach(function (blk) {
+        var gname = $("h3", blk).childNodes[0].textContent.trim();
+        var s = 0, n = 0;
+        $$(".req", blk).forEach(function (r) {
+          var v = state[r.getAttribute("data-id")] && state[r.getAttribute("data-id")].v;
+          if (v === "na") return;
+          n += 2; var num = VAL[v]; if (num) s += num;
+        });
+        var pct = n ? Math.round(100 * s / n) : 0;
+        out.push('<div class="bar"><div class="bl"><b>' + gname + '</b><span>' + pct + '%</span></div><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div></div>');
+      });
+      bars.innerHTML = out.join("");
+    }
+  }
+  var _oldUpdate = updateProgress;
+  updateProgress = function () { _oldUpdate(); buildGaps(); };
+  buildGaps();
+
+  if ($("#planCsv")) $("#planCsv").addEventListener("click", function () {
+    var rows = [["Clause", "Requirement", "Status", "Priority", "Procedure", "Owner", "Due date"]];
+    $$("#gapList .gapcard").forEach(function (card) {
+      var inputs = $$("input", card);
+      rows.push([
+        $(".badge", card).textContent.trim(),
+        $(".gtext", card).textContent.trim(),
+        $(".gstatus", card).textContent.trim(),
+        $(".prio", card).textContent.trim(),
+        inputs[0].value, inputs[1].value, inputs[2].value
+      ]);
+    });
+    download("ISO31000-2018-gap-action-plan.csv", rows);
+  });
+
+  /* ================= templates ================= */
+  var tplData = {};
+  try {
+    var tj = JSON.parse($("#tplData").textContent);
+    tj.forEach(function (t) { tplData[t.id] = t; });
+  } catch (e) {}
+  $$("[data-csv]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = tplData[b.getAttribute("data-csv")];
+      if (!t) return;
+      var rows = [t.cols].concat(t.rows);
+      download("ISO31000-2018-template-" + t.id + ".csv", rows);
+    });
+  });
+
+})();
+</script><script>(function(){
+var K='ev-'+location.pathname+'-'+document.title;var st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function confetti(n){var c=['#C9A24B','#0E2A47','#2e9e5b','#d94f70','#4B4E9B'];for(var i=0;i<(n||60);i++){var d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';d.style.animationDuration=(1.8+Math.random()*1.6)+'s';document.body.appendChild(d);setTimeout(function(x){x.remove()}.bind(null,d),4500)}}
+function upd(art){var cb=art.querySelectorAll('.selfchk input');if(!cb.length)return;var n=0;cb.forEach(function(x){if(x.checked)n++});var f=art.querySelector('.mfg'),i=art.querySelector('.mini i'),v=art.querySelector('.verdict');var p=n/cb.length;f.style.strokeDashoffset=94.2*(1-p);i.textContent=n+'/'+cb.length;v.textContent=p==1?'🎉 Excellent! You have evidence for every point':(p>0?'⚡ Keep going, left:'+(cb.length-n):'')}
+function total(){var a=document.querySelectorAll('.selfchk input');var n=0;a.forEach(function(x){if(x.checked)n++});return[n,a.length]}
+document.querySelectorAll('.node').forEach(function(art){art.querySelectorAll('.selfchk input').forEach(function(x){var k=x.dataset.nid+'|'+x.dataset.i;x.checked=!!st[k];x.addEventListener('change',function(){st[k]=x.checked;localStorage.setItem(K,JSON.stringify(st));upd(art);var all=true;art.querySelectorAll('.selfchk input').forEach(function(y){if(!y.checked)all=false});if(all&&x.checked)confetti(70);var t=total();if(t[0]&&t[0]%25==0&&x.checked)confetti(120)})});upd(art)});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});document.querySelectorAll('.node').forEach(function(n){io.observe(n)})}else document.querySelectorAll('.node').forEach(function(n){n.classList.add('in')});
+})();
+</script><script>(function(){
+var KP='play-'+document.title;var S={};try{S=JSON.parse(localStorage.getItem(KP)||'{}')}catch(e){}
+S.quiz=S.quiz||{};S.rate=S.rate||{};S.cards=S.cards||{};
+function save(){try{localStorage.setItem(KP,JSON.stringify(S))}catch(e){}dash()}
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function confetti(n){var c=['#C9A24B','#0E2A47','#2e9e5b','#d94f70','#4B4E9B'];for(var i=0;i<(n||60);i++){var d=h('div','confetti');d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(function(x){x.remove()}.bind(null,d),4500)}}
+var nodes=$$('.node').map(function(el){var id=el.id;return{el:el,id:id,num:($('.badge',el)||{}).textContent||'',title:($('h3',el)||{}).textContent||'',idea:($('.idea',el)||{}).textContent||'',asks:$$('.b-ask li',el).map(function(x){return x.textContent}),dos:$$('.b-do li',el).map(function(x){return x.textContent}),docs:$$('.docbox tbody tr',el).map(function(r){var t=r.querySelectorAll('td');return t[1]?t[1].textContent:''}).filter(Boolean),ex:(($('.ex',el)||{}).textContent||'').replace(/^[^:]*:\s*/,''),trap:(($('.trap',el)||{}).textContent||'').replace(/^[^:]*:\s*/,''),score:(($('.scorebox',el)||{}).textContent||'').replace(/^[^:]*:\s*/,'')}}).filter(function(n){return n.asks.length||n.docs.length});
+function others(n,key,multi){var out=[];nodes.forEach(function(m){if(m===n)return;var v=m[key];if(multi)v.forEach(function(x){out.push(x)});else if(v)out.push(v)});return out}
+function qs(n){var q=[];var pool;
+ if(n.docs.length){pool=others(n,'docs',1).filter(function(x){return n.docs.indexOf(x)<0});if(pool.length>=2)q.push({q:'Which of these is a required record or document as evidence for this clause? ('+n.num+')',a:n.docs[0],d:shuf(pool).slice(0,2),why:'Evidence required here:'+n.docs.join(' / ')})}
+ if(n.trap){pool=others(n,'trap').filter(function(x){return x!==n.trap});if(pool.length>=2)q.push({q:'Which is the common mistake in clause "'+n.title+'»?',a:n.trap,d:shuf(pool).slice(0,2),why:'Common mistake here:'+n.trap})}
+ if(n.asks.length){pool=others(n,'asks',1).filter(function(x){return n.asks.indexOf(x)<0});if(pool.length>=2)q.push({q:'Which of these might the auditor ask in "'+n.title+'»?',a:n.asks[0],d:shuf(pool).slice(0,2),why:'Auditor questions here:'+n.asks.join(' / ')})}
+ if(n.ex){pool=others(n,'ex').filter(function(x){return x!==n.ex});if(pool.length>=2)q.push({q:'Which worked example belongs to "'+n.title+'»?',a:n.ex,d:shuf(pool).slice(0,2),why:'Example:'+n.ex})}
+ return q}
+function pct(){var all=nodes.length,done=0,sum=0;nodes.forEach(function(n){var r=S.rate[n.id];if(r!=null){done++;sum+=r}});return{done:done,all:all,score:all?Math.round(sum/all*100):0}}
+var bar=h('div','playbar');bar.innerHTML='<div class="pbring"><svg viewBox="0 0 36 36"><circle class="mbg" cx="18" cy="18" r="15"></circle><circle class="mfg pbfg" cx="18" cy="18" r="15"></circle></svg><i class="pbtxt">0%</i></div><div class="pbinfo"><b>Your readiness<span class="hm">: your average across the clauses</span></b><span class="pbsub"></span></div><button class="pbb" data-a="quiz">📝<span class="pbt"> Full quiz</span></button><button class="pbb" data-a="cards">🃏<span class="pbt"> Cards</span></button><button class="pbb" data-a="sim">🎤<span class="pbt"> Auditor simulation</span></button><button class="pbb pbx" data-a="reset" title="Clear your progress">↺</button>';
+document.body.appendChild(bar);
+function dash(){var p=pct();$('.pbfg',bar).style.strokeDashoffset=94.2*(1-p.score/100);$('.pbtxt',bar).textContent=p.score+'%';$('.pbsub',bar).textContent='Assessed'+p.done+'from'+p.all+'clause (your own assessment, not an audit score)'}
+var modal=h('div','pmodal');modal.innerHTML='<div class="pcard"><button class="pclose">✕</button><div class="pbody"></div></div>';document.body.appendChild(modal);
+function open(fn){$('.pbody',modal).innerHTML='';modal.classList.add('on');fn($('.pbody',modal))}
+$('.pclose',modal).onclick=function(){modal.classList.remove('on')};modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('on')});
+function runQuiz(box,list,title){var Q=[];list.forEach(function(n){qs(n).forEach(function(q){q.n=n;Q.push(q)})});Q=shuf(Q).slice(0,list.length>1?10:4);var i=0,ok=0;
+ function step(){box.innerHTML='';if(i>=Q.length){var sc=Q.length?Math.round(ok/Q.length*100):0;box.appendChild(h('div','pres','<div class="pbig">'+(sc>=80?'🏆':sc>=50?'👍':'📚')+'</div><h3>Your result:'+ok+'from'+Q.length+' ('+sc+'%)</h3><p>'+(sc>=80?'Excellent work!':sc>=50?'Good. Now review the clauses you got wrong.':'Needs another look: open the clauses and try again.')+'</p>'));if(sc>=80)confetti(90);var b=h('button','pbb','🔁 New quiz');b.onclick=function(){runQuiz(box,list,title)};box.appendChild(b);if(list.length===1&&Q.length){S.quiz[list[0].id]=sc;save()}return}
+ var q=Q[i];var opts=shuf([{t:q.a,c:1}].concat(q.d.map(function(x){return{t:x,c:0}})));box.appendChild(h('div','pq','<small>Question'+(i+1)+' / '+Q.length+(title?' · '+esc(title):'')+'</small><h3>'+esc(q.q)+'</h3>'));
+ var fb=h('div','pfb');opts.forEach(function(o){var b=h('button','popt',esc(o.t));b.onclick=function(){if(b.dataset.d)return;$$('.popt',box).forEach(function(x){x.dataset.d=1;});b.classList.add(o.c?'right':'wrong');if(!o.c)$$('.popt',box).forEach(function(x){if(x.textContent===q.a)x.classList.add('right')});if(o.c)ok++;fb.innerHTML=(o.c?'✅ Correct!':'❌ No.')+esc(q.why);fb.className='pfb show '+(o.c?'g':'b');var nx=h('button','pbb',i+1<Q.length?'Next →':'Result');nx.onclick=function(){i++;step()};fb.appendChild(h('br'));fb.appendChild(nx)};box.appendChild(b)});box.appendChild(fb)}
+ if(!Q.length){box.innerHTML='<p>Not enough data for a quiz yet.</p>';return}step()}
+function cardsDeck(box,list){var D=shuf(list.filter(function(n){return n.asks.length})),i=0;if(!D.length){box.innerHTML='<p>No cards.</p>';return}
+ function step(){var n=D[i];box.innerHTML='<small>Card'+(i+1)+' / '+D.length+' · '+esc(n.num)+'</small>';var c=h('div','flip','<div class="fin"><div class="ff"><b>Auditor question</b><p>'+esc(n.asks[0])+'</p><em>Tap to flip 👆</em></div><div class="fb"><b>Answer:'+esc(n.title)+'</b><p>'+esc(n.dos.slice(0,3).join(' · '))+'</p><p><b>Evidence:</b>'+esc(n.docs.slice(0,3).join(' / '))+'</p></div></div>');c.onclick=function(){c.classList.toggle('on')};box.appendChild(c);var row=h('div','prow');[['😕 Not yet','0'],['🙂 Fine','1']].forEach(function(x){var b=h('button','pbb',x[0]);b.onclick=function(){S.cards[n.id]=+x[1];save();i=(i+1)%D.length;step()};row.appendChild(b)});box.appendChild(row)}step()}
+function sim(box,list){var pool=shuf(list.filter(function(n){return n.asks.length&&n.docs.length})),i=0,tot=0,got=0;
+ function step(){var n=pool[i%pool.length];box.innerHTML='<small>Audit simulation · question'+(i+1)+'· your result'+got+'/'+tot+'</small><div class="aud"><span>🕵️</span><p>«'+esc(n.asks[0])+'»</p><small>Clause'+esc(n.num)+' – '+esc(n.title)+'</small></div><p>Pick the evidence you would show the auditor:</p>';var correct=n.docs.slice(0,4),dist=shuf(others(n,'docs',1).filter(function(x){return n.docs.indexOf(x)<0})).slice(0,3);var opts=shuf(correct.map(function(x){return{t:x,c:1}}).concat(dist.map(function(x){return{t:x,c:0}})));var sel={};var ol=h('div','sims');opts.forEach(function(o,k){var l=h('label','evc','<input type="checkbox"><span>'+esc(o.t)+'</span>');l.firstChild.onchange=function(){sel[k]=this.checked};ol.appendChild(l)});box.appendChild(ol);var b=h('button','pbb','Submit evidence ✔');var fb=h('div','pfb');b.onclick=function(){var r=0,w=0;opts.forEach(function(o,k){if(sel[k]&&o.c)r++;if(sel[k]&&!o.c)w++});var miss=correct.length-r;var pc=Math.max(0,Math.round((r-w)/correct.length*100));tot++;if(pc>=75)got++;fb.className='pfb show '+(pc>=75?'g':'b');fb.innerHTML=(pc>=75?'✅ The auditor is satisfied.':pc>=40?'⚠️ Missing or extra.':'❌ The auditor is not convinced.')+'Submitted'+r+'from'+correct.length+'Required'+(w?'and'+w+'Not connected':'')+'.<br><b>Required:</b>'+esc(correct.join(' / '))+'<br>'+esc('Common mistake:'+n.trap);b.style.display='none';var nx=h('button','pbb','Another question →');nx.onclick=function(){i++;step()};fb.appendChild(h('br'));fb.appendChild(nx);if(pc>=75)confetti(30)};box.appendChild(b);box.appendChild(fb)}step()}
+bar.addEventListener('click',function(e){var a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='quiz')open(function(b){runQuiz(b,nodes,'Full')});if(a==='cards')open(function(b){cardsDeck(b,nodes)});if(a==='sim')open(function(b){sim(b,nodes)});if(a==='reset'&&confirm('Clear all your saved progress?')){S={quiz:{},rate:{},cards:{}};save();location.reload()}});
+nodes.forEach(function(n){var p=h('div','play');p.innerHTML='<h4>🎮 Practise this clause</h4><div class="prow"><button class="pbb" data-a="q">📝 Quiz</button><button class="pbb" data-a="c">🃏 Card</button><button class="pbb" data-a="s">🎤 Simulation</button></div><div class="rate"><b>Rate your readiness:</b><button data-r="1">✅ Ready</button><button data-r="0.5">🟡 Partial</button><button data-r="0">🔴 Not ready</button><span class="rv"></span></div><div class="pin"></div>';n.el.appendChild(p);
+ var rv=$('.rv',p);function paint(){var r=S.rate[n.id];$$('.rate button',p).forEach(function(b){b.classList.toggle('on',r!=null&&+b.dataset.r===r)});rv.textContent=S.quiz[n.id]!=null?'Last quiz:'+S.quiz[n.id]+'%':'';n.el.dataset.status=r==null?'':(r==1?'ok':r==0.5?'mid':'no')}paint();
+ p.addEventListener('click',function(e){var t=e.target;if(t.dataset.r!=null&&t.dataset.r!==''){S.rate[n.id]=+t.dataset.r;save();paint();if(+t.dataset.r==1)confetti(25);return}var a=t.dataset.a;if(!a)return;var pin=$('.pin',p);pin.innerHTML='';pin.className='pin on';if(a==='q')runQuiz(pin,[n]);if(a==='c')cardsDeck(pin,[n]);if(a==='s')sim(pin,[n])})});
+dash()})();
+</script>
+<div id="clause-note" style="margin:24px auto 90px;max-width:900px;padding:12px 16px;border:1px solid #c9a24b;border-radius:10px;background:#fff8e6;color:#4a3b10;font:14px/1.7 Tahoma,sans-serif;text-align:right;direction:rtl">Note: the clause numbers in this guide follow the public references available and may differ in places. Check the official text of the standard before any citation or audit. The explanation is in the author's own words, not official text.</div><script defer="" src="/assets/assistant/assistant.js"></script>
+<section class="khcta"><h2>Need to put these clauses in place at your facility?</h2>
+<p>I review where your facility stands today, map the gaps, and help your team build the system and get ready for inspection or certification.</p>
+<div class="khcta-btns"><a class="khcta-b khcta-primary" href="https://wa.me/201155780461?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A3%D8%AD%D8%AF%20%D8%A3%D8%AF%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%81%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9." rel="noopener" target="_blank">Ask about the guide on WhatsApp</a><a class="khcta-b" href="/consulting.html">Facility consulting</a><a class="khcta-b" href="/portfolio.html">Track record</a></div>
+</section>
+<footer class="khfoot"><div class="khfoot-in">
+<p class="khfoot-brand">Akram Sabry <span>·</span> Food safety &amp; quality consultant</p>
+<nav aria-label="Site links" class="khfoot-links"><a href="/en/">Home</a><a href="/en/consulting.html">Consulting</a><a href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training &amp; exams</a><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/tools.html">Quality tools</a><a href="/standards/">Standards guides</a><a href="/en/food-safety-updates.html">Articles</a><a href="/questions.html">Plant &amp; restaurant questions</a><a href="/certificate-verification/">Certificate check</a><a href="/en/contact.html">Contact</a></nav>
+<div class="khfoot-meta"><a href="tel:+201155780461">+20 115 578 0461</a><a href="mailto:akramsabry257@gmail.com">akramsabry257@gmail.com</a><a href="https://www.linkedin.com/in/eng-akram-sabry-a543a3239/" rel="noopener" target="_blank">LinkedIn</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" rel="noopener" target="_blank">Khatwa on WhatsApp</a></div>
+<p class="khfoot-c">© Akram Sabry — Food safety &amp; quality consultant</p>
+</div></footer>
+<script defer="" src="/assets/site-nav.js"></script>
+</body>
+</html>
