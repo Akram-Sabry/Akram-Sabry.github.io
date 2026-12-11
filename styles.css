@@ -573,3 +573,7 @@ body.drawer-open { overflow: hidden; }
 .site-header { z-index: 1003; }
 .course-facts{display:block;margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--cream);font-size:.95em;line-height:1.8}
 .course-facts strong{color:#0E2A47}
+.article-video{margin:34px 0 10px;padding-top:26px;border-top:1px solid var(--line)}
+.article-video h2{margin-top:0}
+.video-embed{position:relative;width:100%;max-width:360px;margin:22px auto;padding-top:177.78%;border-radius:16px;overflow:hidden;background:#000}
+.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
