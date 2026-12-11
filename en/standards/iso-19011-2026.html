@@ -1294,9 +1294,9 @@ body{padding-bottom:84px}
         '<span class="gstatus">' + r.status + '</span></div>' +
         '<p class="gtext">' + r.txt + '</p>' +
         '<div class="gfields">' +
-        '<label>Suggested action<input data-f="act" value=«' + (p.act || r.sug).replace(/"/g, "&quot;") + '"></label>' +
+        '<label>Suggested action<input data-f="act" value="' + (p.act || r.sug).replace(/"/g, "&quot;") + '"></label>' +
         '<label>Owner<input data-f="owner" value="' + (p.owner || "").replace(/"/g, "&quot;") + '"></label>' +
-        '<label>Due date<input data-f="due" type="date" value=«' + (p.due || "") + '"></label>' +
+        '<label>Due date<input data-f="due" type="date" value="' + (p.due || "") + '"></label>' +
         '</div></div>';
     }).join("") || '<div class="note-box">No gaps recorded yet. Start from the self-assessment page.</div>';
     if ($("#gapNote")) $("#gapNote").textContent = gaps ? ("Gaps:" + gaps) : "No gaps";
