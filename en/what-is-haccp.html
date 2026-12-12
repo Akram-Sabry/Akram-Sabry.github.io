@@ -36,7 +36,7 @@
 <p>HACCP stands for Hazard Analysis and Critical Control Points. The idea is simple: rather than waiting for the problem to show up in the finished product, you walk the line step by step, find where hazards can enter, and control those points before the problem happens at all.</p>
 <h2>The system rests on seven principles</h2><ol class="article-checklist"><li>Hazard analysis: go through every step and ask what could go wrong here.</li><li>Identify the critical control points (CCPs): the steps where a mistake lets the hazard reach the customer.</li><li>A critical limit for each point: a clear number such as a temperature or a time that tells you the step is running correctly.</li><li>A monitoring system: who records that number, and how often.</li><li>A corrective action: what you do immediately when the number falls outside the limit.</li><li>Verification: confirming periodically that the whole system works.</li><li>Documentation: written records of everything, because what is not recorded does not exist in an inspection.</li></ol>
 <div class="article-callout"><strong>In short:</strong> HACCP is not paperwork for inspections; it is a way of thinking that lets the factory prevent the problem instead of chasing it. Any food factory in Egypt needs it to operate properly and to enter the NFSA white list.</div>
-<section class="article-video" data-episode="4"><h2>Episode 4 of the 30-step series: the product passed inspection, so is it safe?</h2><p>An inspection answers a question about the sample that was tested, at the moment it was tested, not about the whole batch and not about what happened on the line before that.</p><p>That is why relying on finished-product testing alone is not the basis of food safety. Testing comes at the end of the road, after everything has already happened.</p><figure class="video-embed"><iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/b1I2ZnET_u4" title="المنتج طلع سليم في الفحص"></iframe></figure><p>HACCP works the other way: it anticipates the hazard and prevents it early, and testing stays one tool among several rather than the foundation.</p></section><p class="article-sources">Read next: <a href="courses/haccp.html">The HACCP programme on this site</a> · <a href="haccp-vs-iso-22000.html">HACCP versus ISO 22000</a></p>
+<section class="article-video" data-episode="4"><h2>Episode 4 of the 30-step series: the product passed inspection, so is it safe?</h2><p>An inspection answers a question about the sample that was tested, at the moment it was tested, not about the whole batch and not about what happened on the line before that.</p><p>That is why relying on finished-product testing alone is not the basis of food safety. Testing comes at the end of the road, after everything has already happened.</p><figure class="video-embed video-facade" data-video="b1I2ZnET_u4" data-title="What is HACCP?"><a class="vf-btn" href="https://www.youtube.com/watch?v=b1I2ZnET_u4" aria-label="Play the video: What is HACCP?"><img src="/assets/posters/what-is-haccp-en.jpg" alt="Video poster: What is HACCP?" width="420" height="720" loading="lazy"><span class="vf-play" aria-hidden="true"></span></a></figure><p>HACCP works the other way: it anticipates the hazard and prevents it early, and testing stays one tool among several rather than the foundation.</p></section><p class="article-sources">Read next: <a href="courses/haccp.html">The HACCP programme on this site</a> · <a href="haccp-vs-iso-22000.html">HACCP versus ISO 22000</a></p>
 <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>Is HACCP required in Egypt?</summary><p>Any food establishment targeting export or joining the NFSA white list needs a documented food safety system, and HACCP is the best-known framework for that. More important than the paperwork is that the system is actually applied on the line.</p></details><details><summary>What is the difference between an ordinary control point and a CCP?</summary><p>A critical control point is the step where, if control is lost, the hazard reaches the consumer directly, such as a heat treatment. Other points matter but are not critical, so they are managed within the prerequisite programmes.</p></details><details><summary>Can I implement HACCP without a consultant?</summary><p>You can start on your own if you understand the seven principles, but hazard analysis and setting critical points and limits need practical experience; one mistake at a single critical point makes the whole system worthless.</p></details></section>
 <div class="article-related"><strong>Need help at your factory? Ask for a free consultation</strong><a class="button button-primary" href="https://wa.me/201155780461" rel="noopener noreferrer" target="_blank">Free consultation</a><a class="button button-outline" href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" rel="noopener noreferrer" target="_blank">Join the free Khatwa community</a></div></div></div></article></main><script defer="" src="/site.js"></script><script defer="" src="/assets/assistant/assistant.js"></script>
 <footer class="khfoot"><div class="khfoot-in">
@@ -46,4 +46,23 @@
 <p class="khfoot-c">© Akram Sabry — Food safety &amp; quality consultant</p>
 </div></footer>
 <script defer="" src="/assets/site-nav.js"></script><script src="/assets/analytics.js" defer></script>
+<script>
+(function(){
+  var figs=document.querySelectorAll('.video-facade');
+  Array.prototype.forEach.call(figs,function(f){
+    var b=f.querySelector('.vf-btn');
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var id=f.getAttribute('data-video'), t=f.getAttribute('data-title')||'Video';
+      var ifr=document.createElement('iframe');
+      ifr.setAttribute('src','https://www.youtube.com/embed/'+id+'?autoplay=1');
+      ifr.setAttribute('title',t);
+      ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      ifr.setAttribute('allowfullscreen','');
+      f.innerHTML='';
+      f.appendChild(ifr);
+    });
+  });
+})();
+</script>
 </body></html>

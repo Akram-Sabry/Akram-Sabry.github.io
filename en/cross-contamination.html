@@ -36,7 +36,7 @@
 <h2>How does it happen?</h2><ul class="article-checklist"><li><strong>Shared tools:</strong> A knife, a cutting board, a scale, or even a worker's hand.</li><li><strong>Wrong storage:</strong> Raw product stored above cooked product in the chiller, dripping onto it.</li><li><strong>Tangled production flow:</strong> The finished product passes through the raw materials area.</li><li><strong>The worker:</strong> Handles raw vegetables and then a salad without washing their hands.</li></ul>
 <h2>How do you prevent it?</h2><ol class="article-checklist"><li><strong>Separate areas and tools:</strong> Tools for raw food and tools for cooked food, in different colours so nobody mixes them up.</li><li><strong>Separate storage:</strong> Raw below, cooked above, at the correct refrigeration temperatures.</li><li><strong>Order the production flow:</strong> One direction from raw material to finished product, with no backtracking.</li><li><strong>Handwashing and glove changes:</strong> Between every type of task.</li></ol>
 <div class="article-callout"><strong>In short:</strong> Cross-contamination shows no colour and carries no smell, which is why factories miss it. Separation and organisation matter more than anything else.</div>
-<section class="article-video" data-episode="3"><h2>Episode 3 of the 30-step series: one knife, then a salad</h2><p>This episode follows one scene that repeats in many kitchens: a knife and a cutting board are used for raw chicken, then the same board is used to make a salad.</p><p>What people miss is that the salad can be contaminated without ever touching the chicken, and with no visible sign: no colour, no smell. The hazard travels on the tools.</p><figure class="video-embed"><iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/i8doXflzC_s" title="سكينة واحدة وبعدها سلطة"></iframe></figure><p>Separate tools for raw food and ready-to-eat food, and closed containers in the chiller, break that route. Separation is not tidiness; it is part of food safety.</p></section><p class="article-sources">Read next: <a href="food-safety-hazards.html">Types of food safety hazards</a> · <a href="what-is-haccp.html">What is HACCP?</a></p>
+<section class="article-video" data-episode="3"><h2>Episode 3 of the 30-step series: one knife, then a salad</h2><p>This episode follows one scene that repeats in many kitchens: a knife and a cutting board are used for raw chicken, then the same board is used to make a salad.</p><p>What people miss is that the salad can be contaminated without ever touching the chicken, and with no visible sign: no colour, no smell. The hazard travels on the tools.</p><figure class="video-embed video-facade" data-video="i8doXflzC_s" data-title="Cross-contamination: the hazard you cannot see"><a class="vf-btn" href="https://www.youtube.com/watch?v=i8doXflzC_s" aria-label="Play the video: Cross-contamination: the hazard you cannot see"><img src="/assets/posters/cross-contamination-en.jpg" alt="Video poster: Cross-contamination: the hazard you cannot see" width="420" height="720" loading="lazy"><span class="vf-play" aria-hidden="true"></span></a></figure><p>Separate tools for raw food and ready-to-eat food, and closed containers in the chiller, break that route. Separation is not tidiness; it is part of food safety.</p></section><p class="article-sources">Read next: <a href="food-safety-hazards.html">Types of food safety hazards</a> · <a href="what-is-haccp.html">What is HACCP?</a></p>
 <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>How does cross-contamination happen in practice?</summary><p>When a hazard moves from a contaminated source to a safe product: a knife or board used for raw food and then for cooked food, hands that were not washed, or raw materials stored above ready-to-eat products so that they drip onto them.</p></details><details><summary>What is the fastest action that reduces cross-contamination?</summary><p>Complete separation of raw and cooked: separate tools, boards and storage areas, with handwashing and surface disinfection between the two stages. That single step cuts the most common routes of transfer.</p></details><details><summary>Is separation of raw and cooked enough on its own?</summary><p>No, because contamination also travels on hands, clothing, shared equipment and poor storage, so separation needs personal hygiene, surface disinfection and an organised workflow inside the facility.</p></details></section>
 <div class="article-related"><strong>Need help at your factory? Ask for a free consultation</strong><a class="button button-primary" href="https://wa.me/201155780461" rel="noopener noreferrer" target="_blank">Free consultation</a><a class="button button-outline" href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" rel="noopener noreferrer" target="_blank">Join the free Khatwa community</a></div></div></div></article></main><script defer="" src="/site.js"></script><script defer="" src="/assets/assistant/assistant.js"></script>
 <footer class="khfoot"><div class="khfoot-in">
@@ -46,4 +46,23 @@
 <p class="khfoot-c">© Akram Sabry — Food safety &amp; quality consultant</p>
 </div></footer>
 <script defer="" src="/assets/site-nav.js"></script><script src="/assets/analytics.js" defer></script>
+<script>
+(function(){
+  var figs=document.querySelectorAll('.video-facade');
+  Array.prototype.forEach.call(figs,function(f){
+    var b=f.querySelector('.vf-btn');
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var id=f.getAttribute('data-video'), t=f.getAttribute('data-title')||'Video';
+      var ifr=document.createElement('iframe');
+      ifr.setAttribute('src','https://www.youtube.com/embed/'+id+'?autoplay=1');
+      ifr.setAttribute('title',t);
+      ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      ifr.setAttribute('allowfullscreen','');
+      f.innerHTML='';
+      f.appendChild(ifr);
+    });
+  });
+})();
+</script>
 </body></html>

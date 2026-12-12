@@ -38,7 +38,7 @@
 <h2>3. Physical hazards</h2><p>Foreign bodies such as glass, metal, plastic, hair or wood. Control is by metal detectors, filters, and protecting lighting and glass in production areas.</p>
 <h2>How do you decide what matters most in your factory?</h2><p>At every step ask two questions: how likely is this hazard, and how serious would it be if it happened? The hazard that is both likely and serious is the one that needs strong control, and that is exactly the basis of HACCP.</p>
 <div class="article-callout"><strong>In short:</strong> Not every hazard needs the same control. Identify the type, judge likelihood and severity, then choose the right control.</div>
-<section class="article-video" data-episode="5"><h2>Episode 5 of the 30-step series: a hazard is not always a microbe</h2><p>If the food contains no microbes, that does not mean it carries no hazard. A piece of glass or a residue of cleaning chemical is not a microbe, and if you look for microbes alone this product passes with nobody noticing.</p><p>That is why in the factory we also review raw materials, equipment and chemicals, and each hazard type needs a different control.</p><figure class="video-embed"><iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/Jwa7OmDPYLI" title="الخطر مش دايمًا ميكروب"></iframe></figure></section><p class="article-sources">Read next: <a href="what-is-haccp.html">What is HACCP?</a> · <a href="cross-contamination.html">Cross-contamination</a></p>
+<section class="article-video" data-episode="5"><h2>Episode 5 of the 30-step series: a hazard is not always a microbe</h2><p>If the food contains no microbes, that does not mean it carries no hazard. A piece of glass or a residue of cleaning chemical is not a microbe, and if you look for microbes alone this product passes with nobody noticing.</p><p>That is why in the factory we also review raw materials, equipment and chemicals, and each hazard type needs a different control.</p><figure class="video-embed video-facade" data-video="Jwa7OmDPYLI" data-title="Types of food safety hazards: biological, chemical and physical"><a class="vf-btn" href="https://www.youtube.com/watch?v=Jwa7OmDPYLI" aria-label="Play the video: Types of food safety hazards: biological, chemical and physical"><img src="/assets/posters/food-safety-hazards-en.jpg" alt="Video poster: Types of food safety hazards: biological, chemical and physical" width="420" height="720" loading="lazy"><span class="vf-play" aria-hidden="true"></span></a></figure></section><p class="article-sources">Read next: <a href="what-is-haccp.html">What is HACCP?</a> · <a href="cross-contamination.html">Cross-contamination</a></p>
 <section class="article-faq"><h2>Frequently asked questions</h2><details><summary>Which hazard type is most common in food facilities?</summary><p>Biological hazards such as bacteria cause most food poisoning cases, but physical and chemical hazards are no less important because they are harder to detect once the product reaches the customer.</p></details><details><summary>How do I identify the hazards in my facility?</summary><p>By walking the process step by step from receiving raw materials to dispatch, and recording what can enter or happen at each step. That is exactly what hazard analysis in HACCP does.</p></details><details><summary>What are the sources of chemical hazards inside a factory?</summary><p>The most common are detergent and sanitiser residues from insufficient rinsing, pesticides, oils and greases, unsuitable packaging materials, and any chemical stored near raw materials or product.</p></details></section>
 <div class="article-related"><strong>Need help at your factory? Ask for a free consultation</strong><a class="button button-primary" href="https://wa.me/201155780461" rel="noopener noreferrer" target="_blank">Free consultation</a><a class="button button-outline" href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" rel="noopener noreferrer" target="_blank">Join the free Khatwa community</a></div></div></div></article></main><script defer="" src="/site.js"></script><script defer="" src="/assets/assistant/assistant.js"></script>
 <footer class="khfoot"><div class="khfoot-in">
@@ -48,4 +48,23 @@
 <p class="khfoot-c">© Akram Sabry — Food safety &amp; quality consultant</p>
 </div></footer>
 <script defer="" src="/assets/site-nav.js"></script><script src="/assets/analytics.js" defer></script>
+<script>
+(function(){
+  var figs=document.querySelectorAll('.video-facade');
+  Array.prototype.forEach.call(figs,function(f){
+    var b=f.querySelector('.vf-btn');
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var id=f.getAttribute('data-video'), t=f.getAttribute('data-title')||'Video';
+      var ifr=document.createElement('iframe');
+      ifr.setAttribute('src','https://www.youtube.com/embed/'+id+'?autoplay=1');
+      ifr.setAttribute('title',t);
+      ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      ifr.setAttribute('allowfullscreen','');
+      f.innerHTML='';
+      f.appendChild(ifr);
+    });
+  });
+})();
+</script>
 </body></html>
