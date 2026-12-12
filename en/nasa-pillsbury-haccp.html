@@ -30,7 +30,7 @@
 <p>So NASA brought in Pillsbury, and with it a microbiologist named Howard Bauman. Bauman's idea was: do not wait for the end, catch the hazard where it starts. Analyse hazards at every stage, identify the critical points, monitor them and record everything.</p>
 <h2>From spacecraft to factory</h2>
 <p>NASA took the idea and built its food guidelines for lunar flights on it, partly on the failure analysis system used by the military. In 1971 Pillsbury presented the approach publicly for the first time, and years later it became known as HACCP and was adopted by regulators around the world.</p>
-<figure class="video-embed"><iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/K1tqMXE3Dvo" title="حكاية ناسا وبيلزبري والهاسب"></iframe></figure>
+<figure class="video-embed video-facade" data-video="K1tqMXE3Dvo" data-title="NASA, Pillsbury and HACCP: the idea that reached the Moon"><a class="vf-btn" href="https://www.youtube.com/watch?v=K1tqMXE3Dvo" aria-label="Play the video: NASA, Pillsbury and HACCP: the idea that reached the Moon"><img src="/assets/posters/nasa-haccp-en.jpg" alt="Video poster: an idea that reached the Moon first" width="420" height="720" loading="lazy"><span class="vf-play" aria-hidden="true"></span></a></figure>
 <h2>The question still open</h2>
 <p>After all that, the question every serious factory asks: where are your critical points, and how do you know a hazard does not pass a single night without someone seeing it?</p>
 <h2>Sources</h2><ul>
@@ -46,4 +46,23 @@
 <nav aria-label="Site links" class="khfoot-links"><a href="/en/">Home</a><a href="/en/consulting.html">Consulting</a><a href="/en/portfolio.html">Portfolio</a><a href="/en/training.html">Training &amp; exams</a><a href="/en/experience.html">Experience</a><a href="/en/testimonials.html">Testimonials</a><a href="/en/tools.html">Quality tools</a><a href="/standards/">Standards guides</a><a href="/en/food-safety-updates.html">Articles</a><a href="/questions.html">Plant &amp; restaurant questions</a><a href="/certificate-verification/">Certificate check</a><a href="/en/contact.html">Contact</a></nav>
 <div class="khfoot-meta"><a href="tel:+201155780461">+20 115 578 0461</a><a href="mailto:akramsabry257@gmail.com">akramsabry257@gmail.com</a><a href="https://www.linkedin.com/in/eng-akram-sabry-a543a3239/" rel="noopener" target="_blank">LinkedIn</a><a href="https://chat.whatsapp.com/JflkwIomZ41BhuWTTNmi0b" rel="noopener" target="_blank">Khatwa on WhatsApp</a></div>
 <p class="khfoot-c">© Akram Sabry — Food safety &amp; quality consultant</p>
-</div></footer><script defer="" src="/assets/site-nav.js"></script><script src="/assets/analytics.js" defer></script></body></html>
+</div></footer><script defer="" src="/assets/site-nav.js"></script><script src="/assets/analytics.js" defer></script><script>
+(function(){
+  var figs=document.querySelectorAll('.video-facade');
+  Array.prototype.forEach.call(figs,function(f){
+    var b=f.querySelector('.vf-btn');
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var id=f.getAttribute('data-video'), t=f.getAttribute('data-title')||'Video';
+      var ifr=document.createElement('iframe');
+      ifr.setAttribute('src','https://www.youtube.com/embed/'+id+'?autoplay=1');
+      ifr.setAttribute('title',t);
+      ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      ifr.setAttribute('allowfullscreen','');
+      f.innerHTML='';
+      f.appendChild(ifr);
+    });
+  });
+})();
+</script>
+</body></html>
