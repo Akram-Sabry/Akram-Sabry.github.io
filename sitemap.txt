@@ -1,11 +1,15 @@
 https://akram-sabry.github.io/services.html
 https://akram-sabry.github.io/service-lines.html
+https://akram-sabry.github.io/haccp-for-factories.html
+https://akram-sabry.github.io/iso-22000-consulting.html
 https://akram-sabry.github.io/food-safety-updates.html
 https://akram-sabry.github.io/nfsa-inspection-readiness.html
 https://akram-sabry.github.io/recall-first-24-hours.html
 https://akram-sabry.github.io/haccp-vs-iso-22000.html
 https://akram-sabry.github.io/en/services.html
 https://akram-sabry.github.io/en/service-lines.html
+https://akram-sabry.github.io/en/haccp-for-factories.html
+https://akram-sabry.github.io/en/iso-22000-consulting.html
 https://akram-sabry.github.io/en/food-safety-updates.html
 https://akram-sabry.github.io/en/nfsa-inspection-readiness.html
 https://akram-sabry.github.io/en/haccp-vs-iso-22000.html
