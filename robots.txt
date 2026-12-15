@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://akram-sabry.github.io/sitemap_index.xml
 Sitemap: https://akram-sabry.github.io/sitemap.xml
