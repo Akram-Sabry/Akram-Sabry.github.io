@@ -528,8 +528,13 @@
     wa.target = '_blank';
     wa.rel = 'noopener';
     wa.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.6.7c-.1.1-.2.2-.4.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.6 1.5.5 2.1.6 2.8.5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>';
-    wa.appendChild(el('span', null, t().whatsapp));
+    wa.appendChild(el('span', null, t().whatsapp + ' · 01155780461'));
     wrap.appendChild(wa);
+    var waAlt = el('a', 'sa-wa', t().whatsapp + ' · 01039941221');
+    waAlt.href = 'https://wa.me/201039941221';
+    waAlt.target = '_blank';
+    waAlt.rel = 'noopener';
+    wrap.appendChild(waAlt);
     var mail = el('a', 'sa-mail', t().email);
     mail.href = mailLink(topic);
     wrap.appendChild(mail);
