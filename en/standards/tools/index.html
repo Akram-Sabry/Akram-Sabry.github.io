@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free quality tools — Eng. Akram Sabry</title>
-<meta name="description" content="28 free quality and food safety tools that run on your device: CAPA, HACCP hazard analysis, AQL, SPC and Cp/Cpk, Pareto, fishbone, 8D, OEE, COPQ, QFD and more — each tied to the ISO 9001, ISO 22000, FSSC, BRCGS and NFSA clauses it serves, and each prints a record ready for the audit file."><link rel="canonical" href="https://akram-sabry.github.io/en/standards/tools/">
+<title>Free Quality and Food Safety Tools | Khatwa</title>
+<meta name="description" content="Browser-based tools for HACCP hazard analysis, root-cause analysis, corrective actions and quality monitoring."><link rel="canonical" href="https://akram-sabry.github.io/en/standards/tools/">
 <meta name="theme-color" content="#0E2A47">
 <meta property="og:title" content="Free quality tools — Eng. Akram Sabry">
 <meta property="og:description" content="28 quality and food safety tools that run on your device, each printing an audit-ready record.">
@@ -161,7 +161,7 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 </div></header>
 <main><div class="wrap"><div class="shell">
  <nav class="side" id="side"><input id="navq" type="search" placeholder="Search for a tool…" aria-label="Search"><div id="navlist"></div></nav>
- <div id="main"></div>
+ <div id="main"><div class="hero"><h1>Free Quality and Food Safety Tools</h1></div></div>
 </div></div></main>
 <footer class="ft">© Eng. Akram Sabry · Educational aids that do not replace the text of the standard or a documented technical decision · Data stays in your browser only</footer>
 <script>'use strict';
@@ -295,7 +295,7 @@ function tableHTML(tb){if(!tb||!tb.rows||!tb.rows.length)return '';return `<div 
 function renderHome(){
  state.tool=null;document.body.dataset.view='home';
  $('#main').innerHTML=`<div class="hero">
-  <h1>Quality tools — ${TOOLS.length} free tools that run on your device</h1>
+  <h1>Free Quality and Food Safety Tools</h1>
   <p>Every tool is built for food safety work, tied to the clause it serves in the standards, and prints or exports a record you can put in the audit file.</p>
   <p style="font-size:.84rem;opacity:.8">The data you enter stays on your device — nothing is uploaded to any server.</p>
   <div class="pills"><span>${TOOLS.length} tools</span><span>ISO 9001 · ISO 22000 · FSSC · BRCGS · HACCP · NFSA</span><span>Print and export a record</span><span>No sign-up</span></div></div>
