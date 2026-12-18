@@ -2,13 +2,23 @@
 import * as THREE from 'three';
 let RoundedBoxGeometry = null, RectAreaLightUniformsLib = null;
 let EffectComposer = null, RenderPass = null, UnrealBloomPass = null, OutputPass = null;
-try { ({ RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js')); } catch (e) {}
-try { ({ RectAreaLightUniformsLib } = await import('three/addons/lights/RectAreaLightUniformsLib.js')); } catch (e) {}
+/* load the add-ons in parallel (they were fetched one after another) */
+{
+  const A = 'three/addons/';
+  const [rb, ra, ec, rp, ub, op] = await Promise.all([
+    import(A + 'geometries/RoundedBoxGeometry.js').catch(() => ({})),
+    import(A + 'lights/RectAreaLightUniformsLib.js').catch(() => ({})),
+    import(A + 'postprocessing/EffectComposer.js').catch(() => ({})),
+    import(A + 'postprocessing/RenderPass.js').catch(() => ({})),
+    import(A + 'postprocessing/UnrealBloomPass.js').catch(() => ({})),
+    import(A + 'postprocessing/OutputPass.js').catch(() => ({}))
+  ]);
+  ({ RoundedBoxGeometry } = rb); ({ RectAreaLightUniformsLib } = ra); ({ EffectComposer } = ec);
+  ({ RenderPass } = rp); ({ UnrealBloomPass } = ub); ({ OutputPass } = op);
+  RoundedBoxGeometry = RoundedBoxGeometry || null; RectAreaLightUniformsLib = RectAreaLightUniformsLib || null;
+  EffectComposer = EffectComposer || null; RenderPass = RenderPass || null; UnrealBloomPass = UnrealBloomPass || null; OutputPass = OutputPass || null;
+}
 if (RectAreaLightUniformsLib) RectAreaLightUniformsLib.init();
-try { ({ EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js')); } catch (e) {}
-try { ({ RenderPass } = await import('three/addons/postprocessing/RenderPass.js')); } catch (e) {}
-try { ({ UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js')); } catch (e) {}
-try { ({ OutputPass } = await import('three/addons/postprocessing/OutputPass.js')); } catch (e) {}
 
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -331,7 +341,8 @@ const ATLAS_URI = '/assets/portfolio/19-marks-atlas.webp';
 const atlasImg = new Image();
 let atlasReady = false;
 atlasImg.onload = () => { atlasReady = true; products.forEach(p => paintPlate(p, p.mi)); buildMarksRow(); };
-atlasImg.src = ATLAS_URI;
+/* the logo atlas is only needed for the plates, so fetch it after the first frame is on screen */
+requestAnimationFrame(() => requestAnimationFrame(() => { atlasImg.src = ATLAS_URI; }));
 function paintPlate(p, mi) {
   if (!atlasReady) return;
   const c = document.createElement('canvas');
@@ -1048,10 +1059,6 @@ function frame() {
     window.__stats.calls = renderer.info.render.calls;
     window.__stats.tris = renderer.info.render.triangles;
     lowWin = (frames >= 4 && window.__stats.fps && window.__stats.fps < 24) ? lowWin + 1 : 0;
-    if (lowWin >= 4 && !(window.__KHATWA && window.__KHATWA.forced)) {
-      lowWin = 0; running = false;
-      if (window.__KHATWA && window.__KHATWA.downgrade) window.__KHATWA.downgrade();
-    }
     frames = 0; fpsT = nowMs;
   }
 }
