@@ -758,7 +758,7 @@ function reportHTML(){
  h+='<h2>بنود دليلها موجود نصيًا</h2><p>'+results.filter(function(r){return r.st==="found"}).map(function(r){return esc(r.c.c)}).join("، ")+'</p>';
  h+='<h2>محاكاة أسئلة المدقق على الفجوات</h2>';
  audGaps().forEach(function(r){h+='<div class="c">'+esc(r.c.c)+' — '+esc(r.c.t)+'</div><ol>'+questionsFor(r).map(function(q){return '<li>'+esc(q.q)+'</li>'}).join("")+'</ol>'});
- return h+'</body></html>';
+ return h+'<script src="/assets/khatwa-push/embed.js" defer data-card="https://khatwa-card.pages.dev/" data-kc="/assets/khatwa-push/kc.js" data-api="https://khatwa-card.pages.dev" data-key="BEjYcgJQG-EABoYkFTT0zmQmPYfT3SNTbWWJfGQgkmJkFroXyI-zWZWDsoW_7jCXIcXp1Tcpx2z6UMCEyP2iqWc" data-sw="/khatwa-sw.js"></script></body></html>';
 }
 function csv(){
  var rows=[["clause","clause_title","clause_status","expected_evidence","evidence_status","note"]];
