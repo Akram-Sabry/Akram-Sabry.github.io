@@ -22,7 +22,7 @@
       }).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
         return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(KEY) }); });
       }).then(function (sub) {
-        return fetch(API + '/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub.toJSON()) });
+        return fetch(API + '/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ lang: ((document.documentElement.lang || 'ar') + '').slice(0, 2) }, sub.toJSON())) });
       }).then(function (r) { if (!r.ok) throw new Error('server'); localStorage.setItem('kc_on', '1'); localStorage.setItem('kc_seen', '1'); return true; });
     },
     unsubscribe: function () {
