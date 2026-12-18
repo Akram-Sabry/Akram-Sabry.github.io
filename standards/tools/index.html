@@ -151,7 +151,7 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 <div class="khnav-sheet-top"><strong>القائمة</strong><button class="khnav-close" type="button" aria-label="إغلاق القائمة">&#215;</button></div>
 <a href="/" aria-current="page">الرئيسية</a><a href="/consulting.html">استشارات المنشآت</a><a href="/service-lines.html">خطوط الخدمة</a><a href="/portfolio.html">سابقة الأعمال</a><a href="/training.html">التدريب والامتحانات</a><a href="/fsqox.html">برنامج FSQOX</a><a href="/experience.html">الخبرات</a><a href="/testimonials.html">آراء العملاء</a><a href="/contact.html">تواصل</a>
 <div class="khnav-grp">أدوات</div>
-<a class="khnav-sub" href="/tools.html">أدوات الجودة</a><a class="khnav-sub" href="/standards/">أدلة المواصفات</a><a class="khnav-sub" href="/certificate-verification/">التحقق من شهادة</a><a class="khnav-sub" href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener">مولّد منظومة الإجراءات</a>
+<a class="khnav-sub" href="/tools.html">أدوات الجودة</a><a class="khnav-sub" href="/standards/">أدلة المواصفات</a><a class="khnav-sub" href="/certificate-verification/">التحقق من شهادة</a><a class="khnav-sub" href="https://akram-docs-generator.pages.dev/" target="_blank" rel="noopener">مولّد منظومة الإجراءات</a>
 <a class="khnav-cta" href="/contact.html">تواصل مع أكرم</a>
 </div>
 </header>
@@ -301,7 +301,7 @@ function renderHome(){
   <p>كل أداة محسوبة بالعربي لجمهور سلامة الغذاء، ومربوطة بالبند اللي بتخدمه في المواصفات، وبتطلع سجل قابل للطباعة أو التصدير تحطه في ملف التدقيق.</p>
   <p style="font-size:.84rem;opacity:.8">البيانات اللي بتكتبها بتفضل على جهازك — مفيش أي حاجة بتترفع على أي سيرفر.</p>
   <div class="pills"><span>${TOOLS.length} أداة</span><span>ISO 9001 · ISO 22000 · FSSC · BRCGS · HACCP · NFSA</span><span>طباعة وتصدير سجل</span><span>بدون تسجيل</span></div></div>
-  <div class="grid">${TOOLS.map(t=>`<a class="card" href="#/${t.id}"><span class="ic lg">${esc(t.icon)}</span><b>${esc(t.name)}</b><p>${esc(t.tag)}</p><span class="cl">${esc((t.clauses&&t.clauses[0])?t.clauses[0].s:'')}${t.clauses&&t.clauses[1]?' · '+esc(t.clauses[1].s):''}</span></a>`).join('')}<a class="card" href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener"><span class="ic lg">GEN</span><b>مولّد منظومة الإجراءات</b><p>موقع منفصل يحتاج تسجيل دخول Google. يفتح في تبويب جديد</p><span class="cl">برامج منفصلة</span></a></div>`;
+  <div class="grid">${TOOLS.map(t=>`<a class="card" href="#/${t.id}"><span class="ic lg">${esc(t.icon)}</span><b>${esc(t.name)}</b><p>${esc(t.tag)}</p><span class="cl">${esc((t.clauses&&t.clauses[0])?t.clauses[0].s:'')}${t.clauses&&t.clauses[1]?' · '+esc(t.clauses[1].s):''}</span></a>`).join('')}<a class="card" href="https://akram-docs-generator.pages.dev/" target="_blank" rel="noopener"><span class="ic lg">GEN</span><b>مولّد منظومة الإجراءات</b><p>موقع منفصل يحتاج تسجيل دخول Google. يفتح في تبويب جديد</p><span class="cl">برامج منفصلة</span></a></div>`;
  $('#side').style.display='';
  buildNav();
 }
@@ -315,7 +315,7 @@ function buildNav(){
   h+=items.map(t=>`<a href="#/${t.id}" class="${state.tool&&state.tool.id===t.id?'on':''}"><span class="ic sm">${esc(t.icon)}</span><span>${esc(t.name)}</span></a>`).join('');
  });
  h+=`<div class="grp">سجلك</div><a href="#/saved">💾 السجلات المحفوظة <span class="badge">${DB.data.records.length}</span></a>`;
- h+=`<div class="grp">برامج منفصلة</div><a href="https://akram-standards-private.pages.dev/" target="_blank" rel="noopener"><span class="ic sm">GEN</span><span>مولّد منظومة الإجراءات</span></a>`;
+ h+=`<div class="grp">برامج منفصلة</div><a href="https://akram-docs-generator.pages.dev/" target="_blank" rel="noopener"><span class="ic sm">GEN</span><span>مولّد منظومة الإجراءات</span></a>`;
  $('#navlist').innerHTML=h;
 }
 
