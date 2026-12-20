@@ -875,13 +875,11 @@ function drawPlate(i) {
   g.fillText(cs.n, 64, 300);
   // gold hairline
   g.fillStyle = '#c99a45'; g.fillRect(64, 344, 132, 3);
-  // case name
-  const arabic = /[\u0600-\u06FF]/.test(cs.name);
-  g.direction = arabic ? 'rtl' : 'ltr';
-  g.textAlign = 'left';
+  // neutral label: no client name on the wall screen
+  g.direction = 'rtl'; g.textAlign = 'right';
   g.fillStyle = '#f2f4f0';
-  g.font = '600 84px "IBM Plex Sans Arabic", "Cairo", sans-serif';
-  g.fillText(cs.name, 64, 470);
+  g.font = '600 62px "IBM Plex Sans Arabic", "Cairo", sans-serif';
+  g.fillText('دراسة حالة', 960, 470);
   // bottom hairline
   g.fillStyle = 'rgba(226,232,230,.18)'; g.fillRect(64, 560, 896, 1);
   const t = new THREE.CanvasTexture(c);
