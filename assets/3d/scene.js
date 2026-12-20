@@ -1022,10 +1022,10 @@ function frame() {
         p.z = P_START; p.done = false; p.hold = 0; p.tipT = 0;
         p.mi = (p.mi + 5) % MARKS.length; paintPlate(p, p.mi);
       }
-      const tk = p.tipT ? Math.min(1, (now - p.tipT) / 560) : 0;
-      const te = tk * tk * (3 - 2 * tk);
-      p.rig.rotation.x = te * Math.PI / 2;
-      p.rig.position.y = BELT_TOP + (CARD_T / 2 + 0.003) * te;
+      /* the client mark stays standing on its own foot the whole way along the line:
+         it never tips flat onto the belt, which would read as a logo printed on a carton */
+      p.rig.rotation.x = 0;
+      p.rig.position.y = BELT_TOP;
       p.g.position.z = p.z;
       p.sh.position.z = p.z;
     }
