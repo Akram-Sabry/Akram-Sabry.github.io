@@ -132,6 +132,11 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 #sheethead{display:none;border-bottom:3px solid var(--navy);margin-bottom:10px;padding-bottom:8px}
 #sheethead .h1{font-weight:700;color:var(--navy);font-size:1.1rem}
 #sheethead .h2{font-size:.8rem;color:var(--muted)}
+.rrow input[type=number]{text-align:center;padding-left:3px;padding-right:3px;min-width:44px}
+.rrow.r-haccp_rows input,.rrow.r-haccp_rows select{min-width:0;width:100%}
+@media (min-width:760px){.rrow.r-haccp_rows{grid-template-columns:1.1fr 1.5fr 1.9fr 1fr 1fr!important;position:relative;padding-left:48px}
+.rrow.r-haccp_rows>:last-child{position:absolute;left:9px;bottom:9px;margin:0}}
+.r-fs_rows input{font-size:.8rem}
 </style>
 <link rel="stylesheet" href="/assets/site-nav.css">
 <link rel="stylesheet" href="/assets/hdr.css">
@@ -162,7 +167,7 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=v=>{if(v===''||v==null)return NaN;const x=parseFloat(String(v).replace(/[,٫\s]/g,'').replace(/[^\d.eE+-]/g,''));return isFinite(x)?x:NaN;};
-const f=(x,d=2)=>{if(!isFinite(x))return '—';const s=Math.abs(x)>=1e6?x.toExponential(2):x.toFixed(d);return s.replace(/\.?0+$/,m=>m.includes('.')?'':m);};
+const f=(x,d=2)=>{if(!isFinite(x))return '—';if(Math.abs(x)>=1e6)return Math.round(x).toLocaleString('en-US');const s=x.toFixed(d);return s.replace(/\.?0+$/,m=>m.includes('.')?'':m);};
 const pct=(x,d=1)=>isFinite(x)?f(x*100,d)+'%':'—';
 const sum=a=>a.reduce((s,x)=>s+x,0);
 const mean=a=>a.length?sum(a)/a.length:NaN;
@@ -204,31 +209,48 @@ const C={navy:'#0E2A47',gold:'#B8901F',gold2:'#D9B24C',bad:'#B42318',ok:'#0E7C66
 function svgWrap(w,h,inner){return `<svg class="ch" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${inner}</svg>`;}
 function niceScale(min,max,n=5){if(min===max){min-=1;max+=1;}const span=max-min;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const norm=step0/mag;const step=(norm<=1?1:norm<=2?2:norm<=5?5:10)*mag;const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;return{lo,hi,step,ticks:Math.round((hi-lo)/step)};}
 function axes(w,h,pad,xmin,xmax,ymin,ymax,ylab,xlab){
+ if(ylab)pad.t=Math.max(pad.t,24);
  const sc=niceScale(ymin,ymax),X=x=>pad.l+(x-xmin)/((xmax-xmin)||1)*(w-pad.l-pad.r),Y=y=>h-pad.b-(y-sc.lo)/((sc.hi-sc.lo)||1)*(h-pad.t-pad.b);
  let g='';for(let i=0;i<=sc.ticks;i++){const yv=sc.lo+i*sc.step,yy=Y(yv);g+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="${C.grid}"/><text x="${pad.l-6}" y="${yy+4}" font-size="10" fill="${C.ink}" text-anchor="end">${f(yv,Math.abs(sc.step)<1?2:0)}</text>`;}
  if(ylab)g+=`<text x="${pad.l-6}" y="${pad.t-6}" font-size="10" fill="${C.info}" text-anchor="start">${esc(ylab)}</text>`;
  if(xlab)g+=`<text x="${w-pad.r}" y="${h-4}" font-size="10" fill="${C.info}" text-anchor="end">${esc(xlab)}</text>`;
  return{X,Y,sc,g};
 }
-function barChart(labels,vals,opt={}){const w=opt.w||640,h=opt.h||280,pad={l:44,r:14,t:14,b:opt.rot?58:34};
+function wrapLabel(s,max=16){
+ s=String(s==null?'':s).trim();
+ if(s.length<=max)return [s];
+ const words=s.split(/\s+/),lines=[];let cur='';
+ for(const w of words){if(!cur)cur=w;else if((cur+' '+w).length<=max)cur+=' '+w;else{lines.push(cur);cur=w;}}
+ if(cur)lines.push(cur);
+ if(lines.length>3){lines.length=3;lines[2]+='…';}
+ return lines.map(l=>l.length>max?l.slice(0,max-1)+'…':l);
+}
+function wrapN(s,max=20,n=3){s=String(s??'').trim();if(!s)return[''];const w=s.split(/\s+/);const out=[];let cur='';
+ for(const t of w){if(!cur)cur=t;else if((cur+' '+t).length<=max)cur+=' '+t;else{out.push(cur);cur=t;}}
+ if(cur)out.push(cur);
+ if(out.length>n){out.length=n;out[n-1]+='\u2026';}
+ return out.map(l=>l.length>max?l.slice(0,max-1)+'\u2026':l);}
+function barChart(labels,vals,opt={}){const L=opt.rot?labels.map(x=>wrapLabel(x,16)):null;const ml=L?Math.max(...L.map(a=>a.length)):1;const LN=opt.rot?null:labels.map(x=>wrapLabel(x,14));const mn=LN?Math.max(...LN.map(a=>a.length)):1;
+ const w=opt.w||640,h=opt.h||280,pad={l:44,r:14,t:14,b:opt.rot?(46+ml*12):(34+(mn-1)*11)};
  const maxv=Math.max(...vals,0),minv=Math.min(...vals,0);const a=axes(w,h,pad,0,Math.max(labels.length,1),minv,maxv,'','');
  const bw=(w-pad.l-pad.r)/Math.max(labels.length,1)*.72;
  let g=a.g;labels.forEach((lb,i)=>{const x=pad.l+(i+.5)*(w-pad.l-pad.r)/labels.length,y=a.Y(vals[i]),y0=a.Y(0);
   const col=opt.colors?opt.colors[i]:(vals[i]<0?C.bad:C.navy);
   g+=`<rect x="${x-bw/2}" y="${Math.min(y,y0)}" width="${bw}" height="${Math.abs(y0-y)}" fill="${col}" rx="3"/>`;
   if(opt.showVals!==false&&labels.length<=16)g+=`<text x="${x}" y="${Math.min(y,y0)-4}" font-size="10" fill="${C.ink}" text-anchor="middle">${f(vals[i],opt.d??2)}</text>`;
-  const ly=h-pad.b+14;const short=String(lb).length>14?String(lb).slice(0,13)+'…':lb;
-  if(opt.rot)g+=`<text x="${x}" y="${ly}" font-size="10" fill="${C.ink}" text-anchor="end" transform="rotate(-35 ${x} ${ly})">${esc(short)}</text>`;
-  else g+=`<text x="${x}" y="${ly}" font-size="10" fill="${C.ink}" text-anchor="middle">${esc(short)}</text>`;});
+  const ly=h-pad.b+14;
+  if(opt.rot)g+=`<text x="${x}" y="${ly}" font-size="10" fill="${C.ink}" text-anchor="end" transform="rotate(-35 ${x} ${ly})">${L[i].map((l,j)=>`<tspan x="${x}" dy="${j?11:0}">${esc(l)}</tspan>`).join('')}</text>`;
+  else g+=`<text x="${x}" y="${ly}" font-size="10" fill="${C.ink}" text-anchor="middle">${LN[i].map((l,j)=>`<tspan x="${x}" dy="${j?11:0}">${esc(l)}</tspan>`).join('')}</text>`;});
  return svgWrap(w,h,g);}
-function paretoChart(labels,vals,cut=.8){const w=640,h=300,pad={l:46,r:46,t:16,b:56};
+function paretoChart(labels,vals,cut=.8){const L=labels.map(x=>wrapLabel(x,16));const ml=Math.max(...L.map(a=>a.length));
+ const w=640,h=300+(ml-1)*12,pad={l:46,r:46,t:16,b:56+(ml-1)*12};
  const tot=sum(vals)||1;let cum=0;const cumPct=vals.map(v=>{cum+=v;return cum/tot*100;});
  const a=axes(w,h,pad,0,labels.length,0,Math.max(...vals)*1.05,'','');
  const bw=(w-pad.l-pad.r)/labels.length*.7;let g=a.g;
  labels.forEach((lb,i)=>{const x=pad.l+(i+.5)*(w-pad.l-pad.r)/labels.length,y=a.Y(vals[i]),y0=a.Y(0);
   g+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${y0-y}" fill="${cumPct[i]<=cut*100?C.navy:'#9FB0C2'}" rx="3"/>`;
   g+=`<text x="${x}" y="${y-4}" font-size="10" fill="${C.ink}" text-anchor="middle">${f(vals[i],0)}</text>`;
-  g+=`<text x="${x}" y="${h-pad.b+16}" font-size="9.5" fill="${C.ink}" text-anchor="end" transform="rotate(-35 ${x} ${h-pad.b+16})">${esc(String(lb).slice(0,14))}</text>`;});
+  g+=`<text x="${x}" y="${h-pad.b+16}" font-size="9.5" fill="${C.ink}" text-anchor="end" transform="rotate(-35 ${x} ${h-pad.b+16})">${L[i].map((l,j)=>`<tspan x="${x}" dy="${j?11:0}">${esc(l)}</tspan>`).join('')}</text>`;});
  const Yp=p=>h-pad.b-(p/100)*(h-pad.t-pad.b);
  g+=`<path d="${cumPct.map((p,i)=>`${i?'L':'M'}${pad.l+(i+.5)*(w-pad.l-pad.r)/labels.length},${Yp(p)}`).join('')}" fill="none" stroke="${C.gold}" stroke-width="2.2"/>`;
  cumPct.forEach((p,i)=>{const x=pad.l+(i+.5)*(w-pad.l-pad.r)/labels.length;g+=`<circle cx="${x}" cy="${Yp(p)}" r="3" fill="${C.gold}"/><text x="${x+6}" y="${Yp(p)-5}" font-size="9.5" fill="${C.gold}">${f(p,0)}%</text>`;});
@@ -409,12 +431,12 @@ function Rep(key,cols,initial){
  const S={key,cols,rows:(initial||[]).map(r=>Object.assign({},r))};
  S.blank=()=>{const o={};cols.forEach(c=>o[c.k]=c.dv||'');return o;};
  S.html=function(){
-  return `<div class="rows">${S.rows.map((r,i)=>`<div class="rrow" style="grid-template-columns:${cols.map(c=>c.w||'1fr').join(' ')} 30px">
+  return `<div class="rows">${S.rows.map((r,i)=>`<div class="rrow r-${key}" style="grid-template-columns:${cols.map(c=>c.w||'1fr').join(' ')} 30px">
    ${cols.map(c=>{
      const val=r[c.k]==null?'':r[c.k];
      if(c.t==='sel')return `<select data-i="${i}" data-c="${c.k}">${c.opts.map(o=>`<option${String(o)===String(val)?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
      if(c.t==='ta')return `<textarea data-i="${i}" data-c="${c.k}" placeholder="${esc(c.ph||'')}">${esc(val)}</textarea>`;
-     return `<input data-i="${i}" data-c="${c.k}" type="${c.t==='num'?'number':'text'}" value="${esc(val)}" placeholder="${esc(c.ph||'')}">`;
+     return `<input data-i="${i}" data-c="${c.k}" type="${c.t==='num'?'number':'text'}" value="${esc(val)}" title="${esc(val)}" placeholder="${esc(c.ph||'')}">`;
    }).join('')}
    <button class="x" data-del="${i}" title="Delete row">×</button></div>`).join('')}
    <button class="btn o" data-add="1" style="align-self:flex-start">+ Add a row</button></div>`;
@@ -712,9 +734,9 @@ tool({id:'fishbone',name:'Fishbone diagram',icon:'FSH',group:'fs',
   function drawFish(rows){
    const W=920,H=380,cy=H/2;let g=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
    g+=`<line x1="60" y1="${cy}" x2="${W-150}" y2="${cy}" stroke="${C.navy}" stroke-width="3"/>`;
-   g+=`<rect x="${W-150}" y="${cy-34}" width="140" height="68" rx="10" fill="${C.navy}"/>`;
+   g+=`<rect x="${W-150}" y="${cy-42}" width="140" height="84" rx="10" fill="${C.navy}"/>`;
    const prob=String(V.problem||'Problem').slice(0,40);
-   g+=`<text x="${W-80}" y="${cy-4}" font-size="11" fill="#fff" text-anchor="middle">Problem</text><text x="${W-80}" y="${cy+14}" font-size="10" fill="${C.gold2}" text-anchor="middle">${esc(prob.slice(0,22))}</text>`;
+   g+=`<text x="${W-80}" y="${cy-11}" font-size="11" fill="#fff" text-anchor="middle">Problem</text><text x="${W-80}" y="${cy+9}" font-size="10" fill="${C.gold2}" text-anchor="middle">${wrapN(prob,20,3).map((l,q)=>`<tspan x="${W-80}" dy="${q?10:0}">${esc(l)}</tspan>`).join('')}</text>`;
    const groups=CATS.map(c=>({c,items:rows.filter(r=>r.cat===c&&r.cause)}));
    const up=groups.filter((_,i)=>i%2===0),dn=groups.filter((_,i)=>i%2===1);
    const span=(W-260)/(Math.max(up.length,dn.length,1));
@@ -722,12 +744,12 @@ tool({id:'fishbone',name:'Fishbone diagram',icon:'FSH',group:'fs',
     g+=`<line x1="${x+70}" y1="${yb}" x2="${x}" y2="${yt}" stroke="${C.gold}" stroke-width="2.4"/>`;
     g+=`<text x="${x}" y="${yt-6}" font-size="11.5" font-weight="700" fill="${C.navy}" text-anchor="middle">${esc(gp.c)}</text>`;
     gp.items.slice(0,3).forEach((it,j)=>{const t=(j+1)/4;const px=x+70-(70*t),py=yb-(yb-yt)*t;
-     g+=`<text x="${px-4}" y="${py}" font-size="9.5" fill="${C.ink}" text-anchor="end">${esc(String(it.cause).slice(0,34))}</text>`;});});
+     const cl=wrapN(it.cause,22,4);g+=`<text x="${px-9}" y="${py-(cl.length-1)*4.75}" font-size="9.5" fill="${C.ink}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="2.4" stroke-linejoin="round">${cl.map((l,q)=>`<tspan x="${px-9}" dy="${q?9.5:0}">${esc(l)}</tspan>`).join('')}</text>`;});});
    dn.forEach((gp,i)=>{const x=140+i*span+40;const yb=cy,yt=H-56;
     g+=`<line x1="${x+70}" y1="${yb}" x2="${x}" y2="${yt}" stroke="${C.gold}" stroke-width="2.4"/>`;
     g+=`<text x="${x}" y="${yt+16}" font-size="11.5" font-weight="700" fill="${C.navy}" text-anchor="middle">${esc(gp.c)}</text>`;
     gp.items.slice(0,3).forEach((it,j)=>{const t=(j+1)/4;const px=x+70-(70*t),py=yb+(yt-yb)*t;
-     g+=`<text x="${px-4}" y="${py}" font-size="9.5" fill="${C.ink}" text-anchor="end">${esc(String(it.cause).slice(0,34))}</text>`;});});
+     const cl=wrapN(it.cause,22,4);g+=`<text x="${px-9}" y="${py-(cl.length-1)*4.75}" font-size="9.5" fill="${C.ink}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="2.4" stroke-linejoin="round">${cl.map((l,q)=>`<tspan x="${px-9}" dy="${q?9.5:0}">${esc(l)}</tspan>`).join('')}</text>`;});});
    return svgWrap(W,H,g);
   }
   function calc(){
@@ -824,7 +846,7 @@ tool({id:'five_s',name:'5S and GMP walk',icon:'5S',group:'fs',
    ['GMP','Lighting is covered and glass surfaces are protected',['None','Partially','Present']],
    ['GMP','Temperature/humidity records are current and signed',['None','Partially','Present']],
    ['GMP','First-expired-first-out (FEFO) is actually applied',['None','Partially','Present']]];
-  const rep=Rep('fs_rows',[{k:'area',l:'Zone',w:'1fr',ph:'Production line 2'},{k:'item',l:'Item',w:'3fr',ph:''},{k:'score',l:'Assessment',t:'sel',opts:['Conforming','Partial','Non-conforming','Not applicable'],w:'1fr'},{k:'note',l:'Note / evidence',w:'1.6fr',ph:'Location / equipment number'}],
+  const rep=Rep('fs_rows',[{k:'area',l:'Zone',w:'.7fr',ph:'Production line 2'},{k:'item',l:'Item',w:'4.6fr',ph:''},{k:'score',l:'Assessment',t:'sel',opts:['Conforming','Partial','Non-conforming','Not applicable'],w:'.85fr'},{k:'note',l:'Note / evidence',w:'1.4fr',ph:'Location / equipment number'}],
    ITEMS.map(([g,it],i)=>({area:'Packing line 2',item:`${g}: ${it}`,score:[3,7,10,13].includes(i)?'Non-conforming':[1,5,8,15,18].includes(i)?'Partial':'Conforming',note:[3,7,10,13].includes(i)?'Field note':''})));
   const V=Object.assign({date:todayISO()},DB.data.drafts['five_s']||{});
   const F=[{k:'company',l:'Company',t:'text',def:''},{k:'area',l:'Area/line',t:'text',def:''},{k:'auditor',l:'Walk carried out by',t:'text',def:''},{k:'date',l:'Date',t:'date',def:todayISO()}];
@@ -942,6 +964,7 @@ tool({id:'attr',name:'Attribute charts (p · np · c · u)',icon:'p·u',group:'s
   const t=v.type[0];let vals=[],cl=0,lims=[],title='';
   if(t==='p'||t==='np'){
    const k=rows.map(r=>r[0]),ns=rows.map(r=>r[1]||0);
+   if(k.some(x=>x<0)||ns.some(x=>x<0))throw new Error('Negative numbers are not allowed — the count and the sample size must both be positive');
    if(ns.some(x=>!x))throw new Error('Every line must hold the count then the sample size');
    const tot=sum(k),totn=sum(ns),pb=tot/totn;
    vals=t==='p'?k.map((x,i)=>x/ns[i]):k.map((x,i)=>x);
@@ -1191,6 +1214,7 @@ tool({id:'corr',name:'Correlation and regression',icon:'COR',group:'st',
   const mx=mean(xs),my=mean(ys);
   const sxy=sum(xs.map((x,i)=>(x-mx)*(ys[i]-my))),sxx=sum(xs.map(x=>(x-mx)**2));
   const syy=sum(ys.map(y=>(y-my)**2));
+  if(!sxx||!syy)throw new Error('All X values (or all Y values) are identical — there is no variation to measure a correlation on. Change the data.');
   const m=sxy/sxx,b=my-m*mx,r=sxy/Math.sqrt(sxx*syy),r2=r*r;
   const tstat=r*Math.sqrt((n-2)/(1-r2)),p=2*(1-tCDF(Math.abs(tstat),n-2));
   const rank=a=>{const idx=a.map((v,i)=>[v,i]).sort((u,w)=>u[0]-w[0]);const rk=Array(a.length);idx.forEach(([v,i],j)=>rk[i]=j+1);return rk;};
@@ -1523,10 +1547,10 @@ tool({id:'swim',name:'Swimlane diagram',icon:'SWIM',group:'pl',
   let prev=null;
   rows.forEach((r,i)=>{
    const li=lanes.indexOf(r.lane);const x=90+i*((W-140)/rows.length),y=30+li*laneH+34;
-   g+=`<rect x="${x}" y="${y}" width="108" height="40" rx="8" fill="#fff" stroke="${C.navy}" stroke-width="1.6"/>`;
-   g+=`<text x="${x+54}" y="${y+18}" font-size="9.5" fill="${C.ink}" text-anchor="middle">${esc(String(r.name).slice(0,20))}</text>`;
-   g+=`<text x="${x+54}" y="${y+32}" font-size="9" fill="${C.muted}" text-anchor="middle">${f(r.time,0)} min</text>`;
-   if(prev){const x1=prev.x+108,y1=prev.y+20,x2=x,y2=y+20;
+   g+=`<rect x="${x}" y="${y}" width="108" height="48" rx="8" fill="#fff" stroke="${C.navy}" stroke-width="1.6"/>`;
+   g+=`<text x="${x+54}" y="${y+15}" font-size="9.5" fill="${C.ink}" text-anchor="middle">${wrapN(r.name,17,2).map((l,q)=>`<tspan x="${x+54}" dy="${q?11:0}">${esc(l)}</tspan>`).join('')}</text>`;
+   g+=`<text x="${x+54}" y="${y+41}" font-size="9" fill="${C.muted}" text-anchor="middle">${f(r.time,0)} min</text>`;
+   if(prev){const x1=prev.x+108,y1=prev.y+24,x2=x,y2=y+24;
     g+=`<path d="M${x1},${y1} C${x1+20},${y1} ${x2-20},${y2} ${x2},${y2}" fill="none" stroke="${prev.lane!==r.lane?C.gold:C.navy}" stroke-width="${prev.lane!==r.lane?2.4:1.4}"/>`;}
    prev={x,y,lane:r.lane};});
   const handoffs=rows.filter((r,i)=>i>0&&rows[i-1].lane!==r.lane).length;
@@ -1559,11 +1583,11 @@ tool({id:'vsm',name:'Value stream map VSM',icon:'VSM',group:'pl',
   const lead=proc+wait;const va=sum(rows.filter(r=>r.va).map(r=>r.proc));const vaRatio=va/lead;
   const W=Math.max(700,rows.length*130+60),H=230;
   let g=`<rect width="${W}" height="${H}" fill="#fff"/>`;let x=40;
-  const stepW=(W-100)/rows.length;
+  const stepW=(W-100)/rows.length;const nmax=Math.max(7,Math.floor(stepW*.8/5.4));
   rows.forEach((r,i)=>{
    g+=`<rect x="${x}" y="40" width="${stepW*.8}" height="46" rx="6" fill="#fff" stroke="${C.navy}"/>`;
-   g+=`<text x="${x+stepW*.4}" y="60" font-size="9.5" text-anchor="middle" fill="${C.ink}">${esc(String(r.name).slice(0,16))}</text>`;
-   g+=`<text x="${x+stepW*.4}" y="76" font-size="9" text-anchor="middle" fill="${C.muted}">${f(r.proc,0)} min</text>`;
+   g+=`<text x="${x+stepW*.4}" y="57" font-size="9.5" text-anchor="middle" fill="${C.ink}">${wrapN(r.name,nmax,2).map((l,q)=>`<tspan x="${x+stepW*.4}" dy="${q?11:0}">${esc(l)}</tspan>`).join('')}</text>`;
+   g+=`<text x="${x+stepW*.4}" y="81" font-size="9" text-anchor="middle" fill="${C.muted}">${f(r.proc,0)} min</text>`;
    g+=`<rect x="${x}" y="110" width="${stepW*.8}" height="14" fill="${r.va?C.ok:'#D9B24C'}" opacity=".85"/>`;
    g+=`<text x="${x+stepW*.4}" y="140" font-size="9" text-anchor="middle" fill="${C.muted}">waiting ${f(r.wait,0)} min</text>`;
    if(i<rows.length-1)g+=`<line x1="${x+stepW*.8}" y1="63" x2="${x+stepW}" y2="63" stroke="${C.navy}" marker-end="url(#a2)"/>`;
@@ -1625,3 +1649,4 @@ tool({id:'kanban',name:'Kanban board',icon:'KBN',group:'pl',
 <script src="/assets/khatwa-push/embed.js" defer data-card="https://khatwa-card.pages.dev/en" data-kc="/assets/khatwa-push/kc.js" data-api="https://khatwa-card.pages.dev" data-key="BEjYcgJQG-EABoYkFTT0zmQmPYfT3SNTbWWJfGQgkmJkFroXyI-zWZWDsoW_7jCXIcXp1Tcpx2z6UMCEyP2iqWc" data-sw="/khatwa-sw.js"></script><script src="/assets/hdr.js" defer></script>
 </body>
 </html>
+
