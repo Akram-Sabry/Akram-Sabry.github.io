@@ -134,7 +134,8 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 #sheethead .h2{font-size:.8rem;color:var(--muted)}
 .rrow input[type=number]{text-align:center;padding-left:3px;padding-right:3px;min-width:44px}
 .rrow.r-haccp_rows input,.rrow.r-haccp_rows select{min-width:0;width:100%}
-@media (min-width:760px){.rrow.r-haccp_rows{grid-template-columns:1.1fr 1.5fr 1.9fr 1fr 1fr!important;position:relative;padding-left:48px}
+.rrow.r-haccp_rows textarea{resize:none;overflow:hidden;line-height:1.35;direction:ltr;text-align:left}
+@media (min-width:760px){.rrow.r-haccp_rows{grid-template-columns:1.3fr 1.55fr 1.75fr 1.2fr 1.35fr!important;position:relative;padding-left:48px;align-items:start}
 .rrow.r-haccp_rows>:last-child{position:absolute;left:9px;bottom:9px;margin:0}}
 .r-fs_rows input{font-size:.8rem}
 </style>
@@ -546,16 +547,16 @@ tool({id:'haccp',name:'HACCP hazard analysis table',icon:'HACCP',group:'fs',
   const HAZ=['Microbiological','Chemical','Physical','Allergen','Radiation / other'];
   const CTL=['PRP','OPRP','CCP'];
   const rep=Rep('haccp_rows',[
-   {k:'step',l:'Step',w:'1.4fr',ph:'Raw material receiving'},
+   {k:'step',t:'ta',l:'Step',w:'1.4fr',ph:'Raw material receiving'},
    {k:'hz',l:'Hazard type',t:'sel',opts:HAZ,w:'.9fr'},
-   {k:'desc',l:'Potential hazard',w:'2fr',ph:'Salmonella growth / metal fragments / detergent residue'},
+   {k:'desc',t:'ta',l:'Potential hazard',w:'2fr',ph:'Salmonella growth / metal fragments / detergent residue'},
    {k:'l',l:'Likelihood 1-5',t:'num',w:'.6fr',dv:'3'},
    {k:'s',l:'Severity 1-5',t:'num',w:'.6fr',dv:'4'},
    {k:'ctl',l:'Category',t:'sel',opts:CTL,w:'.7fr'},
-   {k:'measure',l:'Control measure',w:'1.6fr',ph:'Heat treatment at 75°C / metal detector'},
-   {k:'cl',l:'Critical limit / action criterion',w:'1.4fr',ph:'≥75°C for 15 seconds'},
-   {k:'mon',l:'Monitoring (what / how often / who)',w:'1.4fr',ph:'Temperature every batch / line supervisor'},
-   {k:'corr',l:'Action on deviation',w:'1.4fr',ph:'Rework / hold the batch'}],
+   {k:'measure',t:'ta',l:'Control measure',w:'1.6fr',ph:'Heat treatment at 75°C / metal detector'},
+   {k:'cl',t:'ta',l:'Critical limit / action criterion',w:'1.4fr',ph:'≥75°C for 15 seconds'},
+   {k:'mon',t:'ta',l:'Monitoring (what / how often / who)',w:'1.4fr',ph:'Temperature every batch / line supervisor'},
+   {k:'corr',t:'ta',l:'Action on deviation',w:'1.4fr',ph:'Rework / hold the batch'}],
    [{step:'Raw material receiving',hz:'Microbiological',desc:'Raw material contamination or temperature rise during transport',l:'3',s:'4',ctl:'PRP',measure:'Supplier approval + temperature check on receipt',cl:'Temperature ≤ 5°C',mon:'Every delivery / stores manager',corr:'Reject the delivery and notify the supplier'},
     {step:'Heat treatment',hz:'Microbiological',desc:'Survival of pathogens',l:'3',s:'5',ctl:'CCP',measure:'Control of temperature and time',cl:'≥ 75°C for 15 seconds',mon:'Every batch / oven operator',corr:'Reprocess, or hold and destroy'},
     {step:'Metal detection',hz:'Physical',desc:'Metal fragments from equipment',l:'2',s:'4',ctl:'CCP',measure:'Metal detector with periodic checks',cl:'Detects 2.0 mm ferrous',mon:'Every hour + start of shift',corr:'Re-check the last hour and hold the product'}]);
@@ -588,6 +589,9 @@ tool({id:'haccp',name:'HACCP hazard analysis table',icon:'HACCP',group:'fs',
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['haccp']=V;saveDB();redraw();}});
    rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
+   const fit=()=>root.querySelectorAll('.r-haccp_rows textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';});
+   root.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit();});
+   fit();setTimeout(fit,0);
   }
   function paint(){customShell(host,{legend:'Plan and analysis data',editor:ed(),bind,compute:calc});}
   paint();
