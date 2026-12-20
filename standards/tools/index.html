@@ -174,6 +174,7 @@ const rng=a=>a.length?Math.max(...a)-Math.min(...a):NaN;
 const parseNums=txt=>String(txt||'').split(/[\s,;\t]+/).map(x=>N(x)).filter(x=>isFinite(x));
 const parseRows=txt=>String(txt||'').trim().split(/\n+/).map(l=>l.split(/[\s,;\t]+/).map(x=>N(x)).filter(x=>isFinite(x))).filter(r=>r.length);
 const uniq=a=>Array.from(new Set(a));
+const vaYes=s=>{const x=String(s==null?'':s).trim();if(/غير|non-?value|^لا$|^0$|^no$|^n$|^false$/i.test(x))return false;return /مضاف|value[\s-]?added|^نعم$|^1$|^yes$|^y$|^true$/i.test(x)||N(x)>0;};const money=x=>isFinite(x)?Math.round(x).toLocaleString('en-US'):'—';
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const arDate=s=>{if(!s)return todayISO();return s;};
 
@@ -198,7 +199,7 @@ function normInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;const a=[-3
 function poissonCDF(k,lam){if(lam<=0)return k>=0?1:0;let p=Math.exp(-lam),c=p;for(let i=1;i<=k;i++){p*=lam/i;c+=p;}return Math.min(1,c);}
 function binomCDF(k,n,p){if(p<=0)return 1;if(p>=1)return k>=n?1:0;let c=0;for(let i=0;i<=Math.min(k,n);i++){c+=Math.exp(gammaln(n+1)-gammaln(i+1)-gammaln(n-i+1)+i*Math.log(p)+(n-i)*Math.log(1-p));}return Math.min(1,c);}
 /* sigma level from DPMO */
-function sigmaLevel(dpmo){const p=Math.max(Math.min(dpmo/1e6,0.9999999),1e-12);return 0.5+Math.abs(normInv(p))-1.5;}
+function sigmaLevel(dpmo){const p=Math.max(Math.min(dpmo/1e6,0.9999999),1e-12);return normInv(1-p)+1.5;}
 
 /* ---------- charts (SVG) ---------- */
 const C={navy:'#0E2A47',gold:'#B8901F',gold2:'#D9B24C',bad:'#B42318',ok:'#0E7C66',info:'#1F6F8B',grid:'#E6DCC6',ink:'#1B2430'};
@@ -402,7 +403,7 @@ function Rep(key,cols,initial){
  };
  S.bind=function(root,redraw){
   root.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.i!=null){S.rows[+el.dataset.i][el.dataset.c]=el.value;if(S.onChange)S.onChange(false);}});
-  root.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.i!=null){S.rows[+el.dataset.i][el.dataset.c]=el.value;if(S.onChange)S.onChange(el.tagName==='SELECT');}});
+  root.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.i!=null){S.rows[+el.dataset.i][el.dataset.c]=el.value;if(S.onChange)S.onChange(false);}});
   root.addEventListener('click',e=>{
    if(e.target.dataset&&e.target.dataset.del!=null){S.rows.splice(+e.target.dataset.del,1);if(S.onChange)S.onChange(true);}
    else if(e.target.dataset&&e.target.dataset.add!=null){S.rows.push(S.blank());if(S.onChange)S.onChange(true);}
@@ -423,10 +424,11 @@ function renderOut(host,r){
 }
 function customShell(host,opts){
  // opts: {editor:html, bind:(root,redraw)=>void, compute:()=>result, legend}
- host.innerHTML=`<fieldset class="inputs"><legend>${esc(opts.legend||'البيانات')}</legend><div id="ed">${opts.editor}</div></fieldset><div id="res"></div>`;
- const res=host.querySelector('#res');
+ host.innerHTML=`<div class="cshell"><fieldset class="inputs"><legend>${esc(opts.legend||'البيانات')}</legend><div id="ed">${opts.editor}</div></fieldset><div id="res"></div></div>`;
+ const shell=host.firstElementChild;
+ const res=shell.querySelector('#res');
  const redraw=()=>{let r;try{r=opts.compute();}catch(e){res.innerHTML=`<div class="verdict bad">${esc(e.message)}</div>`;return;}renderOut(res,r);};
- opts.bind(host,redraw);redraw();
+ opts.bind(shell,redraw);redraw();
 }
 
 /* ============ 1) سجل CAPA ============ */
@@ -470,17 +472,18 @@ tool({id:'capa',name:'سجل CAPA',icon:'CAPA',group:'fs',
    if(acts.length&&done<acts.length)gaps.push('فيه إجراءات لسه مفتوحة');
    if(V.eff!=='فعّال')gaps.push('الفاعلية لم تُثبت بعد');
    const ready=gaps.length===0;
+   const autoRef=(V.ref&&String(V.ref).trim())?String(V.ref).trim():nextRef(t);
    const verdict=ready?{t:'السجل جاهز للإغلاق: السبب الجذري موثق، الإجراءات لها مسؤول وموعد، والفاعلية متحققة.',tone:'ok'}
      :{t:'مش جاهز للإغلاق — ناقص: '+gaps.join(' · '),tone:gaps.length>2?'bad':'warn'};
    return {verdict,
     kpis:[{l:'إجراءات مسجلة',v:acts.length},{l:'منتهية',v:done,tone:acts.length&&done===acts.length?'ok':'warn'},{l:'مدة الإغلاق',v:isFinite(days)?days+' يوم':'—',tone:isFinite(days)&&days<=30?'ok':''},{l:'الفاعلية',v:V.eff,tone:V.eff==='فعّال'?'ok':'warn'}],
     table:{title:'الإجراءات',head:['الإجراء','النوع','المسؤول','الموعد','الحالة'],rows:acts.map(r=>[r.act,r.type,r.owner||'—',r.due||'—',r.st])},
     notes:['المدقق بيسأل: مين اكتشف؟ إيه اللي عملته فورًا؟ إيه السبب الحقيقي؟ مين مسؤول عن كل إجراء وإمتى؟ وإزاي أثبتت إنه مش هيتكرر؟','لو السبب الجذري «خطأ عامل» يبقى السبب الحقيقي لسه مش مكتشف — ارجع لطريقة تدريب أو نظام عمل ناقص.'],
-    rec:[['الشركة / الموقع',[V.company,V.site].filter(Boolean).join(' — ')],['رقم السجل',V.ref||'(بدون)'],['التاريخ',V.date],['المصدر',V.source],['المنتج / الدفعة',[V.product,V.lot].filter(Boolean).join(' / ')],['وصف عدم المطابقة',V.desc||''],['الإجراء الفوري',V.contain||''],['طريقة التحليل',V.method],['السبب الجذري',V.root||''],['الإجراءات',acts.map((r,i)=>`${i+1}) ${r.act} — ${r.owner||'بدون مسؤول'} — ${r.due||'بدون موعد'} — ${r.st}`).join('\n')],['التحقق من الفاعلية',(V.verify||'')+' — '+(V.eff||'')],['تاريخ الإغلاق',V.close||'—'],['مَن تحقق',V.verifier||'—'],['مُعِد السجل',V.prepared||'—']]};
+    rec:[['الشركة / الموقع',[V.company,V.site].filter(Boolean).join(' — ')],['رقم السجل',autoRef],['التاريخ',V.date],['المصدر',V.source],['المنتج / الدفعة',[V.product,V.lot].filter(Boolean).join(' / ')],['وصف عدم المطابقة',V.desc||''],['الإجراء الفوري',V.contain||''],['طريقة التحليل',V.method],['السبب الجذري',V.root||''],['الإجراءات',acts.map((r,i)=>`${i+1}) ${r.act} — ${r.owner||'بدون مسؤول'} — ${r.due||'بدون موعد'} — ${r.st}`).join('\n')],['التحقق من الفاعلية',(V.verify||'')+' — '+(V.eff||'')],['تاريخ الإغلاق',V.close||'—'],['مَن تحقق',V.verifier||'—'],['مُعِد السجل',V.prepared||'—']]};
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['capa']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();
+   rep.onChange=(render)=>{if(render)paint();else redraw();};
    rep.bind(root);
   }
   function paint(){customShell(host,{legend:'بيانات عدم المطابقة والإجراء',editor:ed(),bind,compute:calc});}
@@ -542,7 +545,7 @@ tool({id:'haccp',name:'جدول تحليل الأخطار HACCP',icon:'HACCP',gr
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['haccp']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'بيانات الخطة والتحليل',editor:ed(),bind,compute:calc});}
   paint();
@@ -571,7 +574,7 @@ tool({id:'d8',name:'تقرير 8D',icon:'8D',group:'fs',
   defaults(V,F);
   const rep=Rep('d8_rows',[{k:'k',l:'الخطوة',t:'sel',opts:['D1 الفريق','D2 وصف المشكلة','D3 الحجز المؤقت','D4 السبب الجذري','D5 الإجراءات','D6 التنفيذ','D7 الوقاية','D8 الإغلاق'],w:'1fr'},
    {k:'txt',l:'المحتوى',t:'ta',w:'4fr',ph:'اكتب هنا…'},{k:'st',l:'الحالة',t:'sel',opts:['مفتوح','جاري','منتهي'],w:'.8fr'}],
-   [{k:'D1 الفريق',txt:'',st:'جاري'},{k:'D2 وصف المشكلة',txt:'',st:'جاري'},{k:'D3 الحجز المؤقت',txt:'',st:'جاري'},{k:'D4 السبب الجذري',txt:'',st:'مفتوح'},{k:'D5 الإجراءات',txt:'',st:'مفتوح'},{k:'D6 التنفيذ',txt:'',st:'مفتوح'},{k:'D7 الوقاية',txt:'',st:'مفتوح'},{k:'D8 الإغلاق',txt:'',st:'مفتوح'}].map(r=>({k:r.k,txt:r.txt,st:r.st})));
+   [{k:'D1 الفريق',txt:'أحمد (قائد) · سارة (الجودة) · محمد (الإنتاج) · هدى (المخازن)',st:'منتهي'},{k:'D2 وصف المشكلة',txt:'شكوى عميل: طعم غريب في دفعة 2026-11-18 — 12 عبوة من 2400 في عينة المستلم',st:'منتهي'},{k:'D3 الحجز المؤقت',txt:'حجز باقي الدفعة في المخزن، إيقاف الشحن، وإبلاغ العميل',st:'منتهي'},{k:'D4 السبب الجذري',txt:'ضبط حرارة الخلط على 62°م بدل 68°م — إعداد الماكينة اتصفّر بعد الصيانة ومحدش راجعه',st:'منتهي'},{k:'D5 الإجراءات',txt:'إعادة ضبط إعدادات الخلط + قفل الإعداد بكلمة سر + تدريب المشغلين على التحقق قبل بدء التشغيل',st:'جاري'},{k:'D6 التنفيذ',txt:'التنفيذ 2026-11-22 — تحديث الإعداد وتدريب 6 مشغلين',st:'جاري'},{k:'D7 الوقاية',txt:'إضافة تحقق من حرارة الخلط في سجل بدء التشغيل وربطه بخطة HACCP',st:'مفتوح'},{k:'D8 الإغلاق',txt:'التحقق على 3 دفعات بدون تكرار — إغلاق 2026-12-02 واعتماد الفريق',st:'مفتوح'}].map(r=>({k:r.k,txt:r.txt,st:r.st})));
   function ed(){return `<div class="fields">${F.map(fd=>fieldHTML(fd,V[fd.k])).join('')}</div><div class="note">الخطوات الثمانية:</div>${rep.html()}`;}
   function calc(){
    const rows=rep.rows;
@@ -588,7 +591,7 @@ tool({id:'d8',name:'تقرير 8D',icon:'8D',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['d8']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'بيانات التقرير',editor:ed(),bind,compute:calc});}
   paint();
@@ -616,6 +619,7 @@ tool({id:'aql',name:'سجل فحص العينة',icon:'AQL',group:'fs',
   const ac=Math.floor(N(v.ac));if(!(ac>=0))throw new Error('اكتب رقم القبول Ac من نسختك من المواصفة');
   const rej=Math.floor(N(v.rej));if(!(rej>ac))throw new Error('رقم الرفض Re لازم يكون أكبر من رقم القبول Ac');
   const found=Math.max(0,Math.floor(N(v.found)||0));
+  if(found>n)throw new Error('عدد المعيب ('+found+') أكبر من حجم العينة ('+n+') — راجع الأرقام');
   const full=lot>0&&n>=lot;
   const ok=!full&&found<=ac;
   const over=found>=rej;
@@ -648,8 +652,10 @@ tool({id:'pareto',name:'تحليل باريتو',icon:'PAR',group:'fs',
   {k:'data',l:'البيانات: سطر لكل سبب',t:'textarea',def:'تأخر التسليم = 34\nمشكلة في الطعم = 21\nوزن غير مطابق = 12\nتلف العبوة = 8\nملصق خطأ = 5\nأخرى = 4',h:'الشكل: السبب = العدد (أو السبب , العدد) — سطر لكل سبب'},
   {k:'cut',l:'حد القلة الحيوية %',t:'num',def:'80',step:'1'}],
  compute(v){
-  const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split(/\s*[=,:؛]\s*/);return {name:m[0]||'—',val:Math.max(0,N(m[1])||0)};}).filter(r=>r.val>0);
-  if(rows.length<2)throw new Error('اكتب سطرين على الأقل بالشكل: السبب = العدد');
+  const parsed=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split(/\s*[=,:؛]\s*/);return {name:m[0]||'—',val:Math.max(0,N(m[1])||0)};});
+  if(parsed.length<2)throw new Error('اكتب سطرين على الأقل بالشكل: السبب = العدد');
+  const rows=parsed.filter(r=>r.val>0);
+  if(!rows.length)throw new Error('مفيش أعداد أكبر من صفر — اكتب عدد لكل سبب');
   rows.sort((a,b)=>b.val-a.val);
   const tot=sum(rows.map(r=>r.val));let c=0;const cum=rows.map(r=>{c+=r.val;return c/tot*100;});
   const cut=N(v.cut)||80;const vital=rows.filter((r,i)=>cum[i]<=cut||i===0);
@@ -722,7 +728,7 @@ tool({id:'fishbone',name:'مخطط عظم السمكة',icon:'FSH',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['fishbone']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'المشكلة والأسباب',editor:ed(),bind,compute:calc});}
   paint();
@@ -765,7 +771,7 @@ tool({id:'whys',name:'تحليل 5 Whys',icon:'5W',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['whys']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'المشكلة والسلسلة',editor:ed(),bind,compute:calc});}
   paint();
@@ -829,7 +835,7 @@ tool({id:'five_s',name:'جولة 5S و GMP',icon:'5S',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['five_s']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'بيانات الجولة',editor:ed(),bind,compute:calc});}
   paint();
@@ -882,7 +888,8 @@ tool({id:'spc',name:'رسوم التحكم والقدرة',icon:'SPC',group:'st'
    :cpk>=1.33?{t:`العملية مستقرة وقادرة (Cpk=${f(cpk)} ≥ 1.33). تقدر تعتمد عليها في الإفراج.`,tone:'ok'}
    :cpk>=1?{t:`مستقرة لكن القدرة حدّية (Cpk=${f(cpk)}). محتاج تقليل التشتت أو مراجعة المواصفة قبل التوسع.`,tone:'warn'}
    :{t:`مستقرة لكن غير قادرة (Cpk=${f(cpk)} < 1). فيه منتج خارج المواصفة بمعدل متوقع عالي.`,tone:'bad'};
-  const expDefect=isFinite(cpk)?(normCDF(-3*cpk))*1e6:NaN;
+  const zU=(isFinite(usl)&&sigma>0)?(usl-cl)/sigma:Infinity,zL=(isFinite(lsl)&&sigma>0)?(cl-lsl)/sigma:-Infinity;
+  const expDefect=sigma>0?((isFinite(zU)?1-normCDF(zU):0)+(isFinite(zL)?normCDF(-zL):0))*1e6:NaN;
   return {verdict,
    kpis:[{l:'نقاط',v:all.length},{l:`متوسط (${label})`,v:f(cl,3)},{l:'UCL',v:f(ucl,3),tone:'info'},{l:'LCL',v:f(lcl,3),tone:'info'},
     {l:'Cp',v:f(cp),tone:cp>=1.33?'ok':cp>=1?'warn':'bad'},{l:'Cpk',v:f(cpk),tone:cpk>=1.33?'ok':cpk>=1?'warn':'bad'},{l:'Pp',v:f(pp)},{l:'Ppk',v:f(ppk)},
@@ -1083,16 +1090,17 @@ tool({id:'grr',name:'Gage R&R',icon:'GRR',group:'st',
   const PV=Rp/(D2[Math.min(p,10)]||2.059);
   const TV=Math.sqrt(GRR*GRR+PV*PV);
   const pEV=100*EV/TV,pAV=100*AV/TV,pGRR=100*GRR/TV,pPV=100*PV/TV;
-  const ndc=Math.max(1,Math.floor(1.41*PV/GRR));
-  const verdict=pGRR<10?{t:`النظام مقبول: %GRR = ${f(pGRR)}% (< 10%) — تقدر تعتمد على القياس في قرارات الجودة.`,tone:'ok'}
+  const ndc=(GRR>0&&PV>0)?Math.max(1,Math.floor(1.41*PV/GRR)):NaN;
+  const degenerate=!(TV>0);
+  const verdict=degenerate?{t:'كل القياسات متطابقة — مفيش أي تباين في البيانات. راجع إنك سجلت القياسات فعلاً (الجهاز ممكن يكون مقرّب زيادة).',tone:'warn'}:pGRR<10?{t:`النظام مقبول: %GRR = ${f(pGRR)}% (< 10%) — تقدر تعتمد على القياس في قرارات الجودة.`,tone:'ok'}
    :pGRR<=30?{t:`مقبول بشروط: %GRR = ${f(pGRR)}% (10-30%). اقبله فقط لو الخاصية غير حرجة أو حسّن تكرارية القياس.`,tone:'warn'}
    :{t:`غير مقبول: %GRR = ${f(pGRR)}% (> 30%). القياس نفسه أسوأ من العملية — حسّن الجهاز/التدريب قبل أي SPC.`,tone:'bad'};
   return {verdict,
-   kpis:[{l:'%EV تكرارية',v:f(pEV)+'%'},{l:'%AV تكرار المشغل',v:f(pAV)+'%',tone:pAV>10?'warn':'ok'},{l:'%GRR',v:f(pGRR)+'%',tone:pGRR<10?'ok':pGRR<=30?'warn':'bad'},{l:'%PV تمييز القطع',v:f(pPV)+'%'},{l:'ndc',v:ndc,tone:ndc>=5?'ok':'warn'},{l:'مشغلين / قطع',v:ops+' / '+p}],
-   table:{title:'مكونات التباين',head:['المكوّن','القيمة','النسبة'],rows:[['التكرارية EV',f(EV,4),f(pEV)+'%'],['التكرار بين المشغلين AV',f(AV,4),f(pAV)+'%'],['GRR',f(GRR,4),f(pGRR)+'%'],['التباين بين القطع PV',f(PV,4),f(pPV)+'%'],['التباين الكلي TV',f(TV,4),'100%'],['عدد الفئات ndc',String(ndc),'المطلوب ≥ 5']]},
+   kpis:[{l:'%EV تكرارية',v:(isFinite(pEV)?f(pEV)+'%':'—')},{l:'%AV تكرار المشغل',v:(isFinite(pAV)?f(pAV)+'%':'—'),tone:pAV>10?'warn':'ok'},{l:'%GRR',v:(isFinite(pGRR)?f(pGRR)+'%':'—'),tone:pGRR<10?'ok':pGRR<=30?'warn':'bad'},{l:'%PV تمييز القطع',v:(isFinite(pPV)?f(pPV)+'%':'—')},{l:'ndc',v:isFinite(ndc)?ndc:'—',tone:isFinite(ndc)&&ndc>=5?'ok':'warn'},{l:'مشغلين / قطع',v:ops+' / '+p}],
+   table:{title:'مكونات التباين',head:['المكوّن','القيمة','النسبة'],rows:[['التكرارية EV',f(EV,4),(isFinite(pEV)?f(pEV)+'%':'—')],['التكرار بين المشغلين AV',f(AV,4),(isFinite(pAV)?f(pAV)+'%':'—')],['GRR',f(GRR,4),(isFinite(pGRR)?f(pGRR)+'%':'—')],['التباين بين القطع PV',f(PV,4),(isFinite(pPV)?f(pPV)+'%':'—')],['التباين الكلي TV',f(TV,4),'100%'],['عدد الفئات ndc',isFinite(ndc)?String(ndc):'—','المطلوب ≥ 5']]},
    notes:['%GRR < 10% مقبول · 10-30% مقبول بشروط · > 30% غير مقبول (AIAG).','ndc أقل من 5 معناه الجهاز مش قادر يفرّق بين القطع — مينفعش تستخدمه في SPC.','لو AV عالي لوحده: المشكلة في طريقة القياس بين المشغلين → تدريب وتعليمات قياس.'],
    rec:[['الشركة',v.company||''],['التاريخ',v.date],['الجهاز / الخاصية',v.gage||''],['عدد القطع',String(p)],['عدد المشغلين',String(ops)],['التكرارات',String(r)],
-    ['%EV / %AV',`${f(pEV)}% / ${f(pAV)}%`],['%GRR',f(pGRR)+'%'],['ndc',String(ndc)],['القرار',verdict.t]]};
+    ['%EV / %AV',(isFinite(pEV)?f(pEV)+'%':'—')+' / '+(isFinite(pAV)?f(pAV)+'%':'—')],['%GRR',(isFinite(pGRR)?f(pGRR)+'%':'—')],['ndc',isFinite(ndc)?String(ndc):'—'],['القرار',verdict.t]]};
  }
 });
 
@@ -1233,14 +1241,14 @@ tool({id:'copq',name:'تكلفة الجودة الضعيفة COPQ',icon:'COPQ',g
   const fail=I+E,appr=A+0,total=fail+A+P;
   const verdict=S>0&&total/S>.08?{t:`COPQ = ${pct(total/S)} من المبيعات — نسبة عالية (المرجع: 5-15% شائع في التصنيع الغذائي، والأهداف الطموحة أقل من 5%).`,tone:'bad'}
    :S>0?{t:`COPQ = ${pct(total/S)} من المبيعات. أكبر بند: ${[['فشل داخلي',I],['فشل خارجي',E],['تقويم',A],['وقاية',P]].sort((a,b)=>b[1]-a[1])[0][0]}.`,tone:total/S>.05?'warn':'ok'}
-   :{t:`إجمالي COPQ = ${f(total,0)}. اكتب المبيعات عشان تشوف النسبة.`,tone:'info'};
+   :{t:`إجمالي COPQ = ${money(total)}. اكتب المبيعات عشان تشوف النسبة.`,tone:'info'};
   const ratio=fail/(P||1);
   return {verdict,
-   kpis:[{l:'إجمالي COPQ',v:f(total,0),tone:'info'},{l:'% من المبيعات',v:S?pct(total/S):'—',tone:S&&total/S>.05?'bad':'ok'},{l:'فشل داخلي+خارجي',v:f(fail,0),tone:'bad'},{l:'الوقاية',v:f(P,0),tone:'ok'},{l:'نسبة الفشل : الوقاية',v:f(ratio,1)+' : 1',tone:ratio>1?'bad':'ok'}],
+   kpis:[{l:'إجمالي COPQ',v:money(total),tone:'info'},{l:'% من المبيعات',v:S?pct(total/S):'—',tone:S&&total/S>.05?'bad':'ok'},{l:'فشل داخلي+خارجي',v:money(fail),tone:'bad'},{l:'الوقاية',v:money(P),tone:'ok'},{l:'نسبة الفشل : الوقاية',v:f(ratio,1)+' : 1',tone:ratio>1?'bad':'ok'}],
    svg:barChart(['فشل داخلي','فشل خارجي','تقويم','وقاية'],[I,E,A,P],{h:230,d:0}),
-   table:{title:'التفصيل',head:['البند','المبلغ','النسبة من COPQ'],rows:[['فشل داخلي',f(I,0),pct(I/total)],['فشل خارجي',f(E,0),pct(E/total)],['تقويم وفحص',f(A,0),pct(A/total)],['وقاية',f(P,0),pct(P/total)],['الإجمالي',f(total,0),'100%']]},
+   table:{title:'التفصيل',head:['البند','المبلغ','النسبة من COPQ'],rows:[['فشل داخلي',money(I),pct(I/total)],['فشل خارجي',money(E),pct(E/total)],['تقويم وفحص',money(A),pct(A/total)],['وقاية',money(P),pct(P/total)],['الإجمالي',money(total),'100%']]},
    notes:['كل جنيه في الوقاية بيوفر عادة 3-10 جنيهات في الفشل — النسبة دي هي أقوى ورقة في اجتماع الإدارة.','الفشل الخارجي (سحب/شكاوى) هو الأخطر سمعيًا حتى لو رقمه أصغر.','استخدم الأرقام دي في مراجعة الإدارة كمؤشر تحسين مستمر.'],
-   rec:[['الشركة',v.company||''],['الفترة',v.period||''],['التاريخ',v.date],['المبيعات',f(S,0)],['فشل داخلي / خارجي',`${f(I,0)} / ${f(E,0)}`],['تقويم / وقاية',`${f(A,0)} / ${f(P,0)}`],['إجمالي COPQ',f(total,0)],['% من المبيعات',S?pct(total/S):'—'],['نسبة الفشل للوقاية',f(ratio,1)+' : 1']]};
+   rec:[['الشركة',v.company||''],['الفترة',v.period||''],['التاريخ',v.date],['المبيعات',money(S)],['فشل داخلي / خارجي',`${money(I)} / ${money(E)}`],['تقويم / وقاية',`${money(A)} / ${money(P)}`],['إجمالي COPQ',money(total)],['% من المبيعات',S?pct(total/S):'—'],['نسبة الفشل للوقاية',f(ratio,1)+' : 1']]};
  }
 });
 
@@ -1254,18 +1262,18 @@ tool({id:'takt',name:'زمن الطلب Takt',icon:'TAKT',group:'op',
   {k:'shift',l:'زمن الوردية (دقيقة)',t:'num',def:'480'},{k:'brk',l:'استراحات (دقيقة)',t:'num',def:'30'},
   {k:'demand',l:'الطلب في الوردية (وحدة)',t:'num',def:'1200'},
   {k:'ct',l:'زمن الدورة الحالي (ثانية/وحدة)',t:'num',def:'18'},
-  {k:'work',l:'إجمالي محتوى العمل (ثانية)',t:'num',def:'28800',h:'مجموع أزمنة كل الخطوات لعاملة واحدة'}],
+  {k:'work',l:'محتوى العمل للوحدة (ثانية/وحدة)',t:'num',def:'24',h:'مجموع أزمنة كل خطوات تصنيع الوحدة الواحدة (مش زمن الوردية)'}],
  compute(v){
   const avail=(N(v.shift)-N(v.brk))*60,dem=N(v.demand),ct=N(v.ct),work=N(v.work);
   if(!(avail>0&&dem>0&&ct>0))throw new Error('راجع: الزمن المتاح، الطلب، وزمن الدورة');
-  const takt=avail/dem,ops=Math.ceil(work/takt),util=takt/ct;
+  const takt=avail/dem,util=ct/takt,ops=work/takt,staff=Math.ceil(ops);
   const verdict=ct>takt?{t:`زمن الدورة (${f(ct,1)} ث) أطول من زمن الطلب (${f(takt,1)} ث) — الخط مش قادر يغطي الطلب. محتاج ${f(ct/takt,2)} خط أو تقليل زمن الدورة.`,tone:'bad'}
    :{t:`زمن الدورة ${f(ct,1)} ث أقل من زمن الطلب ${f(takt,1)} ث — الخط يغطي الطلب بفائض ${pct(1-util)}.`,tone:util<.6?'warn':'ok'};
   return {verdict,
-   kpis:[{l:'الزمن المتاح',v:f(avail/60,0)+' د',tone:'info'},{l:'زمن الطلب Takt',v:f(takt,1)+' ث',tone:'ok'},{l:'زمن الدورة',v:f(ct,1)+' ث',tone:ct>takt?'bad':'ok'},{l:'عدد العمال النظري',v:ops,tone:'info'},{l:'الاستغلال',v:pct(util),tone:util>.95?'bad':util<.6?'warn':'ok'}],
-   table:{title:'الحساب',head:['البند','القيمة'],rows:[['الزمن المتاح (ثانية)',f(avail,0)],['الطلب',f(dem,0)],['Takt = المتاح ÷ الطلب',f(takt,2)+' ثانية'],['عدد العمال = محتوى العمل ÷ Takt',String(ops)],['الفاقد الزمني في الوردية',f(Math.max(0,avail-dem*ct),0)+' ثانية']]},
-   notes:['Takt بيتحسب من طلب السوق، مش من سرعة الماكينة.','لو زمن الدورة أكبر من Takt، الحل مش «شد العمال» — لازم توازن خطوات (Line balancing) أو استثمار.','عدد العمال النظري = إجمالي محتوى العمل ÷ Takt، وبعدين قارنه بالواقع لتعرف الفاقد في التوازن.'],
-   rec:[['الشركة',v.company||''],['التاريخ',v.date],['الخط',v.line||''],['الزمن المتاح',f(avail,0)+' ثانية'],['الطلب',f(dem,0)+' وحدة'],['Takt',f(takt,2)+' ثانية'],['زمن الدورة الحالي',f(ct,2)+' ثانية'],['عدد العمال النظري',String(ops)],['القرار',verdict.t]]};
+   kpis:[{l:'الزمن المتاح',v:f(avail/60,0)+' د',tone:'info'},{l:'زمن الطلب Takt',v:f(takt,1)+' ث',tone:'ok'},{l:'زمن الدورة',v:f(ct,1)+' ث',tone:ct>takt?'bad':'ok'},{l:'عدد العمال النظري',v:f(ops,2),tone:'info'},{l:'الاستغلال',v:pct(util),tone:util>.95?'bad':util<.6?'warn':'ok'}],
+   table:{title:'الحساب',head:['البند','القيمة'],rows:[['الزمن المتاح (ثانية)',f(avail,0)],['الطلب',f(dem,0)],['Takt = المتاح ÷ الطلب',f(takt,2)+' ثانية'],['عدد العمال = محتوى العمل للوحدة ÷ Takt',f(ops,2)+' (بالتقريب لأعلى: '+staff+')'],['الفاقد الزمني في الوردية',f(Math.max(0,avail-dem*ct),0)+' ثانية']]},
+   notes:['Takt بيتحسب من طلب السوق، مش من سرعة الماكينة.','لو زمن الدورة أكبر من Takt، الحل مش «شد العمال» — لازم توازن خطوات (Line balancing) أو استثمار.','عدد العمال النظري = محتوى العمل للوحدة ÷ Takt (وقرّبه لأعلى)، وبعدين قارنه بالواقع لتعرف الفاقد في التوازن.'],
+   rec:[['الشركة',v.company||''],['التاريخ',v.date],['الخط',v.line||''],['الزمن المتاح',f(avail,0)+' ثانية'],['الطلب',f(dem,0)+' وحدة'],['Takt',f(takt,2)+' ثانية'],['زمن الدورة الحالي',f(ct,2)+' ثانية'],['عدد العمال النظري',f(ops,2)+' (المطلوب فعليًا: '+staff+')'],['القرار',verdict.t]]};
  }
 });
 
@@ -1325,7 +1333,7 @@ tool({id:'plan',name:'مولّد خطة التحسين',icon:'PLN',group:'pl',
     rep.rows=tpl.map(([ph,act])=>({ph:ph==='خطة'?'خطة (Plan)':ph==='تنفيذ'?'تنفيذ (Do)':ph==='فحص'?'فحص (Check)':'تصرف (Act)',act,own:V.owner||'',due:'',st:'مفتوح'}));
     paint();
    };
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'بيانات الخطة',editor:ed(),bind,compute:calc});}
   paint();
@@ -1360,7 +1368,10 @@ tool({id:'qfd',name:'بيت الجودة QFD',icon:'QFD',group:'pl',
   function calc(){
    const nd=needs.rows.filter(r=>r.n&&r.n.trim()),rq=reqs.rows.filter(r=>r.n&&r.n.trim());
    if(!nd.length||!rq.length)throw new Error('اكتب احتياج واحد ومتطلب فني واحد على الأقل');
-   const scores=rq.map((r,j)=>sum(nd.map((n,i)=>(N(n.w)||1)*(N(M[i+'_'+j])||0))));
+   const wsum=sum(nd.map(n=>N(n.w)||0));
+   if(!(wsum>0))throw new Error('كل أوزان احتياجات العميل صفر — حدد وزن (1-5) لكل احتياج');
+   const scores=rq.map((r,j)=>sum(nd.map((n,i)=>(N(n.w)||0)*(N(M[i+'_'+j])||0))));
+   if(!(sum(scores)>0))throw new Error('كل العلاقات صفر — حدد قوة العلاقة (1/3/9) بين الاحتياج والمتطلب');
    const tot=sum(scores)||1;
    const rank=[...scores.keys()].sort((a,b)=>scores[b]-scores[a]);
    const top=rq[rank[0]];
@@ -1379,7 +1390,7 @@ tool({id:'qfd',name:'بيت الجودة QFD',icon:'QFD',group:'pl',
     if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['qfd']=V;saveDB();redraw();}
     if(el.dataset.mr!=null){M[el.dataset.mr+'_'+el.dataset.mc]=el.value;redraw();}});
    root.addEventListener('change',e=>{const el=e.target;if(el.dataset.mr!=null){M[el.dataset.mr+'_'+el.dataset.mc]=el.value;redraw();}});
-   needs.onChange=()=>paint();reqs.onChange=()=>paint();needs.bind(root);reqs.bind(root);
+   needs.onChange=(render)=>{if(render)paint();else redraw();};reqs.onChange=(render)=>{if(render)paint();else redraw();};needs.bind(root);reqs.bind(root);
   }
   function paint(){customShell(host,{legend:'بيانات QFD',editor:ed(),bind,compute:calc});}
   paint();
@@ -1521,10 +1532,10 @@ tool({id:'vsm',name:'خريطة تدفق القيمة VSM',icon:'VSM',group:'pl'
  why:'أغلب زمن العملية انتظار مش شغل. VSM بيفرّق بين الاتنين ويوريك نسبة القيمة المضافة الحقيقية.',
  fields:[{k:'company',l:'الشركة',t:'text',def:''},{k:'date',l:'التاريخ',t:'date',def:todayISO()},{k:'product',l:'المنتج / عائلة المنتجات',t:'text',def:'شوكولاتة 100جم'},
   {k:'data',l:'الخطوات (الخطوة | معالجة دقيقة | انتظار دقيقة | قيمة؟)',t:'textarea',def:'استلام الخامات | 15 | 240 | غير مضافة\nخلط | 45 | 60 | مضافة\nتشكيل وتبريد | 90 | 120 | مضافة\nتغليف | 30 | 180 | مضافة\nتخزين | 20 | 480 | غير مضافة\nشحن | 15 | 120 | غير مضافة',
-   h:'سطر لكل خطوة: الاسم | زمن المعالجة | زمن الانتظار | مضافة/غير مضافة'}],
+   h:'سطر لكل خطوة: الاسم | زمن المعالجة | زمن الانتظار | مضافة/غير مضافة (أو 1/0 أو نعم/لا)'}],
  compute(v){
   const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());
-   return {name:p[0]||'—',proc:N(p[1])||0,wait:N(p[2])||0,va:/مضافة/.test(p[3]||'')&&!/غير/.test(p[3]||'')};});
+   return {name:p[0]||'—',proc:N(p[1])||0,wait:N(p[2])||0,va:vaYes(p[3])};});
   if(rows.length<3)throw new Error('محتاج 3 خطوات على الأقل');
   const proc=sum(rows.map(r=>r.proc)),wait=sum(rows.map(r=>r.wait));
   const lead=proc+wait;const va=sum(rows.filter(r=>r.va).map(r=>r.proc));const vaRatio=va/lead;
@@ -1565,7 +1576,9 @@ tool({id:'kanban',name:'لوحة كانبان',icon:'KBN',group:'pl',
    h:'سطر لكل مهمة: المهمة | المسؤول | العمود (مطلوب/قيد التنفيذ/مراجعة/منجز) | الأولوية'}],
  compute(v){
   const cols=['مطلوب','قيد التنفيذ','مراجعة','منجز'];
-  const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());return {name:p[0]||'—',owner:p[1]||'',col:cols.includes(p[2])?p[2]:'مطلوب',pri:p[3]||'متوسطة'};});
+  const ALIAS={'required':'مطلوب','in progress':'قيد التنفيذ','review':'مراجعة','done':'منجز','todo':'مطلوب','wip':'قيد التنفيذ'};
+  const kanCol=x=>{const t=String(x==null?'':x).trim();const hit=cols.find(c=>c.toLowerCase()===t.toLowerCase());return hit||ALIAS[t.toLowerCase()]||cols[0];};
+  const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());return {name:p[0]||'—',owner:p[1]||'',col:kanCol(p[2]),pri:p[3]||'متوسطة'};});
   if(!rows.length)throw new Error('اكتب مهمة واحدة على الأقل');
   const counts=cols.map(c=>rows.filter(r=>r.col===c).length);
   const wipLimit=[null,N(v.wip1),N(v.wip2),null];
