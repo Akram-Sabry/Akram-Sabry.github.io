@@ -120,7 +120,7 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 .badge.new{background:#E7F4F0;color:#0B5C4C}
 @media print{
  body{background:#fff}
- header.top,nav.side,.bar,.hero,footer.ft,.why,.chips,.inputs,.no-print{display:none!important}
+ header.top,nav.side,.bar,.hero,footer.ft,.why,.chips,.inputs,.no-print,#khnav,.khsheet,.sa-btn,.sa-panel{display:none!important}
  .shell{display:block}
  .pane{border:none;box-shadow:none;padding:0}
  .pane .outputs{display:block}
@@ -966,7 +966,7 @@ tool({id:'dpmo',name:'DPMO ومستوى سيجما',icon:'DPMO',group:'st',
    :{t:`مستوى ${f(sigma,2)} سيجما — منخفض: ${f(dpmo,0)} عيب لكل مليون فرصة. ابدأ بأكبر مصدر عيوب.`,tone:'bad'};
   return {verdict,
    kpis:[{l:'DPU (عيب/وحدة)',v:f(dpu,4)},{l:'DPO',v:f(dpo,6)},{l:'DPMO',v:f(dpmo,0),tone:'info'},{l:'DPPM (وحدات معيبة)',v:f(d/u*1e6,0)},{l:'العائد المتوقع',v:pct(yieldPct)},{l:'مستوى سيجما',v:f(sigma,2),tone:sigma>=4.5?'ok':sigma>=3.5?'warn':'bad'}],
-   svg:barChart(['1σ','2σ','3σ','4σ','5σ','6σ'],[691462,308538,66807,6210,233,3.4],{h:200,rot:false,d:0}),
+   svg:barChart(['1σ','2σ','3σ','4σ','5σ','6σ'],[691462,308538,66807,6210,233,3.4],{h:200,rot:false,d:1}),
    notes:['التحويل 1.5 سيجما هو العُرف في Six Sigma (بيسمح بانحراف العملية على المدى الطويل).','مستوى سيجما مش بديل عن تحليل السبب — هو مقياس مقارنة.','DPMO بيتحسب على «فرص الخطأ»؛ لو زوّدت الفرص من غير ما تزوّد العيوب، الرقم بيتحسن شكلًا — فخّ خداع.'],
    rec:[['الشركة',v.company||''],['التاريخ',v.date],['العملية',v.process||''],['الوحدات',String(u)],['العيوب',String(d)],['فرص الخطأ',String(o)],
     ['DPU / DPO',`${f(dpu,4)} / ${f(dpo,6)}`],['DPMO',f(dpmo,0)],['مستوى سيجما',f(sigma,2)],['العائد المتوقع',pct(yieldPct)]]};
