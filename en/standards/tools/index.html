@@ -120,7 +120,7 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 .badge.new{background:#E7F4F0;color:#0B5C4C}
 @media print{
  body{background:#fff}
- header.top,nav.side,.bar,.hero,footer.ft,.why,.chips,.inputs,.no-print{display:none!important}
+ header.top,nav.side,.bar,.hero,footer.ft,.why,.chips,.inputs,.no-print,#khnav,.khsheet,.sa-btn,.sa-panel{display:none!important}
  .shell{display:block}
  .pane{border:none;box-shadow:none;padding:0}
  .pane .outputs{display:block}
@@ -984,7 +984,7 @@ tool({id:'dpmo',name:'DPMO and sigma level',icon:'DPMO',group:'st',
    :{t:`Sigma level ${f(sigma,2)} — low: ${f(dpmo,0)} defects per million opportunities. Start with the biggest source of defects.`,tone:'bad'};
   return {verdict,
    kpis:[{l:'DPU (defects/unit)',v:f(dpu,4)},{l:'DPO',v:f(dpo,6)},{l:'DPMO',v:f(dpmo,0),tone:'info'},{l:'DPPM (defective units)',v:f(d/u*1e6,0)},{l:'Expected yield',v:pct(yieldPct)},{l:'Sigma level',v:f(sigma,2),tone:sigma>=4.5?'ok':sigma>=3.5?'warn':'bad'}],
-   svg:barChart(['1σ','2σ','3σ','4σ','5σ','6σ'],[691462,308538,66807,6210,233,3.4],{h:200,rot:false,d:0}),
+   svg:barChart(['1σ','2σ','3σ','4σ','5σ','6σ'],[691462,308538,66807,6210,233,3.4],{h:200,rot:false,d:1}),
    notes:['The 1.5 sigma shift is the Six Sigma convention (it allows for long-term process drift).','Sigma level is not a substitute for cause analysis — it is a comparison measure.','DPMO is calculated on "opportunities for error"; if you add opportunities without adding defects, the number looks better — a deceptive trap.'],
    rec:[['Company',v.company||''],['Date',v.date],['Process',v.process||''],['Units',String(u)],['Defects',String(d)],['Opportunities for error',String(o)],
     ['DPU / DPO',`${f(dpu,4)} / ${f(dpo,6)}`],['DPMO',f(dpmo,0)],['Sigma level',f(sigma,2)],['Expected yield',pct(yieldPct)]]};
