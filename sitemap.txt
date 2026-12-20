@@ -150,3 +150,5 @@ https://akram-sabry.github.io/en/fssc-22000-version-6.html
 https://akram-sabry.github.io/pages.html
 https://akram-sabry.github.io/khatwa-card.html
 https://akram-sabry.github.io/en/khatwa-card.html
+https://akram-sabry.github.io/consulting-profile.html
+https://akram-sabry.github.io/en/consulting-profile.html
