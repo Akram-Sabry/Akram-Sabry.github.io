@@ -34,9 +34,9 @@ var q=location.search,f=/[?&]lite=1/.test(q)?'lite':(/[?&]full=1/.test(q)?'full'
 K.forced=f;
 var c=navigator.connection||{},m=navigator.deviceMemory,co=navigator.hardwareConcurrency,
 rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
-slow=c.saveData===true||/^(slow-2g|2g|3g)$/.test(c.effectiveType||''),
-lite=f?f==='lite':(slow||rm);
-K.lite=lite;K.weak=!!(slow||(m&&m<=4)||(co&&co<=4));if(lite)d.classList.add('lite');if(!lite){var h=document.head,L=['/assets/3d/vendor/three.module.min.js','/assets/3d/scene.js','/assets/3d/vendor/addons/geometries/RoundedBoxGeometry.js','/assets/3d/vendor/addons/lights/RectAreaLightUniformsLib.js','/assets/3d/vendor/addons/postprocessing/EffectComposer.js','/assets/3d/vendor/addons/postprocessing/MaskPass.js','/assets/3d/vendor/addons/postprocessing/OutputPass.js','/assets/3d/vendor/addons/postprocessing/Pass.js','/assets/3d/vendor/addons/postprocessing/RenderPass.js','/assets/3d/vendor/addons/postprocessing/ShaderPass.js','/assets/3d/vendor/addons/postprocessing/UnrealBloomPass.js','/assets/3d/vendor/addons/shaders/CopyShader.js','/assets/3d/vendor/addons/shaders/LuminosityHighPassShader.js','/assets/3d/vendor/addons/shaders/OutputShader.js'];for(var i=0;i<L.length;i++){var l=document.createElement('link');l.rel='modulepreload';l.href=L[i];h.appendChild(l);}}}catch(e){}})();
+slow=c.saveData===true||/^(slow-2g|2g)$/.test(c.effectiveType||''),
+lite=f?f==='lite':slow;
+K.lite=lite;K.still=!!rm;K.weak=!!(slow||(m&&m<=4)||(co&&co<=4));if(lite)d.classList.add('lite');if(!lite){var h=document.head,L=['/assets/3d/vendor/three.module.min.js','/assets/3d/scene.js','/assets/3d/vendor/addons/geometries/RoundedBoxGeometry.js','/assets/3d/vendor/addons/lights/RectAreaLightUniformsLib.js','/assets/3d/vendor/addons/postprocessing/EffectComposer.js','/assets/3d/vendor/addons/postprocessing/MaskPass.js','/assets/3d/vendor/addons/postprocessing/OutputPass.js','/assets/3d/vendor/addons/postprocessing/Pass.js','/assets/3d/vendor/addons/postprocessing/RenderPass.js','/assets/3d/vendor/addons/postprocessing/ShaderPass.js','/assets/3d/vendor/addons/postprocessing/UnrealBloomPass.js','/assets/3d/vendor/addons/shaders/CopyShader.js','/assets/3d/vendor/addons/shaders/LuminosityHighPassShader.js','/assets/3d/vendor/addons/shaders/OutputShader.js'];for(var i=0;i<L.length;i++){var l=document.createElement('link');l.rel='modulepreload';l.href=L[i];h.appendChild(l);}}}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,8 @@ K.lite=lite;K.weak=!!(slow||(m&&m<=4)||(co&&co<=4));if(lite)d.classList.add('lit
     overflow-x:hidden;
   }
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  #heroPoster{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#070809}
+  #heroPoster img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
   #veil{
     position:fixed;inset:0;z-index:1;pointer-events:none;
     background:radial-gradient(120% 90% at 70% 40%,rgba(7,8,9,0) 0%,rgba(7,8,9,.55) 55%,rgba(7,8,9,.92) 100%);
@@ -290,6 +292,7 @@ footer{color:rgba(244,241,234,.66)}
 <link rel="stylesheet" href="/assets/site-nav.css">
 </head>
 <body>
+<div id="heroPoster" aria-hidden="true"><img src="/assets/3d/hero-poster.webp" alt="" width="1600" height="738" fetchpriority="high" decoding="async"></div>
 <canvas id="gl"></canvas>
 <div id="veil"></div>
 <div id="scrim"></div>

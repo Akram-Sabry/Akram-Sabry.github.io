@@ -998,7 +998,7 @@ function buildMarksRow() {
   });
 }
 const FREEZE = parseFloat(new URLSearchParams(location.search).get('freeze') || '0');
-const STILL = new URLSearchParams(location.search).has('still');
+const STILL = new URLSearchParams(location.search).has('still') || !!(window.__KHATWA && window.__KHATWA.still);
 const T0 = performance.now();
 if (STILL) {                     // deterministic frame for review stills
   const hold = [P_READ, P_READ + 3.2, P_READ + 6.2, P_READ + 9.2];
