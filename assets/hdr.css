@@ -1,0 +1,35 @@
+/* shared site header (the design used on the home and marketing pages), prefixed so it
+   cannot collide with a page's own header rules */
+.khhdr{position:sticky;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:12px clamp(18px,4vw,54px);color:#f4f1ea;background:linear-gradient(to bottom,#0a0f12,#0d1518);
+  border-bottom:1px solid rgba(244,241,234,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-family:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif}
+.khhdr .khbrand{font-size:15px;font-weight:700;white-space:nowrap;color:#f8faf9;text-decoration:none}
+.khhdr .khbrand span{color:#c99a45}
+.khhdr nav{display:flex;align-items:center;gap:clamp(10px,1.4vw,21px);font-size:clamp(12.6px,1.06vw,14.3px);font-weight:600;color:#f4f1ea}
+.khhdr nav a{color:inherit;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.khhdr nav a:hover{border-bottom-color:rgba(244,241,234,.55)}
+.khhdr nav a.on,.khhdr nav a[aria-current="page"]{border-bottom-color:#f4f1ea}
+.khhdr .khdrop{position:relative}
+.khhdr .khdrop>a{display:inline-flex;align-items:center;gap:7px}
+.khhdr .khdrop .car{width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);opacity:.8}
+.khhdr .khpanel{position:absolute;top:calc(100% + 13px);inset-inline-start:-16px;min-width:272px;padding:7px;border-radius:14px;
+  background:rgba(8,11,13,.97);border:1px solid rgba(244,241,234,.17);box-shadow:0 26px 60px rgba(0,0,0,.6);display:none;text-align:start}
+.khhdr .khdrop:hover .khpanel,.khdr .khdrop.open .khpanel{display:block}
+.khhdr .khpanel a{display:block;padding:11px 13px;border-radius:9px;font-size:14px;font-weight:600;border-bottom:0}
+.khhdr .khpanel a:hover{background:rgba(244,241,234,.09)}
+.khhdr .khend{display:flex;align-items:center;gap:12px}
+.khhdr .khdot{display:inline-flex;align-items:center;border:1px solid rgba(244,241,234,.36);border-radius:999px;overflow:hidden;font-size:12.5px;font-weight:700;letter-spacing:.06em;font-family:Arial,sans-serif;direction:ltr}
+.khhdr .khdot a{all:unset;cursor:pointer;padding:8px 12px;color:rgba(244,241,234,.78);display:inline-block}
+.khhdr .khdot a.on,.khhdr .khdot a[aria-current]{background:#f4f1ea;color:#0b0f11}
+.khhdr .khdot a[aria-disabled="true"]{opacity:.45;cursor:default;pointer-events:none}
+.khhdr .khburger{all:unset;display:none;cursor:pointer;width:42px;height:42px;border:1px solid rgba(244,241,234,.36);border-radius:50%;position:relative}
+.khhdr .khburger i{position:absolute;left:12px;right:12px;height:2px;background:#f4f1ea;border-radius:2px}
+.khhdr .khburger i:nth-child(1){top:15px}.khhdr .khburger i:nth-child(2){top:20px}.khhdr .khburger i:nth-child(3){top:25px}
+.khsheet{display:none}
+@media (max-width:860px){
+  .khhdr nav{display:none}
+  .khhdr .khburger{display:block}
+  .khsheet.open{display:block;position:fixed;top:67px;left:0;right:0;bottom:0;z-index:59;overflow-y:auto;background:#080b0d;padding:4px 20px calc(26px + env(safe-area-inset-bottom,0px));color:#f4f1ea}
+  .khsheet a{display:block;padding:12px 0;color:#f4f1ea;font-size:16.5px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(244,241,234,.12)}
+}
