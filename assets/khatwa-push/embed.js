@@ -50,7 +50,7 @@
     check();
   }
   var st = document.createElement('style');
-  st.textContent = '.playbar{bottom:calc(12px + var(--khbar-h,0px)) !important}';
+  st.textContent = '.playbar,.sa-btn,.sa-teaser{margin-bottom:var(--khbar-h,0px) !important}';
   document.head.appendChild(st);
   var k = document.createElement('script'); k.src = ONLY_KC; k.dataset.api = s.dataset.api; k.dataset.key = s.dataset.key; k.dataset.sw = s.dataset.sw || '/khatwa-sw.js';
   k.onload = function () { setTimeout(mount, 2500); }; document.head.appendChild(k);
