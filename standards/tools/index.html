@@ -169,7 +169,7 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=v=>{if(v===''||v==null)return NaN;const x=parseFloat(String(v).replace(/[,٫\s]/g,'').replace(/[^\d.eE+-]/g,''));return isFinite(x)?x:NaN;};
-const f=(x,d=2)=>{if(!isFinite(x))return '—';if(Math.abs(x)>=1e6)return Math.round(x).toLocaleString('en-US');const s=x.toFixed(d);return s.replace(/\.?0+$/,m=>m.includes('.')?'':m);};
+const f=(x,d=2)=>{if(!isFinite(x))return '—';if(Math.abs(x)>=1e6)return Math.round(x).toLocaleString('en-US');if(Math.abs(x)>=1e4)return x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d});const s=x.toFixed(d);return s.replace(/\.?0+$/,m=>m.includes('.')?'':m);};
 const pct=(x,d=1)=>isFinite(x)?f(x*100,d)+'%':'—';
 const sum=a=>a.reduce((s,x)=>s+x,0);
 const mean=a=>a.length?sum(a)/a.length:NaN;
@@ -212,8 +212,10 @@ function svgWrap(w,h,inner){return `<svg class="ch" viewBox="0 0 ${w} ${h}" widt
 function niceScale(min,max,n=5){if(min===max){min-=1;max+=1;}const span=max-min;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const norm=step0/mag;const step=(norm<=1?1:norm<=2?2:norm<=5?5:10)*mag;const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;return{lo,hi,step,ticks:Math.round((hi-lo)/step)};}
 function axes(w,h,pad,xmin,xmax,ymin,ymax,ylab,xlab){
  if(ylab)pad.t=Math.max(pad.t,24);
- const sc=niceScale(ymin,ymax),X=x=>pad.l+(x-xmin)/((xmax-xmin)||1)*(w-pad.l-pad.r),Y=y=>h-pad.b-(y-sc.lo)/((sc.hi-sc.lo)||1)*(h-pad.t-pad.b);
- let g='';for(let i=0;i<=sc.ticks;i++){const yv=sc.lo+i*sc.step,yy=Y(yv);g+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="${C.grid}"/><text x="${pad.l-6}" y="${yy+4}" font-size="10" fill="${C.ink}" text-anchor="end">${f(yv,Math.abs(sc.step)<1?2:0)}</text>`;}
+ const sc=niceScale(ymin,ymax);const tlab=[];for(let i=0;i<=sc.ticks;i++)tlab.push(f(sc.lo+i*sc.step,Math.abs(sc.step)<1?2:0));
+ pad.l=Math.max(pad.l,12+Math.max(...tlab.map(s=>String(s).length))*6);
+ const X=x=>pad.l+(x-xmin)/((xmax-xmin)||1)*(w-pad.l-pad.r),Y=y=>h-pad.b-(y-sc.lo)/((sc.hi-sc.lo)||1)*(h-pad.t-pad.b);
+ let g='';for(let i=0;i<=sc.ticks;i++){const yv=sc.lo+i*sc.step,yy=Y(yv);g+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="${C.grid}"/><text x="${pad.l-6}" y="${yy+4}" font-size="10" fill="${C.ink}" text-anchor="end">${tlab[i]}</text>`;}
  if(ylab)g+=`<text x="${pad.l-6}" y="${pad.t-6}" font-size="10" fill="${C.info}" text-anchor="start">${esc(ylab)}</text>`;
  if(xlab)g+=`<text x="${w-pad.r}" y="${h-4}" font-size="10" fill="${C.info}" text-anchor="end">${esc(xlab)}</text>`;
  return{X,Y,sc,g};
