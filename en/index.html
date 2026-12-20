@@ -246,18 +246,8 @@ K.lite=lite;K.still=!!rm;K.weak=!!(slow||(m&&m<=4)||(co&&co<=4));if(lite)d.class
   }
   .topveil{position:fixed;top:0;left:0;right:0;height:170px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(7,8,9,.52) 0%,rgba(7,8,9,.26) 52%,rgba(7,8,9,0) 100%)}
   header{z-index:4}
-  .marksband{display:none;position:relative;z-index:2;padding:0 clamp(18px,4vw,54px) calc(30px + env(safe-area-inset-bottom,0px))}
-  .marksrow{
-    display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,34px);
-    border-top:1px solid var(--hair);padding-top:clamp(14px,2.4vh,22px);min-height:72px;
-  }
-  .marksrow .mk{display:block;height:clamp(20px,3.3vh,32px);flex:0 0 auto}
-  .marksrow .mk img{display:block;height:100%;width:auto}
   
   @media (max-width:860px){
-    .marksband{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-    .marksrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;justify-items:center;min-height:0;padding-top:16px}
-    .marksrow .mk{height:20px}
   }
   @media (prefers-reduced-motion:reduce){#veil{transition:none}}
 /* readability + footer links: WCAG AA on the dark lower block */
@@ -356,10 +346,6 @@ footer{color:rgba(244,241,234,.66)}
       </div>
     </div>
   </div>
-
-  <section class="marksband" aria-label="Selected work samples">
-    <div class="marksrow" id="marksRow"></div>
-  </section>
   <section class="kh-proofband"><p class="proof"><span><b>4</b> plants through the NFSA white list and inspection · <b>2</b> BRC · <b>2</b> FSSC 22000 · <b>3</b> Rainforest Alliance · <b>2</b> Halal</span><span><b>5+</b> years' experience · BRCGS Issue 9 and ISO 9001:2015 Lead Auditor · Highfield L4 HACCP</span></p></section>
 
 
