@@ -25,22 +25,33 @@
       x.style.cssText = 'border:0;border-radius:9px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer;background:' + bg + ';color:' + fg;
       x.onclick = fn; row.appendChild(x); return x;
     }
-    function done() { localStorage.setItem('kc_seen', '1'); b.remove(); }
+    function done() { localStorage.setItem('kc_seen', '1'); b.remove(); room(0); }
     if (st === 'need-install') btn(T.c, '#c99a45', '#fff', function () { done(); location.href = CARD; });
     else btn(T.y, '#c99a45', '#fff', function () { kc.subscribe().then(done, done); });
     btn(T.n, '#2c2c2c', '#f5f0e6', done);
     var x = btn('×', 'transparent', '#bdb6a8', done);
     x.setAttribute('aria-label', T.x); x.style.fontSize = '18px'; x.style.padding = '2px 8px';
     var shown = false;
+    /* a fixed bar at the bottom must make room for everything else that sits there:
+       the page gets bottom padding, and any other fixed element pinned to the bottom
+       (the standards playbar, the site-assistant launcher) is lifted by the bar's height */
+    function room(h) {
+      document.documentElement.style.setProperty('--khbar-h', h + 'px');
+      document.body.style.paddingBottom = h ? h + 'px' : '';
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }
     function show() {
       if (shown) return; shown = true;
       document.body.appendChild(b);
-      requestAnimationFrame(function () { b.style.transform = 'translateY(0)'; });
+      requestAnimationFrame(function () { b.style.transform = 'translateY(0)'; room(b.offsetHeight || 52); });
     }
     function check() { if (window.scrollY > Math.max(600, window.innerHeight * 0.9)) show(); }
     window.addEventListener('scroll', check, { passive: true });
     check();
   }
+  var st = document.createElement('style');
+  st.textContent = '.playbar{bottom:calc(12px + var(--khbar-h,0px)) !important}';
+  document.head.appendChild(st);
   var k = document.createElement('script'); k.src = ONLY_KC; k.dataset.api = s.dataset.api; k.dataset.key = s.dataset.key; k.dataset.sw = s.dataset.sw || '/khatwa-sw.js';
   k.onload = function () { setTimeout(mount, 2500); }; document.head.appendChild(k);
 })();
