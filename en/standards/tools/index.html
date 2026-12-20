@@ -271,6 +271,25 @@ const GROUPS={fs:'Food safety and problem solving',st:'Statistics and monitoring
 const DB={key:'qt_v1_en',data:{records:[],drafts:{}}};
 function loadDB(){try{const s=localStorage.getItem(DB.key);if(s)DB.data=Object.assign(DB.data,JSON.parse(s));}catch(e){}}
 function saveDB(){try{localStorage.setItem(DB.key,JSON.stringify(DB.data));}catch(e){}}
+/* One-time migration: before the English tools kept their own storage, they shared the Arabic
+   tools' key (qt_v1). Records saved from this English page live there under English tool names.
+   Copy those across once, read-only on the shared key, so nothing in the Arabic list changes. */
+function migrateSharedRecords(){
+ try{
+  if(DB.data.migratedV1)return;
+  const names=new Set(TOOLS.map(t=>t.name));
+  let add=[];
+  const raw=localStorage.getItem('qt_v1');
+  if(raw){
+   const old=JSON.parse(raw);const recs=(old&&old.records)||[];
+   const have=new Set((DB.data.records||[]).map(r=>r.id));
+   add=recs.filter(r=>r&&r.name&&names.has(r.name)&&!have.has(r.id));
+  }
+  if(add.length)DB.data.records=(DB.data.records||[]).concat(add);
+  DB.data.migratedV1=true;
+  saveDB();
+ }catch(e){}
+}
 function nextRef(t){const d=todayISO().replace(/-/g,'');const n=DB.data.records.filter(r=>r.tool===t.id).length+1;return `QT-${t.id.toUpperCase().slice(0,6)}-${d}-${String(n).padStart(2,'0')}`;}
 
 /* ---------- rendering ---------- */
@@ -380,6 +399,7 @@ function route(){
 window.addEventListener('hashchange',route);
 document.addEventListener('DOMContentLoaded',()=>{
  loadDB();
+ migrateSharedRecords();
  $('#navq')&&($('#navq').addEventListener('input',buildNav));
  route();
 });
