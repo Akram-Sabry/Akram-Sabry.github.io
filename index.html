@@ -141,6 +141,13 @@ K.lite=lite;K.still=!!rm;K.weak=!!(slow||(m&&m<=4)||(co&&co<=4));if(lite)d.class
     padding:0 clamp(18px,4vw,54px) calc(clamp(22px,4vh,42px) + env(safe-area-inset-bottom,0px));
   }
   .hero-copy{max-width:min(760px,100%);position:relative}
+  @media (min-width:861px){
+    /* a soft scrim behind the hero copy so the headline keeps its contrast over the bright
+       client plates and the lit end of the hall */
+    .hero-copy::before{content:"";position:absolute;inset:-8% 0 -6% 0;z-index:-1;pointer-events:none;
+      background:radial-gradient(130% 112% at 30% 58%,rgba(7,8,9,.7) 0%,rgba(7,8,9,.4) 48%,rgba(7,8,9,0) 76%);
+      -webkit-filter:blur(9px);filter:blur(9px)}
+  }
   .copy{min-width:0}
   .portrait{
     position:static;width:clamp(88px,6.6vw,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;

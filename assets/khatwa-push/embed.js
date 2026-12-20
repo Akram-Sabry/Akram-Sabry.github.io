@@ -37,6 +37,11 @@
        (the standards playbar, the site-assistant launcher) is lifted by the bar's height */
     function room(h) {
       document.documentElement.style.setProperty('--khbar-h', h + 'px');
+      /* when the page has its own bar pinned to the bottom (the standards playbar),
+         the assistant launcher has to clear that bar too, not just this one */
+      var pb = document.querySelector('.playbar');
+      var extra = pb ? Math.round(pb.getBoundingClientRect().height) + 10 : 0;
+      document.documentElement.style.setProperty('--khbar-lift', h ? (h + extra) + 'px' : '');
       document.body.style.paddingBottom = h ? h + 'px' : '';
       try { window.dispatchEvent(new Event('resize')); } catch (e) {}
     }
@@ -50,7 +55,8 @@
     check();
   }
   var st = document.createElement('style');
-  st.textContent = '.playbar,.sa-btn,.sa-teaser{margin-bottom:var(--khbar-h,0px) !important}';
+  st.textContent = '.playbar{margin-bottom:var(--khbar-h,0px) !important}' +
+    '.sa-btn,.sa-teaser{margin-bottom:var(--khbar-lift,var(--khbar-h,0px)) !important}';
   document.head.appendChild(st);
   var k = document.createElement('script'); k.src = ONLY_KC; k.dataset.api = s.dataset.api; k.dataset.key = s.dataset.key; k.dataset.sw = s.dataset.sw || '/khatwa-sw.js';
   k.onload = function () { setTimeout(mount, 2500); }; document.head.appendChild(k);
