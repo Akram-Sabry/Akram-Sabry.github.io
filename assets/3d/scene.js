@@ -325,6 +325,7 @@ const MARKS = [
   { c:2, r:2, nw:172, nh:215, a:0.8000 },
   { c:3, r:2, nw:215, nh:163, a:1.3190 },
   { c:4, r:2, nw:215, nh:80, a:2.6875 },
+  { c:5, r:2, nw:216, nh:216, a:1.0000 }
 ];
 const ACOLS = 6, AROWS = 3, ACELL = 256;
 const BELT_TOP = BELT_Y + 0.03;
