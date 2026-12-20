@@ -172,6 +172,7 @@ const rng=a=>a.length?Math.max(...a)-Math.min(...a):NaN;
 const parseNums=txt=>String(txt||'').split(/[\s,;\t]+/).map(x=>N(x)).filter(x=>isFinite(x));
 const parseRows=txt=>String(txt||'').trim().split(/\n+/).map(l=>l.split(/[\s,;\t]+/).map(x=>N(x)).filter(x=>isFinite(x))).filter(r=>r.length);
 const uniq=a=>Array.from(new Set(a));
+const vaYes=s=>{const x=String(s==null?'':s).trim();if(/غير|non-?value|^لا$|^0$|^no$|^n$|^false$/i.test(x))return false;return /مضاف|value[\s-]?added|^نعم$|^1$|^yes$|^y$|^true$/i.test(x)||N(x)>0;};const money=x=>isFinite(x)?Math.round(x).toLocaleString('en-US'):'—';
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const arDate=s=>{if(!s)return todayISO();return s;};
 
@@ -196,7 +197,7 @@ function normInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;const a=[-3
 function poissonCDF(k,lam){if(lam<=0)return k>=0?1:0;let p=Math.exp(-lam),c=p;for(let i=1;i<=k;i++){p*=lam/i;c+=p;}return Math.min(1,c);}
 function binomCDF(k,n,p){if(p<=0)return 1;if(p>=1)return k>=n?1:0;let c=0;for(let i=0;i<=Math.min(k,n);i++){c+=Math.exp(gammaln(n+1)-gammaln(i+1)-gammaln(n-i+1)+i*Math.log(p)+(n-i)*Math.log(1-p));}return Math.min(1,c);}
 /* sigma level from DPMO */
-function sigmaLevel(dpmo){const p=Math.max(Math.min(dpmo/1e6,0.9999999),1e-12);return 0.5+Math.abs(normInv(p))-1.5;}
+function sigmaLevel(dpmo){const p=Math.max(Math.min(dpmo/1e6,0.9999999),1e-12);return normInv(1-p)+1.5;}
 
 /* ---------- charts (SVG) ---------- */
 const C={navy:'#0E2A47',gold:'#B8901F',gold2:'#D9B24C',bad:'#B42318',ok:'#0E7C66',info:'#1F6F8B',grid:'#E6DCC6',ink:'#1B2430'};
@@ -267,7 +268,7 @@ function clauseChips(cl){return `<div class="chips">${(cl||[]).map(c=>{const p=(
 const TOOLS=[];const BYID={};
 function tool(o){TOOLS.push(o);BYID[o.id]=o;}
 const GROUPS={fs:'Food safety and problem solving',st:'Statistics and monitoring',op:'Operations and cost',pl:'Process planning and organisation'};
-const DB={key:'qt_v1',data:{records:[],drafts:{}}};
+const DB={key:'qt_v1_en',data:{records:[],drafts:{}}};
 function loadDB(){try{const s=localStorage.getItem(DB.key);if(s)DB.data=Object.assign(DB.data,JSON.parse(s));}catch(e){}}
 function saveDB(){try{localStorage.setItem(DB.key,JSON.stringify(DB.data));}catch(e){}}
 function nextRef(t){const d=todayISO().replace(/-/g,'');const n=DB.data.records.filter(r=>r.tool===t.id).length+1;return `QT-${t.id.toUpperCase().slice(0,6)}-${d}-${String(n).padStart(2,'0')}`;}
@@ -400,7 +401,7 @@ function Rep(key,cols,initial){
  };
  S.bind=function(root,redraw){
   root.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.i!=null){S.rows[+el.dataset.i][el.dataset.c]=el.value;if(S.onChange)S.onChange(false);}});
-  root.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.i!=null){S.rows[+el.dataset.i][el.dataset.c]=el.value;if(S.onChange)S.onChange(el.tagName==='SELECT');}});
+  root.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.i!=null){S.rows[+el.dataset.i][el.dataset.c]=el.value;if(S.onChange)S.onChange(false);}});
   root.addEventListener('click',e=>{
    if(e.target.dataset&&e.target.dataset.del!=null){S.rows.splice(+e.target.dataset.del,1);if(S.onChange)S.onChange(true);}
    else if(e.target.dataset&&e.target.dataset.add!=null){S.rows.push(S.blank());if(S.onChange)S.onChange(true);}
@@ -421,10 +422,11 @@ function renderOut(host,r){
 }
 function customShell(host,opts){
  // opts: {editor:html, bind:(root,redraw)=>void, compute:()=>result, legend}
- host.innerHTML=`<fieldset class="inputs"><legend>${esc(opts.legend||'Data')}</legend><div id="ed">${opts.editor}</div></fieldset><div id="res"></div>`;
- const res=host.querySelector('#res');
+ host.innerHTML=`<div class="cshell"><fieldset class="inputs"><legend>${esc(opts.legend||'Data')}</legend><div id="ed">${opts.editor}</div></fieldset><div id="res"></div></div>`;
+ const shell=host.firstElementChild;
+ const res=shell.querySelector('#res');
  const redraw=()=>{let r;try{r=opts.compute();}catch(e){res.innerHTML=`<div class="verdict bad">${esc(e.message)}</div>`;return;}renderOut(res,r);};
- opts.bind(host,redraw);redraw();
+ opts.bind(shell,redraw);redraw();
 }
 
 /* ============ 1) CAPA record ============ */
@@ -468,17 +470,18 @@ tool({id:'capa',name:'CAPA record',icon:'CAPA',group:'fs',
    if(acts.length&&done<acts.length)gaps.push('Some actions are still open');
    if(V.eff!=='Effective')gaps.push('Effectiveness has not been proven yet');
    const ready=gaps.length===0;
+   const autoRef=(V.ref&&String(V.ref).trim())?String(V.ref).trim():nextRef(t);
    const verdict=ready?{t:'The record is ready to close: the root cause is documented, the actions have an owner and a due date, and effectiveness is verified.',tone:'ok'}
      :{t:'Not ready to close — missing: '+gaps.join(' · '),tone:gaps.length>2?'bad':'warn'};
    return {verdict,
     kpis:[{l:'Actions recorded',v:acts.length},{l:'Closed',v:done,tone:acts.length&&done===acts.length?'ok':'warn'},{l:'Closure time',v:isFinite(days)?days+' day':'—',tone:isFinite(days)&&days<=30?'ok':''},{l:'Effectiveness',v:V.eff,tone:V.eff==='Effective'?'ok':'warn'}],
     table:{title:'Actions',head:['Action','Type','Owner','Due date','Status'],rows:acts.map(r=>[r.act,r.type,r.owner||'—',r.due||'—',r.st])},
     notes:['The auditor asks: who found it? What did you do immediately? What is the real cause? Who owns each action and by when? And how did you prove it will not recur?','If the root cause is "operator error", the real cause has not been found yet — look at training or a gap in the way the work is set up.'],
-    rec:[['Company / site',[V.company,V.site].filter(Boolean).join(' — ')],['Record number',V.ref||'(none)'],['Date',V.date],['Source',V.source],['Product / lot',[V.product,V.lot].filter(Boolean).join(' / ')],['Nonconformity description',V.desc||''],['Immediate action',V.contain||''],['Analysis method',V.method],['Root cause',V.root||''],['Actions',acts.map((r,i)=>`${i+1}) ${r.act} — ${r.owner||'no owner'} — ${r.due||'no due date'} — ${r.st}`).join('\n')],['Effectiveness verification',(V.verify||'')+' — '+(V.eff||'')],['Close date',V.close||'—'],['Verified by',V.verifier||'—'],['Prepared by',V.prepared||'—']]};
+    rec:[['Company / site',[V.company,V.site].filter(Boolean).join(' — ')],['Record number',autoRef],['Date',V.date],['Source',V.source],['Product / lot',[V.product,V.lot].filter(Boolean).join(' / ')],['Nonconformity description',V.desc||''],['Immediate action',V.contain||''],['Analysis method',V.method],['Root cause',V.root||''],['Actions',acts.map((r,i)=>`${i+1}) ${r.act} — ${r.owner||'no owner'} — ${r.due||'no due date'} — ${r.st}`).join('\n')],['Effectiveness verification',(V.verify||'')+' — '+(V.eff||'')],['Close date',V.close||'—'],['Verified by',V.verifier||'—'],['Prepared by',V.prepared||'—']]};
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['capa']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();
+   rep.onChange=(render)=>{if(render)paint();else redraw();};
    rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Nonconformity and action data',editor:ed(),bind,compute:calc});}
@@ -540,7 +543,7 @@ tool({id:'haccp',name:'HACCP hazard analysis table',icon:'HACCP',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['haccp']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Plan and analysis data',editor:ed(),bind,compute:calc});}
   paint();
@@ -569,7 +572,7 @@ tool({id:'d8',name:'8D report',icon:'8D',group:'fs',
   defaults(V,F);
   const rep=Rep('d8_rows',[{k:'k',l:'Step',t:'sel',opts:['D1 Team','D2 Problem description','D3 Interim containment','D4 Root cause','D5 Actions','D6 Implementation','D7 Prevention','D8 Closure'],w:'1fr'},
    {k:'txt',l:'Content',t:'ta',w:'4fr',ph:'Write here…'},{k:'st',l:'Status',t:'sel',opts:['Open','In progress','Done'],w:'.8fr'}],
-   [{k:'D1 Team',txt:'',st:'In progress'},{k:'D2 Problem description',txt:'',st:'In progress'},{k:'D3 Interim containment',txt:'',st:'In progress'},{k:'D4 Root cause',txt:'',st:'Open'},{k:'D5 Actions',txt:'',st:'Open'},{k:'D6 Implementation',txt:'',st:'Open'},{k:'D7 Prevention',txt:'',st:'Open'},{k:'D8 Closure',txt:'',st:'Open'}].map(r=>({k:r.k,txt:r.txt,st:r.st})));
+   [{k:'D1 Team',txt:'Ahmed (lead) · Sara (quality) · Mohamed (production) · Hoda (stores)',st:'Done'},{k:'D2 Problem description',txt:'Customer complaint: off taste in lot 2026-11-18 — 12 packs out of 2400 in the receiver sample',st:'Done'},{k:'D3 Interim containment',txt:'Held the rest of the lot in the warehouse, stopped shipping and informed the customer',st:'Done'},{k:'D4 Root cause',txt:'Mixing temperature was set to 62°C instead of 68°C — the machine setting reset after maintenance and nobody checked it',st:'Done'},{k:'D5 Actions',txt:'Re-set the mixing parameters, lock the setting with a password, and train operators to verify before start-up',st:'In progress'},{k:'D6 Implementation',txt:'Implemented 2026-11-22 — setting updated and 6 operators trained',st:'In progress'},{k:'D7 Prevention',txt:'Added a mixing-temperature check to the start-up record and linked it to the HACCP plan',st:'Open'},{k:'D8 Closure',txt:'Verified over 3 consecutive lots with no repeat — closed 2026-12-02 and the team recognised',st:'Open'}].map(r=>({k:r.k,txt:r.txt,st:r.st})));
   function ed(){return `<div class="fields">${F.map(fd=>fieldHTML(fd,V[fd.k])).join('')}</div><div class="note">The eight steps:</div>${rep.html()}`;}
   function calc(){
    const rows=rep.rows;
@@ -586,7 +589,7 @@ tool({id:'d8',name:'8D report',icon:'8D',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['d8']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Report data',editor:ed(),bind,compute:calc});}
   paint();
@@ -614,6 +617,7 @@ tool({id:'aql',name:'Sample inspection record',icon:'AQL',group:'fs',
   const ac=Math.floor(N(v.ac));if(!(ac>=0))throw new Error('Enter the acceptance number Ac from your own copy of the standard');
   const rej=Math.floor(N(v.rej));if(!(rej>ac))throw new Error('The rejection number Re must be greater than the acceptance number Ac');
   const found=Math.max(0,Math.floor(N(v.found)||0));
+  if(found>n)throw new Error('Defectives found ('+found+') is greater than the sample size ('+n+') — check the numbers');
   const full=lot>0&&n>=lot;
   const ok=!full&&found<=ac;
   const over=found>=rej;
@@ -646,8 +650,10 @@ tool({id:'pareto',name:'Pareto analysis',icon:'PAR',group:'fs',
   {k:'data',l:'Data: one line per cause',t:'textarea',def:'Late delivery = 34\nTaste problem = 21\nWeight out of spec = 12\nDamaged pack = 8\nWrong label = 5\nOther = 4',h:'Format: cause = count (or cause , count) — one line per cause'},
   {k:'cut',l:'Vital few threshold %',t:'num',def:'80',step:'1'}],
  compute(v){
-  const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split(/\s*[=,:؛]\s*/);return {name:m[0]||'—',val:Math.max(0,N(m[1])||0)};}).filter(r=>r.val>0);
-  if(rows.length<2)throw new Error('Enter at least two lines in the form: cause = count');
+  const parsed=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split(/\s*[=,:؛]\s*/);return {name:m[0]||'—',val:Math.max(0,N(m[1])||0)};});
+  if(parsed.length<2)throw new Error('Enter at least two lines in the form: cause = count');
+  const rows=parsed.filter(r=>r.val>0);
+  if(!rows.length)throw new Error('There are no counts above zero — enter a count for each cause');
   rows.sort((a,b)=>b.val-a.val);
   const tot=sum(rows.map(r=>r.val));let c=0;const cum=rows.map(r=>{c+=r.val;return c/tot*100;});
   const cut=N(v.cut)||80;const vital=rows.filter((r,i)=>cum[i]<=cut||i===0);
@@ -720,7 +726,7 @@ tool({id:'fishbone',name:'Fishbone diagram',icon:'FSH',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['fishbone']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Problem and causes',editor:ed(),bind,compute:calc});}
   paint();
@@ -763,7 +769,7 @@ tool({id:'whys',name:'5 Whys analysis',icon:'5W',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['whys']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Problem and chain',editor:ed(),bind,compute:calc});}
   paint();
@@ -827,7 +833,7 @@ tool({id:'five_s',name:'5S and GMP walk',icon:'5S',group:'fs',
   }
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['five_s']=V;saveDB();redraw();}});
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Walk data',editor:ed(),bind,compute:calc});}
   paint();
@@ -880,7 +886,8 @@ tool({id:'spc',name:'Control charts and capability',icon:'SPC',group:'st',
    :cpk>=1.33?{t:`The process is stable and capable (Cpk=${f(cpk)} ≥ 1.33). You can rely on it for release.`,tone:'ok'}
    :cpk>=1?{t:`Stable but capability is marginal (Cpk=${f(cpk)}). Reduce the spread or review the specification before scaling up.`,tone:'warn'}
    :{t:`Stable but not capable (Cpk=${f(cpk)} < 1). Product falls outside the specification at a high expected rate.`,tone:'bad'};
-  const expDefect=isFinite(cpk)?(normCDF(-3*cpk))*1e6:NaN;
+  const zU=(isFinite(usl)&&sigma>0)?(usl-cl)/sigma:Infinity,zL=(isFinite(lsl)&&sigma>0)?(cl-lsl)/sigma:-Infinity;
+  const expDefect=sigma>0?((isFinite(zU)?1-normCDF(zU):0)+(isFinite(zL)?normCDF(-zL):0))*1e6:NaN;
   return {verdict,
    kpis:[{l:'Points',v:all.length},{l:`Mean (${label})`,v:f(cl,3)},{l:'UCL',v:f(ucl,3),tone:'info'},{l:'LCL',v:f(lcl,3),tone:'info'},
     {l:'Cp',v:f(cp),tone:cp>=1.33?'ok':cp>=1?'warn':'bad'},{l:'Cpk',v:f(cpk),tone:cpk>=1.33?'ok':cpk>=1?'warn':'bad'},{l:'Pp',v:f(pp)},{l:'Ppk',v:f(ppk)},
@@ -1081,16 +1088,17 @@ tool({id:'grr',name:'Gage R&R',icon:'GRR',group:'st',
   const PV=Rp/(D2[Math.min(p,10)]||2.059);
   const TV=Math.sqrt(GRR*GRR+PV*PV);
   const pEV=100*EV/TV,pAV=100*AV/TV,pGRR=100*GRR/TV,pPV=100*PV/TV;
-  const ndc=Math.max(1,Math.floor(1.41*PV/GRR));
-  const verdict=pGRR<10?{t:`The system is acceptable: %GRR = ${f(pGRR)}% (< 10%) — you can rely on the measurement for quality decisions.`,tone:'ok'}
+  const ndc=(GRR>0&&PV>0)?Math.max(1,Math.floor(1.41*PV/GRR)):NaN;
+  const degenerate=!(TV>0);
+  const verdict=degenerate?{t:'All measurements are identical — there is no variation at all in the data. Check that you actually entered the readings (the gauge may be rounded too coarsely).',tone:'warn'}:pGRR<10?{t:`The system is acceptable: %GRR = ${f(pGRR)}% (< 10%) — you can rely on the measurement for quality decisions.`,tone:'ok'}
    :pGRR<=30?{t:`Acceptable with conditions: %GRR = ${f(pGRR)}% (10-30%). Accept it only if the characteristic is not critical, or improve the repeatability of the measurement.`,tone:'warn'}
    :{t:`Not acceptable: %GRR = ${f(pGRR)}% (> 30%). The measurement is worse than the process — improve the gauge or the training before any SPC.`,tone:'bad'};
   return {verdict,
-   kpis:[{l:'%EV repeatability',v:f(pEV)+'%'},{l:'%AV operator reproducibility',v:f(pAV)+'%',tone:pAV>10?'warn':'ok'},{l:'%GRR',v:f(pGRR)+'%',tone:pGRR<10?'ok':pGRR<=30?'warn':'bad'},{l:'%PV part variation',v:f(pPV)+'%'},{l:'ndc',v:ndc,tone:ndc>=5?'ok':'warn'},{l:'Operators / parts',v:ops+' / '+p}],
-   table:{title:'Variance components',head:['Component','Value','Rate'],rows:[['Repeatability EV',f(EV,4),f(pEV)+'%'],['Between-operator reproducibility AV',f(AV,4),f(pAV)+'%'],['GRR',f(GRR,4),f(pGRR)+'%'],['Between-part variation PV',f(PV,4),f(pPV)+'%'],['Total variation TV',f(TV,4),'100%'],['Number of distinct categories ndc',String(ndc),'Required ≥ 5']]},
+   kpis:[{l:'%EV repeatability',v:(isFinite(pEV)?f(pEV)+'%':'—')},{l:'%AV operator reproducibility',v:(isFinite(pAV)?f(pAV)+'%':'—'),tone:pAV>10?'warn':'ok'},{l:'%GRR',v:(isFinite(pGRR)?f(pGRR)+'%':'—'),tone:pGRR<10?'ok':pGRR<=30?'warn':'bad'},{l:'%PV part variation',v:(isFinite(pPV)?f(pPV)+'%':'—')},{l:'ndc',v:isFinite(ndc)?ndc:'—',tone:isFinite(ndc)&&ndc>=5?'ok':'warn'},{l:'Operators / parts',v:ops+' / '+p}],
+   table:{title:'Variance components',head:['Component','Value','Rate'],rows:[['Repeatability EV',f(EV,4),(isFinite(pEV)?f(pEV)+'%':'—')],['Between-operator reproducibility AV',f(AV,4),(isFinite(pAV)?f(pAV)+'%':'—')],['GRR',f(GRR,4),(isFinite(pGRR)?f(pGRR)+'%':'—')],['Between-part variation PV',f(PV,4),(isFinite(pPV)?f(pPV)+'%':'—')],['Total variation TV',f(TV,4),'100%'],['Number of distinct categories ndc',isFinite(ndc)?String(ndc):'—','Required ≥ 5']]},
    notes:['%GRR < 10% acceptable · 10-30% acceptable under conditions · > 30% not acceptable (AIAG).','An ndc below 5 means the gauge cannot tell the parts apart — it cannot be used for SPC.','If AV is high on its own: the problem is the measurement method between operators → training and measurement instructions.'],
    rec:[['Company',v.company||''],['Date',v.date],['Gauge / characteristic',v.gage||''],['Number of parts',String(p)],['Number of operators',String(ops)],['Replicates',String(r)],
-    ['%EV / %AV',`${f(pEV)}% / ${f(pAV)}%`],['%GRR',f(pGRR)+'%'],['ndc',String(ndc)],['Decision',verdict.t]]};
+    ['%EV / %AV',(isFinite(pEV)?f(pEV)+'%':'—')+' / '+(isFinite(pAV)?f(pAV)+'%':'—')],['%GRR',(isFinite(pGRR)?f(pGRR)+'%':'—')],['ndc',isFinite(ndc)?String(ndc):'—'],['Decision',verdict.t]]};
  }
 });
 
@@ -1231,14 +1239,14 @@ tool({id:'copq',name:'Cost of poor quality COPQ',icon:'COPQ',group:'op',
   const fail=I+E,appr=A+0,total=fail+A+P;
   const verdict=S>0&&total/S>.08?{t:`COPQ = ${pct(total/S)} of sales — a high ratio (reference: 5-15% is common in food manufacturing, and ambitious targets are below 5%).`,tone:'bad'}
    :S>0?{t:`COPQ = ${pct(total/S)} of sales. Biggest item: ${[['internal failure',I],['external failure',E],['appraisal',A],['prevention',P]].sort((a,b)=>b[1]-a[1])[0][0]}.`,tone:total/S>.05?'warn':'ok'}
-   :{t:`Total COPQ = ${f(total,0)}. Enter sales to see the ratio.`,tone:'info'};
+   :{t:`Total COPQ = ${money(total)}. Enter sales to see the ratio.`,tone:'info'};
   const ratio=fail/(P||1);
   return {verdict,
-   kpis:[{l:'Total COPQ',v:f(total,0),tone:'info'},{l:'% of sales',v:S?pct(total/S):'—',tone:S&&total/S>.05?'bad':'ok'},{l:'Internal + external failure',v:f(fail,0),tone:'bad'},{l:'Prevention',v:f(P,0),tone:'ok'},{l:'Failure : prevention ratio',v:f(ratio,1)+' : 1',tone:ratio>1?'bad':'ok'}],
+   kpis:[{l:'Total COPQ',v:money(total),tone:'info'},{l:'% of sales',v:S?pct(total/S):'—',tone:S&&total/S>.05?'bad':'ok'},{l:'Internal + external failure',v:money(fail),tone:'bad'},{l:'Prevention',v:money(P),tone:'ok'},{l:'Failure : prevention ratio',v:f(ratio,1)+' : 1',tone:ratio>1?'bad':'ok'}],
    svg:barChart(['Internal failure','External failure','Calendar','Prevention'],[I,E,A,P],{h:230,d:0}),
-   table:{title:'Breakdown',head:['Item','Amount','Share of COPQ'],rows:[['Internal failure',f(I,0),pct(I/total)],['External failure',f(E,0),pct(E/total)],['Appraisal and inspection',f(A,0),pct(A/total)],['Prevention',f(P,0),pct(P/total)],['Total',f(total,0),'100%']]},
+   table:{title:'Breakdown',head:['Item','Amount','Share of COPQ'],rows:[['Internal failure',money(I),pct(I/total)],['External failure',money(E),pct(E/total)],['Appraisal and inspection',money(A),pct(A/total)],['Prevention',money(P),pct(P/total)],['Total',money(total),'100%']]},
    notes:['Every pound spent on prevention usually saves 3-10 pounds in failure — this ratio is the strongest card in a management meeting.','External failure (recalls/complaints) is the most damaging to reputation even when the number is smaller.','Use these numbers in the management review as a continual improvement indicator.'],
-   rec:[['Company',v.company||''],['Period',v.period||''],['Date',v.date],['Sales',f(S,0)],['Internal / external failure',`${f(I,0)} / ${f(E,0)}`],['Appraisal / prevention',`${f(A,0)} / ${f(P,0)}`],['Total COPQ',f(total,0)],['% of sales',S?pct(total/S):'—'],['Failure to prevention ratio',f(ratio,1)+' : 1']]};
+   rec:[['Company',v.company||''],['Period',v.period||''],['Date',v.date],['Sales',money(S)],['Internal / external failure',`${money(I)} / ${money(E)}`],['Appraisal / prevention',`${money(A)} / ${money(P)}`],['Total COPQ',money(total)],['% of sales',S?pct(total/S):'—'],['Failure to prevention ratio',f(ratio,1)+' : 1']]};
  }
 });
 
@@ -1252,18 +1260,18 @@ tool({id:'takt',name:'Takt time',icon:'TAKT',group:'op',
   {k:'shift',l:'Shift time (minutes)',t:'num',def:'480'},{k:'brk',l:'Breaks (minutes)',t:'num',def:'30'},
   {k:'demand',l:'Demand per shift (units)',t:'num',def:'1200'},
   {k:'ct',l:'Current cycle time (seconds/unit)',t:'num',def:'18'},
-  {k:'work',l:'Total work content (seconds)',t:'num',def:'28800',h:'The sum of the times of all steps for one operator'}],
+  {k:'work',l:'Work content per unit (seconds/unit)',t:'num',def:'24',h:'The sum of the times of all steps that make one unit (not the shift length)'}],
  compute(v){
   const avail=(N(v.shift)-N(v.brk))*60,dem=N(v.demand),ct=N(v.ct),work=N(v.work);
   if(!(avail>0&&dem>0&&ct>0))throw new Error('Check: available time, demand, and cycle time');
-  const takt=avail/dem,ops=Math.ceil(work/takt),util=takt/ct;
+  const takt=avail/dem,util=ct/takt,ops=work/takt,staff=Math.ceil(ops);
   const verdict=ct>takt?{t:`Cycle time (${f(ct,1)} s) is longer than takt time (${f(takt,1)} s) — the line cannot meet demand. It needs ${f(ct/takt,2)} lines, or a shorter cycle time.`,tone:'bad'}
    :{t:`Cycle time ${f(ct,1)} s is below takt time ${f(takt,1)} s — the line covers demand with ${pct(1-util)} to spare.`,tone:util<.6?'warn':'ok'};
   return {verdict,
-   kpis:[{l:'Available time',v:f(avail/60,0)+' min',tone:'info'},{l:'Takt time',v:f(takt,1)+' s',tone:'ok'},{l:'Cycle time',v:f(ct,1)+' s',tone:ct>takt?'bad':'ok'},{l:'Theoretical headcount',v:ops,tone:'info'},{l:'Utilisation',v:pct(util),tone:util>.95?'bad':util<.6?'warn':'ok'}],
-   table:{title:'Calculation',head:['Item','Value'],rows:[['Available time (seconds)',f(avail,0)],['Demand',f(dem,0)],['Takt = available ÷ demand',f(takt,2)+' s'],['Operators = work content ÷ Takt',String(ops)],['Time lost in the shift',f(Math.max(0,avail-dem*ct),0)+' s']]},
-   notes:['Takt is calculated from market demand, not from the speed of the machine.','If the cycle time is greater than Takt, the answer is not "push the operators" — it is line balancing or investment.','Theoretical operators = total work content ÷ Takt; then compare it with reality to see the balancing loss.'],
-   rec:[['Company',v.company||''],['Date',v.date],['Line',v.line||''],['Available time',f(avail,0)+' s'],['Demand',f(dem,0)+' unit'],['Takt',f(takt,2)+' s'],['Current cycle time',f(ct,2)+' s'],['Theoretical headcount',String(ops)],['Decision',verdict.t]]};
+   kpis:[{l:'Available time',v:f(avail/60,0)+' min',tone:'info'},{l:'Takt time',v:f(takt,1)+' s',tone:'ok'},{l:'Cycle time',v:f(ct,1)+' s',tone:ct>takt?'bad':'ok'},{l:'Theoretical headcount',v:f(ops,2),tone:'info'},{l:'Utilisation',v:pct(util),tone:util>.95?'bad':util<.6?'warn':'ok'}],
+   table:{title:'Calculation',head:['Item','Value'],rows:[['Available time (seconds)',f(avail,0)],['Demand',f(dem,0)],['Takt = available ÷ demand',f(takt,2)+' s'],['Operators = work content per unit ÷ Takt',f(ops,2)+' (rounded up: '+staff+')'],['Time lost in the shift',f(Math.max(0,avail-dem*ct),0)+' s']]},
+   notes:['Takt is calculated from market demand, not from the speed of the machine.','If the cycle time is greater than Takt, the answer is not "push the operators" — it is line balancing or investment.','Theoretical operators = work content per unit ÷ Takt (then round up); compare it with reality to see the balancing loss.'],
+   rec:[['Company',v.company||''],['Date',v.date],['Line',v.line||''],['Available time',f(avail,0)+' s'],['Demand',f(dem,0)+' unit'],['Takt',f(takt,2)+' s'],['Current cycle time',f(ct,2)+' s'],['Theoretical headcount',f(ops,2)+' (staffed: '+staff+')'],['Decision',verdict.t]]};
  }
 });
 
@@ -1323,7 +1331,7 @@ tool({id:'plan',name:'Improvement plan builder',icon:'PLN',group:'pl',
     rep.rows=tpl.map(([ph,act])=>({ph:ph==='Plan'?'Plan':ph==='Do'?'Do':ph==='Check'?'Check':'Act',act,own:V.owner||'',due:'',st:'Open'}));
     paint();
    };
-   rep.onChange=()=>paint();rep.bind(root);
+   rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
   }
   function paint(){customShell(host,{legend:'Plan data',editor:ed(),bind,compute:calc});}
   paint();
@@ -1358,7 +1366,10 @@ tool({id:'qfd',name:'Quality house QFD',icon:'QFD',group:'pl',
   function calc(){
    const nd=needs.rows.filter(r=>r.n&&r.n.trim()),rq=reqs.rows.filter(r=>r.n&&r.n.trim());
    if(!nd.length||!rq.length)throw new Error('Enter at least one customer need and one technical requirement');
-   const scores=rq.map((r,j)=>sum(nd.map((n,i)=>(N(n.w)||1)*(N(M[i+'_'+j])||0))));
+   const wsum=sum(nd.map(n=>N(n.w)||0));
+   if(!(wsum>0))throw new Error('All customer need weights are zero — give each need a weight (1-5)');
+   const scores=rq.map((r,j)=>sum(nd.map((n,i)=>(N(n.w)||0)*(N(M[i+'_'+j])||0))));
+   if(!(sum(scores)>0))throw new Error('All relationships are zero — set the relationship strength (1/3/9) between needs and requirements');
    const tot=sum(scores)||1;
    const rank=[...scores.keys()].sort((a,b)=>scores[b]-scores[a]);
    const top=rq[rank[0]];
@@ -1377,7 +1388,7 @@ tool({id:'qfd',name:'Quality house QFD',icon:'QFD',group:'pl',
     if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['qfd']=V;saveDB();redraw();}
     if(el.dataset.mr!=null){M[el.dataset.mr+'_'+el.dataset.mc]=el.value;redraw();}});
    root.addEventListener('change',e=>{const el=e.target;if(el.dataset.mr!=null){M[el.dataset.mr+'_'+el.dataset.mc]=el.value;redraw();}});
-   needs.onChange=()=>paint();reqs.onChange=()=>paint();needs.bind(root);reqs.bind(root);
+   needs.onChange=(render)=>{if(render)paint();else redraw();};reqs.onChange=(render)=>{if(render)paint();else redraw();};needs.bind(root);reqs.bind(root);
   }
   function paint(){customShell(host,{legend:'QFD data',editor:ed(),bind,compute:calc});}
   paint();
@@ -1519,10 +1530,10 @@ tool({id:'vsm',name:'Value stream map VSM',icon:'VSM',group:'pl',
  why:'Most of the process time is waiting, not work. VSM separates the two and shows the real value-added ratio.',
  fields:[{k:'company',l:'Company',t:'text',def:''},{k:'date',l:'Date',t:'date',def:todayISO()},{k:'product',l:'Product / product family',t:'text',def:'Chocolate 100 g'},
   {k:'data',l:'Steps (step | processing min | waiting min | value?)',t:'textarea',def:'Receiving raw materials | 15 | 240 | Non-value added\nMixing | 45 | 60 | Value added\nForming and cooling | 90 | 120 | Value added\nWrapping | 30 | 180 | Value added\nStorage | 20 | 480 | Non-value added\nShipping | 15 | 120 | Non-value added',
-   h:'One line per step: name | processing time | waiting time | value-added/non-value-added'}],
+   h:'One line per step: name | processing time | waiting time | value-added/non-value-added (or 1/0, yes/no)'}],
  compute(v){
   const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());
-   return {name:p[0]||'—',proc:N(p[1])||0,wait:N(p[2])||0,va:/Value added/.test(p[3]||'')&&!/غير|non-value/.test(p[3]||'')};});
+   return {name:p[0]||'—',proc:N(p[1])||0,wait:N(p[2])||0,va:vaYes(p[3])};});
   if(rows.length<3)throw new Error('Needs at least 3 steps');
   const proc=sum(rows.map(r=>r.proc)),wait=sum(rows.map(r=>r.wait));
   const lead=proc+wait;const va=sum(rows.filter(r=>r.va).map(r=>r.proc));const vaRatio=va/lead;
@@ -1563,7 +1574,9 @@ tool({id:'kanban',name:'Kanban board',icon:'KBN',group:'pl',
    h:'One line per task: task | owner | column (required/in progress/review/done) | priority'}],
  compute(v){
   const cols=['Required','In progress','Review','Done'];
-  const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());return {name:p[0]||'—',owner:p[1]||'',col:cols.includes(p[2])?p[2]:'Required',pri:p[3]||'Medium'};});
+  const ALIAS={'مطلوب':'Required','قيد التنفيذ':'In progress','مراجعة':'Review','منجز':'Done'};
+  const kanCol=x=>{const t=String(x==null?'':x).trim();const hit=cols.find(c=>c.toLowerCase()===t.toLowerCase());return hit||ALIAS[t]||ALIAS[t.toLowerCase()]||cols[0];};
+  const rows=String(v.data||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());return {name:p[0]||'—',owner:p[1]||'',col:kanCol(p[2]),pri:p[3]||'Medium'};});
   if(!rows.length)throw new Error('Enter at least one task');
   const counts=cols.map(c=>rows.filter(r=>r.col===c).length);
   const wipLimit=[null,N(v.wip1),N(v.wip2),null];
