@@ -125,7 +125,14 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
  .pane{border:none;box-shadow:none;padding:0}
  .pane .outputs{display:block}
  #sheethead{display:block!important}
- .rec{border-top:none}
+ .rec{border-top:none;break-inside:avoid;page-break-inside:avoid}
+ .rec h4{break-after:avoid;page-break-after:avoid}
+ .rec table{break-inside:avoid}
+ .rec .sig{break-inside:avoid;page-break-inside:avoid}
+ table.t{break-inside:auto}
+ table.t thead{display:table-header-group}
+ table.t tbody tr{break-inside:avoid;page-break-inside:avoid}
+ table.t th{background:#DDE5EE!important;color:#0B2A4A!important;border:1px solid #8FA3B8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  svg.ch{border:none}
  @page{size:A4;margin:12mm}
 }
