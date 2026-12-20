@@ -134,7 +134,8 @@ footer.ft{padding:22px 0;text-align:center;font-size:.8rem;color:var(--muted)}
 #sheethead .h2{font-size:.8rem;color:var(--muted)}
 .rrow input[type=number]{text-align:center;padding-left:3px;padding-right:3px;min-width:44px}
 .rrow.r-haccp_rows input,.rrow.r-haccp_rows select{min-width:0;width:100%}
-@media (min-width:760px){.rrow.r-haccp_rows{grid-template-columns:1.1fr 1.5fr 1.9fr 1fr 1fr!important;position:relative;padding-left:48px}
+.rrow.r-haccp_rows textarea{resize:none;overflow:hidden;line-height:1.35}
+@media (min-width:760px){.rrow.r-haccp_rows{grid-template-columns:1.3fr 1.55fr 1.75fr 1.2fr 1.35fr!important;position:relative;padding-left:48px;align-items:start}
 .rrow.r-haccp_rows>:last-child{position:absolute;left:9px;bottom:9px;margin:0}}
 .r-fs_rows input{font-size:.8rem}
 </style>
@@ -528,16 +529,16 @@ tool({id:'haccp',name:'جدول تحليل الأخطار HACCP',icon:'HACCP',gr
   const HAZ=['ميكروبيولوجي','كيميائي','فيزيائي','مسبب حساسية','إشعاعي/أخرى'];
   const CTL=['PRP','OPRP','CCP'];
   const rep=Rep('haccp_rows',[
-   {k:'step',l:'الخطوة',w:'1.4fr',ph:'استلام الخامات'},
+   {k:'step',t:'ta',l:'الخطوة',w:'1.4fr',ph:'استلام الخامات'},
    {k:'hz',l:'نوع الخطر',t:'sel',opts:HAZ,w:'.9fr'},
-   {k:'desc',l:'الخطر المحتمل',w:'2fr',ph:'نمو السالمونيلا / شظايا معدن / بقايا منظف'},
+   {k:'desc',t:'ta',l:'الخطر المحتمل',w:'2fr',ph:'نمو السالمونيلا / شظايا معدن / بقايا منظف'},
    {k:'l',l:'الاحتمال 1-5',t:'num',w:'.6fr',dv:'3'},
    {k:'s',l:'الشدة 1-5',t:'num',w:'.6fr',dv:'4'},
    {k:'ctl',l:'التصنيف',t:'sel',opts:CTL,w:'.7fr'},
-   {k:'measure',l:'تدبير التحكم',w:'1.6fr',ph:'المعالجة الحرارية 75°م / كاشف معادن'},
-   {k:'cl',l:'الحد الحرج / معيار الإجراء',w:'1.4fr',ph:'≥75°م لمدة 15 ثانية'},
-   {k:'mon',l:'المراقبة (إيه/كل قد إيه/مين)',w:'1.4fr',ph:'حرارة كل دفعة / مشرف الخط'},
-   {k:'corr',l:'الإجراء عند الخروج',w:'1.4fr',ph:'إعادة التصنيع / حجز الدفعة'}],
+   {k:'measure',t:'ta',l:'تدبير التحكم',w:'1.6fr',ph:'المعالجة الحرارية 75°م / كاشف معادن'},
+   {k:'cl',t:'ta',l:'الحد الحرج / معيار الإجراء',w:'1.4fr',ph:'≥75°م لمدة 15 ثانية'},
+   {k:'mon',t:'ta',l:'المراقبة (إيه/كل قد إيه/مين)',w:'1.4fr',ph:'حرارة كل دفعة / مشرف الخط'},
+   {k:'corr',t:'ta',l:'الإجراء عند الخروج',w:'1.4fr',ph:'إعادة التصنيع / حجز الدفعة'}],
    [{step:'استلام الخامات',hz:'ميكروبيولوجي',desc:'تلوث الخامة أو ارتفاع الحرارة أثناء النقل',l:'3',s:'4',ctl:'PRP',measure:'اعتماد المورد + فحص الحرارة عند الاستلام',cl:'حرارة ≤ 5°م',mon:'كل شحنة / مسؤول المخازن',corr:'رفض الشحنة وإخطار المورد'},
     {step:'المعالجة الحرارية',hz:'ميكروبيولوجي',desc:'بقاء مسببات الأمراض حية',l:'3',s:'5',ctl:'CCP',measure:'ضبط الحرارة والزمن',cl:'≥ 75°م لمدة 15 ثانية',mon:'كل دفعة / مشغل الفرن',corr:'إعادة المعالجة أو حجز وإتلاف'},
     {step:'الفحص المعدني',hz:'فيزيائي',desc:'شظايا معدن من المعدات',l:'2',s:'4',ctl:'CCP',measure:'كاشف معادن بفحص دوري',cl:'اكتشاف 2.0 مم حديد',mon:'كل ساعة + بداية الوردية',corr:'إعادة فحص آخر ساعة وحجز المنتج'}]);
@@ -570,6 +571,9 @@ tool({id:'haccp',name:'جدول تحليل الأخطار HACCP',icon:'HACCP',gr
   function bind(root,redraw){
    root.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){V[el.dataset.k]=el.value;DB.data.drafts['haccp']=V;saveDB();redraw();}});
    rep.onChange=(render)=>{if(render)paint();else redraw();};rep.bind(root);
+   const fit=()=>root.querySelectorAll('.r-haccp_rows textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';});
+   root.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit();});
+   fit();setTimeout(fit,0);
   }
   function paint(){customShell(host,{legend:'بيانات الخطة والتحليل',editor:ed(),bind,compute:calc});}
   paint();
