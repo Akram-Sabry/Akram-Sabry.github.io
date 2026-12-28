@@ -2,12 +2,14 @@ name: Assistant widget
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - .github/workflows/assistant-widget.yml
 permissions:
   contents: write
 jobs:
   inject:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
